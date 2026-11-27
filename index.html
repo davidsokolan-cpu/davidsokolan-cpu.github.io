@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lab</title>
+<meta name="description" content="A working lab that shows how AI works, piece by piece. Opening soon.">
+<style>
+  :root { --ink: #111417; --muted: #6b7278; --line: #d9dde0; --bench: #f6f7f7; --signal: #1f9d6b; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bench);
+    color: var(--ink);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+  main {
+    width: min(560px, 100%);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 32px 28px;
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .lamp { width: 10px; height: 10px; border-radius: 50%; background: var(--signal); }
+  h1 { font-size: clamp(28px, 7vw, 44px); font-weight: 500; letter-spacing: -0.02em; margin: 28px 0 12px; }
+  p { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0 16px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lamp { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="row">
+    <span class="label">Unit 00 / Standby</span>
+    <span class="lamp" aria-hidden="true"></span>
+  </div>
+  <h1>The lab is being built.</h1>
+  <p>Eight modules. One request. Opening soon.</p>
+  <hr>
+  <div class="row">
+    <span class="label">Signal chain</span>
+    <span class="label">Offline</span>
+  </div>
+</main>
+</body>
+</html>
