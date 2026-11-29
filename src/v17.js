@@ -131,6 +131,7 @@
     else if (now >= 0) { const c = camOf(now); [tz, f] = dolly(c.z, c.f, near); }
     else { [tz, f] = dolly(zIn, inAt, 1 - pull); fk = iris(tz, zIn); }
     set(tplate, '--fx', f[0].toFixed(2)); set(tplate, '--fy', f[1].toFixed(2)); set(tplate, '--tz', tz.toFixed(3)); set(tplate, '--fk', fk.toFixed(3));
+    set(table, '--tk', (pf > 0 ? 1 - ease(clamp((pf - .56) / .06)) : now >= 0 ? (1 - ease(clamp((pn - .03) / .09))) + (1 - back) : ph >= .96 ? 1 : 0).toFixed(3));
     set(tplate, '--sf', out.toFixed(3));                                       // the room goes soft behind an organ that is out
 
     // the organ comes out of the place it sits in the figure, wherever the camera has put that, and grows to its full size in the middle of the screen

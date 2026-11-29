@@ -199,7 +199,7 @@ def part_html(i, p):
     return f"""
 <section class="scene part {p["side"]}" id="{p["id"]}" data-k="{i}" data-len="{LEN["part"]}" data-name="{esc(p["name"])}" data-at="{p["at"][0]},{p["at"][1]}">
   <span class="haze k" {k(.03, Z, .06, .04)} aria-hidden="true"></span>
-  <header class="ptitle k" {k(.03, Z, .05, .03)}>
+  <header class="ptitle k" {k(.12, .84, .05, .03)}>
     <p class="eyebrow">Part {i + 1} of {N} <span>{esc(p["organ"][0])}</span></p>
     <div class="trow"><h2 class="wide"><span class="tt">{esc(p["term"])}</span> <span class="pn">{esc(p["name"])}</span></h2></div>
   </header>

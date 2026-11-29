@@ -661,3 +661,4 @@ stop{transition:stop-color .8s ease}
 .bar-name{white-space:nowrap}
 @media (max-width:860px){.bar .mk{margin-right:.3em}}
 @media (max-width:400px){.bar .mk{display:none}}
+@media (min-width:861px){.cine .tag{opacity:max(min(var(--t),var(--o)),min(var(--ht),var(--ho)),var(--tk,0))}}
