@@ -3,52 +3,1188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Lab</title>
-<meta name="description" content="A working lab that shows how AI works, piece by piece. Opening soon.">
+<title>How I Build an Agent</title>
+<meta name="description" content="David Sokolan builds AI agents. Twelve years in tech and telecom sales, then a builder. This is how an agent bot comes alive: twelve organs, twelve parts of AI, from training and tokens to RAG, MCP, the agent harness, and trust.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How I Build an Agent">
+<meta property="og:description" content="David Sokolan builds AI agents. This is how one comes alive, part by part, and how I got here.">
+<meta property="og:url" content="https://davidsokolan-cpu.github.io/">
+<meta property="og:image" content="https://davidsokolan-cpu.github.io/assets/agent.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0f10'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2315a268'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/lab.jpg" as="image">
+<link rel="preload" href="assets/face.webp" as="image">
 <style>
-  :root { --ink: #111417; --muted: #6b7278; --line: #d9dde0; --bench: #f6f7f7; --signal: #1f9d6b; }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
-  body {
-    background: var(--bench);
-    color: var(--ink);
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    display: grid;
-    place-items: center;
-    padding: 24px;
-  }
-  main {
-    width: min(560px, 100%);
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 32px 28px;
-  }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  .lamp { width: 10px; height: 10px; border-radius: 50%; background: var(--signal); }
-  h1 { font-size: clamp(28px, 7vw, 44px); font-weight: 500; letter-spacing: -0.02em; margin: 28px 0 12px; }
-  p { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
-  hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0 16px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .lamp { animation: pulse 2.4s ease-in-out infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-  }
+@font-face{font-family:"Archivo";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(assets/archivo.woff2) format("woff2")}
+
+:root{
+  /* Layout: one pinned screen, and the white lab fills it, shot wide: a huge hall that runs far back. The agent bot leans back in the bed in the middle; the technicians work at it and at the machines on the tables either side, each with hoses to it. The film opens right in on the face and pulls back, and I say where I come from. Each part in turn grows out of its own machine into a column on that side under its title, is activated, and goes back; what I say about it, what it does, a small screen of the agent bot at work, what it can do now and where I learned it then list down the column and stay until the part is over. It ends back in on the face. */
+  --room:#f5f5f3;      /* the white room */
+  --enamel:#fdfdfc;    /* unit casing */
+  --shade:#e7e6e2;
+  --beige:#d8d1c2;     /* knobs, old plastic */
+  --chrome:#b4babd;
+  --edge:#c9cdcf;
+  --ink:#1b1d1f;
+  --ink2:#454a4d;
+  --quiet:#70777c;     /* wide grey lettering */
+  --line:#a4abaf;      /* leader lines */
+  --hair:#dfe1e0;
+  --glass:#0d0f10;     /* faceplates */
+  --glass-hi:#1b1e1f;
+  --glow:#74e5b2;      /* type on glass */
+  --lamp:#15a268;      /* the one accent: this part is alive */
+  --sky:#9fd0ea;       /* meter faces */
+  --sky-hi:#c5e6f6;
+  --red:#cf4a33;
+  --liq:#a9b3b9; --liq-hi:#f6f8f8; --tube-wall:#cdd2d4; --tube-bore:#eceeed;
+  --bar:52px;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--room);color:var(--ink);font:400 17px/1.5 var(--display);overflow-x:clip;transition:background-color .8s ease,color .8s ease}
+h1,h2,p,dl,dd,dt{margin:0}
+h1,h2{text-wrap:balance;font-weight:600;color:var(--quiet);transition:color .8s ease}
+.wide{font-stretch:125%;font-weight:600}
+a{color:inherit;text-decoration-color:var(--lamp);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:3px}
+.defs{position:absolute}
+.s-enamel{stop-color:var(--enamel)}.s-shade{stop-color:var(--shade)}.s-glass{stop-color:var(--glass)}.s-glass-hi{stop-color:var(--glass-hi)}
+.s-sky{stop-color:var(--sky)}.s-sky-hi{stop-color:var(--sky-hi)}.s-knob{stop-color:var(--beige)}.s-knob-hi{stop-color:var(--enamel)}
+stop{transition:stop-color .8s ease}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:9;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,4vw,40px);background:color-mix(in srgb,var(--room) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .8s ease}
+.bar-name{font-size:15px;text-decoration:none;color:var(--ink)}
+.bar-right{display:flex;align-items:center;gap:16px;min-width:0}
+.bar-now{font-size:13px;color:var(--quiet);white-space:nowrap}
+.dots{display:flex;align-items:center;gap:7px}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;border:1px solid var(--line);transition:background-color .4s,border-color .4s,transform .3s}
+.dot::after{content:"";position:absolute;inset:-8px -3px}
+.dot.done{background:var(--lamp);border-color:var(--lamp)}
+.dot.now{transform:scale(1.6)}
+.bar-meter{flex:none;width:54px}
+.meter{display:block;width:100%;height:auto;border-radius:4px}
+.m-face{fill:url(#gSky)}
+.m-arc{fill:none;stroke:#10212c;stroke-width:1.3}
+.meter .m-arc{stroke-width:3}
+.m-hand{stroke:#0b0f13;stroke-width:4;stroke-linecap:round;transform-box:view-box;transform-origin:100px 150px;transform:rotate(calc(var(--v,0)*1deg - 50deg));transition:transform 1s cubic-bezier(.3,1.5,.5,1)}
+
+/* ---------- plain page: what you get with motion turned off ---------- */
+.screen{display:flex;flex-direction:column}
+.fogs,.tubex,.tubeg,.hoses,.tubes,.leaders,.cue,.suit,.scrim,.haze,.veil,.pin,.mark,.face,.power,.offline,.g-level,.anchor,.shot,.live,.port-r,.track i{display:none}
+.scene{width:100%;max-width:1040px;margin:0 auto;padding:clamp(56px,9vw,120px) clamp(16px,4vw,40px) 0}
+.hero h1{font-size:clamp(44px,8.6vw,136px);line-height:.95;letter-spacing:-.015em}
+.hero h1 span{display:inline-block}
+.hero-lede{margin-top:clamp(18px,2.4vw,32px);max-width:30em;font-size:clamp(17px,1.6vw,22px)}
+.hero-name{margin-bottom:clamp(10px,1.4vw,20px);font-size:clamp(15px,1.5vw,21px);color:var(--ink)}
+.line{margin-top:28px;font-size:clamp(26px,4.6vw,68px);line-height:1.04;color:var(--quiet);text-wrap:balance}
+.eyebrow{font-stretch:125%;font-weight:500;font-size:13px;color:var(--quiet)}
+.card h2,.ptitle h2{margin-top:6px;font-size:clamp(36px,5.4vw,84px);line-height:.98;letter-spacing:-.012em}
+.lede{margin-top:16px;max-width:30em;font-size:clamp(17px,1.5vw,21px)}
+.unit{position:relative;max-width:660px;margin-top:76px}
+.gear{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 18px 16px rgba(25,35,40,.14))}
+.feed-in{display:grid;gap:24px;max-width:600px;margin-top:30px}
+.state{display:grid;gap:8px}
+.say{font-size:clamp(21px,2.3vw,34px);line-height:1.14;text-wrap:balance}
+.flow div,.terms div{padding:9px 0;border-top:1px solid var(--hair);transition:border-color .8s ease}
+.flow div{display:grid;grid-template-columns:4.2em 1fr;gap:14px}
+.flow dt,.learned b,.names b,.hood b,.act figcaption b{font-stretch:125%;font-weight:600;font-size:12.5px;color:var(--quiet)}
+.flow dt{padding-top:3px}
+.flow dd{font-size:clamp(16px,1.45vw,20px);line-height:1.3}
+.note dt{font-stretch:125%;font-weight:600;font-size:15px}
+.note dd{margin-top:2px;font-size:15px;line-height:1.4;color:var(--ink2);transition:color .8s ease}
+.learned,.names,.hood{margin-top:12px;font-size:15px;line-height:1.4}
+.learned b,.names b,.hood b,.act figcaption b{display:block}
+.names,.hood{color:var(--ink2)}
+.hood{padding-top:11px;border-top:1px solid var(--hair)}
+/* the small screen: the agent at work on one running example, one screen per part */
+.act{margin:0}
+.scr{padding:11px 13px 13px;border-radius:9px;background:var(--glass);color:#dfe9e3;font:500 clamp(12.5px,.95vw,14.5px)/1.34 var(--display);box-shadow:0 12px 22px rgba(20,30,35,.16),inset 0 0 0 1px rgba(255,255,255,.07)}
+.scr-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:.84em;color:#82958d}
+.scr-h b{font-weight:600;font-stretch:125%;color:var(--glow)}
+.scr-h b::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--lamp);vertical-align:1px}
+.scr-b{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.row{max-width:100%}
+.row.u,.row.a{max-width:90%;padding:5px 9px;border-radius:9px 9px 9px 2px;background:#1e2523}
+.row.a{align-self:flex-end;border-radius:9px 9px 2px 9px;background:rgba(116,229,178,.14);color:#c5f5dc}
+.row.d{font-size:.88em;color:#82958d}
+.row.m{padding:3px 7px;border-radius:4px;background:#151a19;color:#a9bdb4;font:500 .92em/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.row.chips{display:flex;flex-wrap:wrap;gap:4px}
+.row.chips i{padding:2px 7px;border:1px solid #4d5b55;border-radius:4px;font-style:normal;white-space:pre;color:var(--glow)}
+.row.pct{display:grid;grid-template-columns:7.2em 1fr 2.6em;align-items:center;gap:8px;width:100%}
+.row.pct i{font-style:normal;white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.row.pct b{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--glow) var(--w),#232b29 var(--w))}
+.row.pct em{font-style:normal;text-align:right;color:#82958d;font-variant-numeric:tabular-nums}
+.row.st{display:grid;grid-template-columns:9px 1fr;align-items:baseline;gap:8px}
+.row.st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lamp);translate:0 1px}
+.row.st.no::before{background:var(--red)}
+.row.st.wait::before{background:none;box-shadow:inset 0 0 0 2px #e2bd62}
+.row.st.now::before{background:none;box-shadow:inset 0 0 0 2px var(--glow)}
+.row.st.todo::before{background:none;box-shadow:inset 0 0 0 1.5px #62746c}
+.row.st.todo{color:#82958d}
+.act figcaption{margin-top:12px;font-size:clamp(16px,1.45vw,20px);line-height:1.3}
+.act figcaption p + p{margin-top:8px}
+.sig{display:block;margin-top:.7em;font-size:.5em;color:var(--ink)}
+/* my own path: seven stops in order. A part lights the stop it was learned at */
+.rail{display:flex;align-items:center;margin:2px 0 8px 3px}
+.rail i{position:relative;flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line);background:var(--room)}
+.rail i + i{margin-left:20px}
+.rail i + i::before{content:"";position:absolute;right:calc(100% + 1.5px);top:50%;width:20px;height:1px;background:var(--line)}
+.rail i.on{background:var(--lamp);border-color:var(--lamp);box-shadow:0 0 0 3px color-mix(in srgb,var(--lamp) 24%,transparent)}
+.learned b span{font-weight:500;color:var(--ink2)}
+.learned b span::before{content:"· "}
+.story{margin-top:clamp(40px,6vw,72px)}
+.s-line{font-size:clamp(24px,3.4vw,44px);line-height:1.06;color:var(--quiet)}
+.track{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin:20px 0;padding:0;font-size:15px;line-height:1.2}
+.track li{display:grid;gap:2px}
+.track b{font-stretch:125%;font-weight:600}
+.track span{color:var(--quiet)}
+.s-sub{max-width:34em;font-size:clamp(17px,1.5vw,21px)}
+.led{margin-top:44px}
+.led h2{margin-top:6px;font-size:clamp(26px,3.6vw,48px);line-height:1}
+.proof{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 28px;margin:22px 0 0;padding:0;font-size:16px;line-height:1.3}
+.proof li{padding-top:9px;border-top:1px solid var(--line)}
+.proof b{display:block;font-stretch:125%;font-weight:600}
+.next{margin-top:18px;font-size:clamp(17px,1.5vw,21px)}
+.tag em{font-style:normal;font-weight:400;font-stretch:100%;color:var(--ink2)}
+.tag em::before{content:"·";margin-right:.6em;color:var(--quiet)}
+.table{width:100%;max-width:820px;margin:clamp(56px,9vw,120px) auto 0;padding:0 16px}
+.tplate{position:relative}
+.table .final{display:block;width:100%;height:auto}
+.chart{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-top:24px}
+.tag{display:flex;align-items:baseline;gap:.6em;font-stretch:125%;font-weight:600;font-size:14px;text-decoration:none}
+.tag b{flex:none;min-width:1.5em;font-weight:500;font-size:.86em;color:var(--quiet);font-variant-numeric:tabular-nums}
+.tag:hover,.tag:focus-visible{text-decoration:underline;text-decoration-color:var(--lamp)}
+.thesis{margin-top:36px;font-size:clamp(20px,2.7vw,40px);line-height:1.08;color:var(--quiet);text-wrap:balance}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 64px;max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,96px) clamp(16px,4vw,40px) 56px;font-size:15px;color:var(--ink2)}
+.foot>div{display:grid;gap:6px;align-content:start;max-width:34em}
+.foot-name{font-size:16px;color:var(--ink)}
+.fine{font-size:13px;color:var(--quiet)}
+.w-groove{fill:none;stroke:#3a4541}
+.w-arm{fill:none;stroke:#9db1a9;stroke-width:3;stroke-linecap:round}
+.w-track{fill:#27302d}
+.w-capx{fill:#82958d}.w-capx.hot{fill:var(--glow)}
+.w-chip.hot{stroke:var(--glow)}
+.w-arc{fill:none;stroke:var(--glow);stroke-width:1.5;stroke-dasharray:3 4}
+.g-level{fill:var(--liq)}
+/* the medical side of each unit: a drip chamber on the way in, a pump head on the way out to it */
+.c-vent{fill:var(--edge);transition:fill .8s ease}
+.c-bevel{fill:none;stroke:rgba(255,255,255,.08)}
+.c-glass{fill:color-mix(in srgb,var(--enamel) 55%,transparent);stroke:var(--tube-wall);stroke-width:1.4;transition:fill .8s ease,stroke .8s ease}
+.c-liq{fill:var(--liq);transition:fill .8s ease}
+.c-tubing{fill:none;stroke:var(--tube-bore);stroke-width:7;opacity:.85;transition:stroke .8s ease}
+.c-tubing.wet{stroke:var(--liq);stroke-width:3.4;opacity:1}
+.c-roller{fill:var(--chrome);transition:fill .8s ease}
+.c-arm{stroke:var(--chrome);stroke-width:3;stroke-linecap:round;transition:stroke .8s ease}
+.c-drop{opacity:0}
+
+/* ---------- the film ---------- */
+.cine .film{height:calc((var(--total) + 1)*100svh)}
+.cine main{margin-top:calc(var(--bar)*-1)}
+.cine .screen{position:sticky;top:0;display:block;height:100svh;overflow:hidden;
+  --u:calc(100svh - var(--bar));
+  --pw:min(100vw,calc(var(--u)*1.86));--ph:calc(var(--pw)/1.7918);  /* the room: the whole wide shot, as big as the screen takes */
+  --cw:clamp(290px,28.5vw,430px);                                    /* the column a unit opens into, on its own side of it */
+  --cx:calc(100vw - 2.4vw - 14px - var(--cw));--po:72;
+  --gw:calc(var(--cw)*1.12);--ty:calc(var(--bar) + var(--u)*.026);          /* the part's title stays at the top of its column for the whole part */
+  --gy:calc(var(--ty) + 54px + var(--gw)*60/672);--fy:calc(var(--ty) + 52px);}
+.cine .part.lt{--cx:calc(2vw + var(--gw)*72/672)}
+.cine .fogs,.cine .tubex,.cine .tubeg,.cine .hoses,.cine .tubes,.cine .leaders,.cine .cue,.cine .final,.cine .pin,.cine .g-level,.cine .anchor,.cine .shot,.cine .live,.cine .face,.cine .haze,.cine .veil{display:block}
+.cine .power{display:inline-flex}
+.cine .scene{position:absolute;inset:0;z-index:3;max-width:none;margin:0;padding:0;pointer-events:none}
+.cine .table{z-index:1}
+.cine .tubes{z-index:2}
+.cine .scene.on a,.cine .scene.on button,.cine .screen.far .tag{pointer-events:auto}
+/* every keyed element fades in at --a and out at --z as its scene's progress --p runs from 0 to 1 */
+.cine .k{--t:clamp(0,calc((var(--p,0) - var(--a,0))/var(--d,.06)),1);--o:clamp(0,calc((var(--z,9) - var(--p,0))/var(--zd,.05)),1);opacity:min(var(--t),var(--o))}
+.cine .k.rise{transform:translateY(calc((1 - var(--t))*18px))}
+.cine .k.draw{stroke-dasharray:1;stroke-dashoffset:calc((1 - var(--t))*1px);opacity:min(var(--o),calc(var(--t)*30))}
+
+.cine .hero .opening{position:absolute;left:5vw;top:calc(var(--bar) + var(--u)*.47);translate:0 -50%;width:min(38vw,560px);opacity:clamp(0,calc((.12 - var(--p,0))/.06),1)}
+.cine .hero h1{font-size:clamp(40px,6.3vw,92px)}
+/* the film opens right in on its face: the words stand on clean white beside it */
+.cine .veil{position:absolute;inset:var(--bar) 0 0 0;background:linear-gradient(90deg,var(--room) 24%,transparent 50%);opacity:clamp(0,calc((.2 - var(--p,0))/.12),1)}
+/* once the room is in view, the lines sit on the bare wall above its head */
+.cine .hero .line{position:absolute;left:50%;top:calc(var(--bar) + var(--tt,1.8svh));translate:-50% 0;width:min(46vw,640px);margin:0;text-align:center;font-size:clamp(18px,1.9vw,28px);text-shadow:0 0 14px var(--room),0 0 4px var(--room)}
+/* then, with the room in view, where I come from: one line, my path stop by stop, and why */
+.cine .story{position:absolute;left:50%;top:calc(var(--bar) + var(--tt,1.6svh));translate:-50% 0;width:min(66vw,900px);margin:0;text-align:center;text-shadow:0 0 14px var(--room),0 0 4px var(--room)}
+.cine .s-line{font-size:clamp(19px,2vw,29px);color:var(--ink2)}
+.cine .track{position:relative;flex-wrap:nowrap;justify-content:space-between;gap:0;margin:13px 0 11px;font-size:clamp(10.5px,.88vw,13px)}
+.cine .track::before{content:"";position:absolute;left:6.67%;right:10%;top:4px;height:1px;background:var(--line);opacity:min(clamp(0,calc((var(--p,0) - .32)/.04),1),clamp(0,calc((.535 - var(--p,0))/.025),1))}
+.cine .track li{flex:1 1 0;justify-items:center;gap:2px}
+.cine .track li:last-child{flex:1.5 1 0}
+.cine .track i{display:block;position:relative;width:9px;height:9px;margin-bottom:3px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 3px var(--room),0 0 9px var(--lamp)}
+.cine .s-sub{max-width:40em;margin:0 auto;font-size:clamp(13.5px,1.14vw,17px);line-height:1.3}
+.cine .cue{position:absolute;left:50%;bottom:4svh;width:1px;height:54px;background:linear-gradient(var(--line),transparent);opacity:clamp(0,calc((.05 - var(--p,0))/.04),1)}
+.cine .ptitle{position:absolute;left:var(--cx);top:var(--ty);width:var(--cw)}
+.cine .ptitle .eyebrow{font-size:12px}
+/* the title: as wide as the column lets it be (--fs, set per title by the script when it would not fit), with the strategy term beside it, or under it when the title is long */
+.cine .ptitle h2{margin-top:0;font-size:min(33px,var(--fs,33px));line-height:1.08;letter-spacing:.006em;white-space:nowrap;color:var(--ink2)}
+.cine .trow{margin-top:1px;gap:4px 12px}
+.cine .sterm{padding:3px 8px;font-size:11.5px}
+.cine .card{position:absolute;left:var(--cx);top:calc(var(--bar) + var(--u)*.4);translate:0 -50%;width:var(--cw)}
+.cine .card h2{font-size:clamp(27px,2.9vw,44px)}
+.cine .card .lede{font-size:clamp(16px,1.3vw,19px)}
+/* a part's unit is the faceplate of its machine in the room: it grows out of that machine into the column on its own side to explain itself, then goes back in */
+.cine .part{--d0:clamp(0,calc((var(--p,0) - .53)/.06),1);--un:calc(1 - var(--d0)*var(--d0)*(3 - 2*var(--d0)));      /* --un: 1 while the unit is out, 0 once it is back in its machine */
+  --d1:clamp(0,calc((var(--p,0) - .58)/.06),1);--ul:calc(1 - var(--d1)*var(--d1)*(3 - 2*var(--d1)));                           /* --ul: the list moves up into its place just after */
+  --uh:calc(var(--gy) - var(--fy) + var(--gw)*300/672 + 2px)}
+.cine .unit{position:absolute;left:calc(var(--cx) - var(--gw)*var(--po)/672);top:var(--gy);max-width:none;margin:0;
+  --u0:clamp(0,calc((var(--p,0) - .1)/.11),1);
+  --e:calc(var(--u0)*var(--u0)*(3 - 2*var(--u0))*var(--un));
+  opacity:calc(var(--up,1)*max(var(--ro,1),var(--e)));
+  /* its size is its real width, not a scale transform: browsers place the lettering on a scaled drawing unreliably */
+  --sc:calc((var(--ms,.2) + (1 - var(--ms,.2))*var(--e))*(.72 + .28*var(--up,1)));width:calc(var(--gw)*var(--sc));
+  transform:translate(calc(var(--mx,0px)*(1 - var(--e)) + var(--gw)*(1 - var(--sc))/2),calc(var(--my,0px)*(1 - var(--e)) + var(--gw)*(1 - var(--sc))*300/1344))}
+.cine .screen.measuring .unit{transform:none;width:var(--gw)}
+.cine .screen.measuring .feed-in{transform:translateY(var(--uh))}
+.cine .screen.measuring .k.rise{transform:none}
+.cine .screen.measuring .tcrop{animation:none}
+.cine .unit .gear{filter:drop-shadow(0 calc(3px + 15px*var(--e)) calc(4px + 12px*var(--e)) rgba(25,35,40,.17))}
+/* the outlet that faces it: the pump when the unit stands to it right, a port on its top edge when it stands to it left */
+.cine .part.lt .port-r{display:block}
+.cine .part.lt .port-l{display:none}
+/* a little white haze behind the column, so the words sit on the room and not on the people in it */
+.cine .haze{position:absolute;top:var(--bar);bottom:0;left:calc(var(--cx) - 9vw);right:0;background:linear-gradient(90deg,transparent,var(--room) 9vw);pointer-events:none}
+.cine .part.lt .haze{left:0;right:auto;width:calc(var(--cx) + var(--cw) + 9vw);background:linear-gradient(270deg,transparent,var(--room) 9vw)}
+/* line, then liquid, then alive: the drawing fills from the bottom up, and what the liquid has reached is real */
+.cine .gear{--f:clamp(0,calc((var(--p,0) - .22)/.08),1)}
+.cine .g-out{display:none}
+.cine .g-level{transform:translateY(calc((1 - var(--f))*282px));opacity:clamp(0,calc(min(var(--f),1 - var(--f))*14),1)}
+.cine .g-lit{opacity:calc(.1 + .9*clamp(0,calc((var(--p,0) - .29)/.05),1))}
+.cine .scene.off .g-lit{opacity:.05}
+/* everything about a part lists down its column under the title and stays there. The unit stands at the top while it is being activated; when it goes
+   back into its machine the list moves up into its place. If the screen is too short for all of it, the list rolls up under the title (--sh) */
+.cine .feed{position:absolute;left:calc(var(--cx) - 16px);top:var(--fy);bottom:calc(var(--u)*.012);width:calc(var(--cw) + 32px);padding:0 16px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 9px);mask-image:linear-gradient(transparent,#000 9px)}
+.cine .feed-in{position:relative;display:grid;gap:clamp(8px,1.35svh,13px);max-width:none;margin:0;padding:10px 0 12px;transform:translateY(calc(var(--ul)*var(--uh) - var(--sh,0px)))}
+.cine .part:not(.on) .feed{visibility:hidden}      /* a part that is not on screen costs nothing */
+.cine .it{margin:0;max-width:none}
+.cine .part .lede{font-size:clamp(14.5px,1.12vw,16.5px);line-height:1.34}
+.cine .say,.cine .offline{font-size:clamp(16.5px,1.42vw,21px);line-height:1.16}
+.cine .terms div{padding:5px 0}
+.cine .note dt,.cine .note dd{display:inline;margin:0;font-size:clamp(13px,.98vw,14.5px);line-height:1.34}
+.cine .flow div{grid-template-columns:3.3em 1fr;gap:10px;padding:4px 0}
+.cine .flow dd{font-size:clamp(13.5px,1.02vw,15.5px);line-height:1.28}
+.cine .hood,.cine .names{margin-top:0;font-size:clamp(12.5px,.92vw,14px);line-height:1.34}
+.cine .hood{padding-top:6px}
+.cine .hood b,.cine .names b,.cine .act figcaption b{display:inline;margin-right:.35em}
+.cine .scr{font-size:clamp(12px,.9vw,13.5px);padding:9px 11px 11px}
+.cine .act figcaption{margin-top:7px;font-size:clamp(13.5px,1.04vw,15.5px);line-height:1.3}
+.cine .act figcaption p + p{margin-top:4px}
+.cine .act figcaption p:first-child b{color:var(--lamp)}
+.cine .learned{margin-top:0;font-size:clamp(13px,.98vw,14.5px);line-height:1.34}
+/* on the film the rows of the small screen come up one after another the first time it is on show, and stay */
+.cine .act .row{opacity:0;translate:0 5px;transition:opacity .35s ease,translate .35s ease}
+.cine .act.play .row{opacity:1;translate:none;transition-delay:calc(var(--i)*.3s)}
+.cine .act.play .row.st.now::before{animation:glowing 1.4s ease-in-out infinite}
+.cine .offline{display:none}
+.cine .scene.off .offline{display:block}
+.cine .scene.off .say{display:none}
+.cine .scene.off .it:not(.state){visibility:hidden}
+.cine .scene.off .leaders,.cine .scene.off .anchor{display:none}
+.power{justify-self:start;align-items:center;gap:9px;padding:4px 11px 4px 5px;border:1px solid var(--edge);border-radius:7px;background:var(--enamel);color:var(--ink);font:500 12px var(--display);font-stretch:125%;cursor:pointer;transition:background-color .8s ease,border-color .8s ease,color .8s ease}
+.pw-track{position:relative;flex:none;width:34px;height:18px;border-radius:4px;background:#0a0b0c}
+.power[aria-pressed="true"] .pw-track{background:linear-gradient(90deg,var(--lamp) 0 15px,#0a0b0c 15px)}
+.pw-knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:2px;background:repeating-linear-gradient(90deg,#e8e8e4 0 3px,#b9bdbf 3px 4px);transition:transform .18s ease}
+.power[aria-pressed="true"] .pw-knob{transform:translateX(16px)}
+.pw-state{white-space:nowrap}
+.power[aria-pressed="true"] .pw-state{color:var(--lamp)}
+.cine .leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.leaders path{fill:none;stroke:var(--line);stroke-width:1;transition:stroke .8s ease}
+
+/* the lab */
+.cine .table{position:absolute;left:0;top:var(--bar);width:100vw;height:var(--u);max-width:none;margin:0;padding:0;animation:appear 2.2s both}
+/* the camera is never quite still */
+@keyframes handheld{from{transform:scale(1) translate(-.12%,.08%)}to{transform:scale(1.008) translate(.12%,-.1%)}}
+.cine .tcrop{position:absolute;inset:0;overflow:hidden;animation:handheld 11s ease-in-out infinite alternate}
+.cine .tplate{position:absolute;left:calc(50% - var(--pw)/2);top:calc(50% - var(--ph)/2);width:var(--pw);height:var(--ph);transform:scale(var(--tz,1)) translate(calc((50 - var(--fx,50))*1%),calc((50 - var(--fy,50))*1%))}
+.cine .tplate img,.cine .tplate video{position:absolute;inset:0;width:100%;height:100%}
+/* Once it can act on its own, a glass tube comes down round it (--td) and fills from the bottom with light blue liquid (--tl), and stays until what it is fed
+   is clean. Behind the figure the liquid is dense enough to hide the room; in front of it a thinner wash tints the figure too, with bubbles rising. */
+.cine .tubex,.cine .tubeg{position:absolute;pointer-events:none;opacity:clamp(0,calc(var(--td,0)*30),1)}
+.tubein,.tglass{position:absolute;inset:0;border-radius:50%/3.6%;clip-path:inset(0 0 calc((1 - var(--td,0))*100%) 0)}
+.tubein{overflow:hidden;-webkit-mask:url(assets/tube-mask.webp) center/100% 100% no-repeat;mask:url(assets/tube-mask.webp) center/100% 100% no-repeat}
+.liq,.bub{position:absolute;inset:0;border-radius:50%/3.6%;clip-path:inset(calc((1 - var(--tl,0))*100%) 0 0 0)}
+.liq.back{background:linear-gradient(rgba(188,228,247,.9),rgba(140,203,238,.93))}
+.liq.front{background:linear-gradient(90deg,rgba(104,180,228,.5),rgba(150,210,244,.22) 20%,rgba(160,216,246,.15) 50%,rgba(150,210,244,.22) 80%,rgba(104,180,228,.5)),
+  radial-gradient(ellipse 60% 38% at 50% 40%,rgba(255,255,255,.2),transparent 72%)}
+.bub{width:100%;height:100%}
+/* the surface of the liquid, rising */
+.surf{position:absolute;left:0;right:0;top:calc((1 - var(--tl,0))*100% - 1.7%);height:3.4%;border-radius:50%;border:1.5px solid rgba(255,255,255,.92);background:rgba(206,236,250,.4);opacity:clamp(0,calc(var(--tl,0)*30),1)}
+.tglass{border:1.5px solid rgba(240,250,255,.85);
+  background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.05) 4.5%,transparent 15%,rgba(255,255,255,.16) 18%,transparent 22%,transparent 77%,rgba(255,255,255,.1) 82%,transparent 87%,rgba(255,255,255,.04) 95.5%,rgba(255,255,255,.42));
+  box-shadow:inset 0 0 22px rgba(120,190,235,.28)}
+/* the open end of the tube, travelling down ahead of it */
+.trim{position:absolute;left:-.6%;right:-.6%;top:calc(var(--td,0)*100% - 2%);height:4%;border-radius:50%;border:2px solid rgba(240,250,255,.95);box-shadow:0 0 16px rgba(150,210,250,.6),inset 0 0 10px rgba(150,210,250,.4);
+  opacity:clamp(0,calc((1 - var(--td,0))*12),1)}
+/* the moving take lies over the sharp still only where something moves: the technicians, the reels, the hoses. Everything that stands still, and it itself, stays the still */
+.cine .tplate .live{object-fit:fill;opacity:0;transition:opacity 1.4s ease;-webkit-mask:url(assets/live-mask.webp) center/100% 100% no-repeat;mask:url(assets/live-mask.webp) center/100% 100% no-repeat}
+.cine .tplate .live.on{opacity:1}
+/* its face is its own high-definition picture laid on the wide shot. In the room only its head shows through; as the camera goes in on it the opening widens until the whole close-up is on screen */
+.cine .face{position:absolute;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse calc(var(--erx)*var(--fk,1)) calc(var(--ery)*var(--fk,1)) at var(--ex) var(--ey),#000 91%,transparent 100%);
+  mask-image:radial-gradient(ellipse calc(var(--erx)*var(--fk,1)) calc(var(--ery)*var(--fk,1)) at var(--ex) var(--ey),#000 91%,transparent 100%)}
+.cine .f0{opacity:clamp(0,calc((1 - var(--fo,0))*40),1)}
+.cine .f2{opacity:var(--fo,0)}
+/* it blinks */
+.cine .face .lid{opacity:0;animation:blink 5.4s linear infinite}
+.cine .f2 .lid{animation-duration:6.6s;animation-delay:-2.2s}
+@keyframes blink{0%,93.6%{opacity:0}95.2%,97%{opacity:1}98.6%,100%{opacity:0}}
+/* and the lens that is still its other eye is live */
+.lens{position:absolute;width:2.2%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(170,255,220,.95),rgba(60,220,160,.4) 46%,transparent);animation:glowing 2.8s ease-in-out infinite}
+/* the clear hoses that are in the picture, from each machine across the floor to the figure. Once a part is activated green liquid loads in from the machine
+   end (--hl runs 0 to 1 as you scroll), and then keeps moving. The drawing rides on the picture, so it moves and grows with the camera. */
+/* (its own layer, and the glints move in small steps: over a playing video anything smoother costs frames for nothing, they only travel a pixel at a time) */
+.cine .hoses{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transform:translateZ(0)}
+.hoses path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hcase{stroke:rgba(255,255,255,.66);stroke-width:10.5;opacity:clamp(0,calc(var(--hl,0)*10),1)}
+.hliq{stroke:var(--lamp);stroke-width:5.4;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--hl,0));opacity:clamp(0,calc(var(--hl,0)*60),.94)}
+.hflow{stroke:#c6fbe1;stroke-width:2.1;stroke-dasharray:15 61;opacity:clamp(0,calc((var(--hl,0) - .97)*40),.95)}
+.wire.on .hflow{animation:hflow 2.3s steps(34) infinite}
+.wire:nth-child(2n).on .hflow{animation-duration:2.9s}
+.wire:nth-child(3n).on .hflow{animation-duration:2.6s;animation-delay:-1.1s}
+@keyframes hflow{to{stroke-dashoffset:-76}}
+/* once the room is the finished picture, the moving take underneath it is out of sight: it is taken away so nothing has to be drawn through it */
+.cine .tplate .live.out{display:none}
+.cine .final{opacity:var(--fo,0)}
+/* its human body goes on one panel at a time, wiped in from the top of each panel */
+.cine .tplate .suit{display:block;--s:0;opacity:clamp(0,calc(var(--s)*5),1);
+  -webkit-mask-image:linear-gradient(#000 calc(var(--s)*130% - 30%),transparent calc(var(--s)*130%));mask-image:linear-gradient(#000 calc(var(--s)*130% - 30%),transparent calc(var(--s)*130%))}
+.wire{opacity:var(--wo,1)}
+.pin{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 2px var(--room),0 0 10px var(--lamp);opacity:0;transform:scale(.3);transition:opacity .5s ease,transform .5s ease}
+.pin.lit{opacity:var(--pk,1);transform:none}
+.cine .pin{scale:calc(1/var(--tz,1))}
+/* a numbered lamp on each machine: white until its part is connected, green after */
+.mark{position:absolute;place-items:center;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:1.5px solid var(--line);background:var(--enamel);color:var(--ink2);font:500 11px/1 var(--display);font-stretch:112%;text-decoration:none;box-shadow:0 1px 5px rgba(20,30,35,.22);transition:background-color .5s ease,border-color .5s ease,color .5s ease}
+.mark b{font-weight:600}
+.mark.lit{background:var(--lamp);border-color:var(--lamp);color:#fff}
+.mark::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid var(--lamp);opacity:0}
+.mark.now::after{animation:ping 1.6s ease-out infinite}
+.cine .mark{display:grid;pointer-events:auto;opacity:var(--up,1);scale:calc((.4 + .6*var(--up,1))/var(--tz,1))}
+.cine .chart{position:absolute;inset:0;display:block;margin:0;pointer-events:none}
+/* the names of the machines, in two short lists on the bare wall in the top corners: the left tables on the left, the right tables on the right.
+   They come up one by one once the room is first in view, and again at the end when all of it is connected */
+.cine .tag{position:absolute;left:max(2.6vw,calc(50% - var(--pw)/2 + 1.8vw));top:calc(max(2.2svh,(var(--u) - var(--ph))/2 + 1.6svh) + var(--row)*1.56em);white-space:nowrap;font-size:clamp(12px,1.02vw,15px);text-shadow:0 0 10px var(--room),0 0 3px var(--room);
+  --t:clamp(0,calc((var(--p,0) - var(--a))/.04),1);--o:clamp(0,calc((.6 - var(--p,0))/.04),1);
+  --ht:clamp(0,calc((var(--hp,0) - var(--ha))/.05),1);--ho:clamp(0,calc((.985 - var(--hp,0))/.03),1);
+  opacity:max(min(var(--t),var(--o)),min(var(--ht),var(--ho)))}
+.cine .tag.rt{left:auto;right:max(2.6vw,calc(50% - var(--pw)/2 + 1.8vw));flex-direction:row-reverse}
+.cine .tag.rt b{text-align:right}
+.cine .tag.lit b{color:var(--lamp)}
+/* at the end each name also says what the agent bot can do now that the part is activated */
+.cine .tag em{opacity:var(--t)}
+.cine .tag.rt em::before{content:none}
+.cine .tag.rt em::after{content:"·";margin-left:.6em;color:var(--quiet)}
+.cine .fin .card{left:50%;top:calc(var(--bar) + var(--tt,1.6svh));translate:-50% 0;width:min(50vw,620px);text-align:center;text-shadow:0 0 14px var(--room),0 0 4px var(--room)}
+.cine .fin .card h2{font-size:clamp(24px,2.5vw,38px)}
+.cine .fin .card .lede{margin:8px auto 0;font-size:clamp(15px,1.15vw,18px)}
+.cine .led{position:absolute;left:50%;top:calc(var(--bar) + var(--tt,1.6svh));translate:-50% 0;width:min(50vw,700px);margin:0;text-align:center;text-shadow:0 0 14px var(--room),0 0 4px var(--room)}
+.cine .led h2{font-size:clamp(20px,2.1vw,31px);color:var(--ink2)}
+.cine .proof{grid-template-columns:repeat(4,1fr);gap:0 16px;margin-top:11px;text-align:left;font-size:clamp(11.5px,.9vw,13.5px);line-height:1.25}
+.cine .proof li{padding-top:6px}
+.cine .next{position:absolute;left:50%;bottom:3.2svh;translate:-50% 0;width:min(84vw,760px);margin:0;text-align:center;font-size:clamp(15px,1.3vw,19px);text-shadow:0 0 14px var(--room),0 0 4px var(--room)}
+.cine .scrim{display:block;position:absolute;left:0;right:0;bottom:0;height:30svh;background:linear-gradient(transparent,var(--room) 70%);pointer-events:none}
+.cine .thesis{position:absolute;left:50%;bottom:2.4svh;translate:-50% 0;width:min(92vw,960px);margin:0;text-align:center}
+
+/* tubes */
+.cine .tubes{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cine .t-wall.sup,.cine .t-bore.sup,.cine .t-liq.sup{display:none}
+.tube path{fill:none;stroke-linecap:round}
+.t-wall{stroke:var(--tube-wall);stroke-width:13;transition:stroke .8s ease}
+.t-bore{stroke:var(--tube-bore);stroke-width:10;transition:stroke .8s ease}
+.tube{--l1:#b9c1c6;--l2:#fbfcfc;--l3:#727d85}
+.tube:nth-of-type(3n+2){--l1:#e2e5e5;--l2:#fff;--l3:#8d979d}
+.tube:nth-of-type(3n){--l1:#98a2a8;--l2:#eceeee;--l3:#566067}
+.t-liq{stroke:var(--l1);stroke-width:7}
+.t-flow{stroke:var(--l2);stroke-width:3.2;stroke-dasharray:7 22 3 31 5 26}
+.t-flow.back{stroke:var(--l3);stroke-width:2.4;stroke-dasharray:9 30 4 38 6 24}
+.tube.off .t-liq,.tube.off .t-flow{opacity:0}
+
+/* the room: slow fog */
+.cine .fogs{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;transition:opacity .8s ease}
+.fogs i{position:absolute;width:80vmax;height:52vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(168,180,186,.2),transparent)}
+.fogs i:nth-child(1){left:-20vmax;bottom:-22vmax}
+.fogs i:nth-child(2){right:-26vmax;top:-10vmax}
+
+/* ---------- motion ---------- */
+.cine .bar{animation:appear 1.4s 3s both}
+.cine .hero h1 span{animation:appear 1.6s both}
+.cine .hero h1 span:nth-child(1){animation-delay:.7s}
+.cine .hero h1 span:nth-child(2){animation-delay:1.4s}
+.cine .hero-name{animation:appear 1.4s .3s both}
+.cine .hero-lede{animation:appear 1.4s 2.5s both}
+.cine .hero.on .cue{animation:cue 2.4s 3.8s ease-in-out infinite both}
+.cine .fogs i:nth-child(1){animation:drift 38s ease-in-out infinite alternate}
+.cine .fogs i:nth-child(2){animation:drift 51s ease-in-out infinite alternate-reverse}
+.scene.live.on .m-needle{animation:sway 3.6s ease-in-out infinite alternate}
+.scene.live.on .vu.b .m-needle{animation-duration:2.9s;animation-delay:-1.3s}
+.scene.live.on .w-fil{animation:glowing 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.5s)}
+.scene.live.on .w-reel{animation:spin 7s linear infinite}
+.scene.live.on .c-rotor{animation:spin 2.8s linear infinite}
+.scene.live.on .c-drop{animation:drip 1.7s ease-in infinite}
+.scene.live.on .w-tune{animation:tune 6s ease-in-out infinite}
+.scene.live.on .w-pulse.drop{animation:drop 1.8s ease-in infinite}
+.scene.live.on .w-seg.on:nth-child(3n),.scene.live.on .w-capx.hot{animation:glowing 2.2s ease-in-out infinite}
+.tube.live .t-flow{animation:flow 3.1s linear infinite}
+.tube.live .t-flow.back{animation:flowback 4.3s linear infinite}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);transform-origin:top;opacity:0}}
+@keyframes drift{to{transform:translate(18vmax,-8vmax) scale(1.15)}}
+@keyframes sway{from{transform:rotate(-14deg)}to{transform:rotate(20deg)}}
+@keyframes glowing{50%{opacity:.35}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
+@keyframes drip{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}100%{transform:translateY(13px);opacity:0}}
+@keyframes tune{0%,100%{transform:translateX(-150px)}35%,80%{transform:translateX(0)}}
+@keyframes drop{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-94}}
+@keyframes flowback{to{stroke-dashoffset:111}}
+
+/* ---------- v15, v16: the strategy term beside each title; the rig over the bed ---------- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:6px}
+.trow h2{margin-top:0}
+.sterm{flex:none;padding:4px 10px;border:1px solid var(--edge);border-radius:7px;background:var(--enamel);font:500 13px/1.25 var(--display);font-stretch:125%;color:var(--ink2);white-space:nowrap}
+/* a long title sends its term to a second line; the unit and the list start under the title block, however tall it came out (--hh, measured by the script) */
+.cine .part{--gy:calc(var(--ty) + var(--hh,58px) + 5px + var(--gw)*60/672);--fy:calc(var(--ty) + var(--hh,58px) + 3px)}
+/* (the list of parts under the plain page's picture no longer runs off a narrow screen) */
+.chart{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tag{flex-wrap:wrap}
+/* the hall carries on up above the room picture in a strip of its own, which runs out into white; the rig hangs up there */
+.attic{position:absolute;left:0;bottom:100%;width:100%;height:20%}
+.cine .tplate .attic{inset:auto 0 100% 0;height:20%}
+/* (the rig on a layer of its own, so the moving clip under it does not have it redrawn) */
+.cine .rig{transform:translateZ(0)}
+/* the rig is its own picture, laid over the room (and over the glass tube, which comes down out of its underside). Its stem fades out into the white above it.
+   It watches: the glow on its lens breathes, and the ring of small lights round the lens runs in two sets that take turns */
+.rig{position:absolute;pointer-events:none}
+.rig img{position:absolute;inset:0;width:100%;height:100%}
+.rig i{position:absolute;pointer-events:none}
+.iris{width:12%;aspect-ratio:2.1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(200,230,255,.5),rgba(60,130,255,.34) 46%,transparent 80%)}
+.eyes{inset:0;background-repeat:no-repeat}
+.cine .rig .iris{animation:rigglow 3.6s steps(6) infinite alternate;will-change:opacity}
+.cine .rig .eyes{animation:rigscan 2.8s step-end infinite;will-change:opacity}
+.cine .rig .eyes.b{animation-delay:-1.4s}
+@keyframes rigscan{0%{opacity:1}50%{opacity:.22}}
+@keyframes rigglow{from{opacity:.45}to{opacity:1}}
+/* the lines of the wide shots stand on white above the rig, so each block of them is kept low:
+   my path and the line that explains it take turns in the same place; the four proofs of the ending stand in the top corners, two a side, until the names of the parts come up there */
+@media (min-width:861px){
+  .cine .story{display:grid}
+  .cine .track,.cine .s-sub{grid-area:2/1}
+  .cine .s-sub{align-self:start;margin:13px auto 0}
+  .cine .led{left:0;translate:none;width:100vw}
+  .cine .proof{position:absolute;left:max(2.6vw,calc(50% - var(--pw)/2 + 1.8vw));right:max(2.6vw,calc(50% - var(--pw)/2 + 1.8vw));top:calc(2.2svh - var(--tt,0px));grid-template-columns:minmax(0,17vw) 1fr minmax(0,17vw);gap:9px 0;margin:0;
+    opacity:clamp(0,calc((.41 - var(--p,0))/.03),1)}
+  .cine .proof li{padding-top:5px}
+  .cine .proof li:nth-child(1){grid-area:1/1}.cine .proof li:nth-child(2){grid-area:2/1}.cine .proof li:nth-child(3){grid-area:1/3}.cine .proof li:nth-child(4){grid-area:2/3}
+}
+/* the last line of the ending stands on the floor of the room, which now has hoses running over it: it gets a plate of its own to stand on */
+.cine .next{width:max-content;max-width:min(84vw,760px);padding:6px 16px 7px;border:1px solid color-mix(in srgb,var(--edge) 70%,transparent);border-radius:8px;background:color-mix(in srgb,var(--enamel) 90%,transparent);text-shadow:none}
+
+/* ---------- narrow screens: the lab becomes a band across the top, and the camera travels along it ---------- */
+@media (max-width:860px){
+  .bar-now{display:none}
+  .dots{gap:4px}.dot{width:7px;height:7px}
+  .cine .screen{--th:calc(var(--u)*.3);--tw:min(100vw,calc(var(--u)*.5));--pw:calc(var(--tw)*1.83);--cx:6vw;--cw:88vw;--po:0;
+    --gw:min(92vw,calc(var(--u)*.5));--gy:calc(var(--bar) + var(--th) + var(--u)*.075);--fy:calc(var(--bar) + var(--th) + 2px);}
+  .cine .part.lt{--cx:6vw}
+  .cine .table{height:var(--th);transition:height .6s cubic-bezier(.6,0,.2,1)}
+  .cine .screen.far .table{height:var(--tw)}
+  .cine .tcrop{-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+  .cine .haze{display:none}
+  .cine .hero .opening{left:6vw;width:88vw;top:calc(var(--bar) + var(--tw) + (var(--u) - var(--tw))*.42)}
+  .cine .hero h1{font-size:clamp(38px,11vw,60px)}
+  .cine .veil{display:none}
+  .cine .story{left:6vw;translate:none;width:88vw;top:calc(var(--bar) + var(--tw) + var(--u)*.02);text-align:left}
+  .cine .s-line{font-size:clamp(21px,5.8vw,30px)}
+  .cine .track{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:12px 0;font-size:13.5px}
+  .cine .track::before{display:none}
+  .cine .track li{display:flex;align-items:baseline;gap:6px}
+  .cine .track li:last-child{grid-column:1/-1}
+  .cine .track i{flex:none;width:7px;height:7px;margin:0;box-shadow:none;translate:0 -1px}
+  .cine .track span{font-size:12px}
+  .cine .s-sub{margin:0;font-size:15px}
+  .cine .hero .line{left:6vw;width:88vw;top:calc(var(--bar) + var(--tw) + (var(--u) - var(--tw))*.34);translate:0 -50%;text-align:left;font-size:clamp(22px,6vw,34px)}
+  /* on a phone the title stands in the top corner of the picture, clear of the hose that runs from the unit up into it */
+  .cine .ptitle{left:0;top:var(--bar);width:auto;max-width:86vw;padding:7px 34px 13px 6vw;background:linear-gradient(90deg,color-mix(in srgb,var(--room) 90%,transparent) 58%,transparent)}
+  .cine .ptitle{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:9px}
+  .cine .trow{display:contents}
+  .cine .ptitle .eyebrow{grid-area:1/1}
+  .cine .sterm{grid-area:1/2;justify-self:start;padding:2px 7px;font-size:11px}
+  .cine .ptitle h2{grid-area:2/1/3/3;font-size:min(26px,var(--fs,26px))}
+  .cine .card{top:calc(var(--bar) + var(--th) + (var(--u) - var(--th))*.46)}
+  .cine .card h2{font-size:clamp(30px,9vw,52px)}
+  .cine .card .lede{font-size:17px}
+  .cine .unit{left:calc(50vw - var(--gw)/2)}
+  .cine .part.lt .port-r{display:none}
+  .cine .feed{left:calc(6vw - 12px);width:calc(88vw + 24px);padding:0 12px;bottom:6px}
+  .cine .feed-in{gap:10px}
+  .cine .say,.cine .offline{font-size:clamp(17px,4.7vw,21px)}
+  .cine .flow dd{font-size:14.5px}
+  .flow div,.terms div{padding:7px 0}
+  .cine .note dt,.cine .note dd,.cine .learned{font-size:14px}
+  .cine .names,.cine .hood{font-size:13px}
+  .cine .part .lede{font-size:15px}
+  .cine .scr{font-size:12px}
+  .cine .act figcaption{font-size:14.5px;margin-top:8px}
+  .t-wall{stroke-width:10}.t-bore{stroke-width:7.5}.t-liq{stroke-width:5}.t-flow{stroke-width:2.2}.t-flow.back{stroke-width:1.7}
+  .cine .part .leaders{display:none}
+  .hcase{stroke-width:12.5}.hliq{stroke-width:6.6}.hflow{stroke-width:2.7;stroke-dasharray:20 72}
+  .cine .fin .card{left:6vw;width:88vw;top:calc(var(--bar) + var(--tw) + var(--u)*.035);translate:none;text-align:left}
+  .cine .fin .card .lede{margin-left:0}
+  .cine .led{left:6vw;translate:none;width:88vw;top:calc(var(--bar) + var(--tw) + var(--u)*.03);text-align:left;--z:.4!important}
+  .cine .led h2{font-size:clamp(24px,6.6vw,34px)}
+  .cine .proof{grid-template-columns:1fr 1fr;gap:8px 16px;font-size:13.5px}
+  .cine .next{left:6vw;translate:none;width:88vw;bottom:5svh;text-align:left;font-size:16px;--z:.4!important}
+  .mark{width:15px;height:15px;margin:-7.5px 0 0 -7.5px;font-size:8px;border-width:1px}
+  .cine .fin .card h2{font-size:clamp(28px,8vw,44px)}
+  .cine .fin .lede{display:none}
+  .cine .chart{position:absolute;inset:auto 6vw auto 6vw;top:calc(var(--tw) + var(--u)*.05);display:grid;grid-template-columns:1fr 1fr;gap:7px 18px}
+  .cine .tag,.cine .tag.rt{position:static;flex-direction:row;white-space:normal;font-size:14px;opacity:min(var(--t),var(--o))}
+  .cine .tag.rt b{text-align:left}
+  .cine .tag,.cine .tag.rt{display:grid;grid-template-columns:1.7em 1fr;column-gap:.2em;align-items:baseline;line-height:1.2}
+  .cine .tag em{grid-column:2;font-size:12.5px}
+  .cine .tag em::before,.cine .tag.rt em::after{content:none}
+  .cine .thesis{bottom:6svh}
+}
+@media (max-width:860px) and (max-height:740px){
+  .cine .screen{--th:calc(var(--u)*.25);--gw:min(92vw,calc(var(--u)*.44))}
+  .cine .flow dd,.cine .note dt,.cine .note dd,.cine .learned{font-size:13px}
+  .cine .names,.cine .hood{font-size:12px}
+  .cine .part .lede{font-size:14px}
+  .cine .say,.cine .offline{font-size:16px}
+  .cine .scr{font-size:11.5px;padding:8px 10px 9px}.scr-b{gap:4px}.scr-h{margin-bottom:5px}
+  .cine .act figcaption{font-size:13.5px;margin-top:7px}
+  .cine .tag,.cine .tag.rt{font-size:13px}
+  .cine .chart{top:calc(var(--tw) + var(--u)*.04);gap:4px 18px}
+  .cine .tag em{display:none}
+}
+@media (max-width:860px){
+  .cine .next{max-width:none;padding:0;border:0;border-radius:0;background:none}
+  .cine .part{--gy:calc(var(--bar) + var(--th) + var(--u)*.075);--fy:calc(var(--bar) + var(--th) + 2px)}
+}
+@media (max-width:860px){
+  .cine .track li{--z:.66!important}
+}
+
+/* ================= v18: each part is an organ. It comes out of the figure, stands in the middle of the screen, and its pieces are named round it ================= */
+.soft,.visor,.lines{display:none}
+/* the title: what a strategist calls the part, then its name */
+.tt{color:var(--quiet);font-weight:500}
+.tt::after{content:"/";margin:0 .32em 0 .36em;font-weight:400;color:var(--edge)}
+.pn{color:var(--ink)}
+.eyebrow span::before{content:"·";margin:0 .5em}
+.part>.lede{margin-top:14px}
+.organ{position:relative;margin:30px 0 0;width:min(100%,440px);aspect-ratio:var(--ar)}
+.organ img{display:block;width:100%;height:100%}
+.spot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--glass);color:#fff;font:600 11px/20px var(--display);font-style:normal;text-align:center;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 10px rgba(116,229,178,.95)}
+.calls{list-style:none;display:grid;gap:9px;max-width:600px;margin:22px 0 0;padding:0}
+.call{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;padding:9px 13px;border:1px solid var(--hair);border-radius:9px;background:var(--enamel)}
+.call i{grid-row:1/3;align-self:start;width:20px;height:20px;border-radius:50%;background:var(--glass);color:#fff;font:600 11px/20px var(--display);font-style:normal;text-align:center}
+.call b{font-stretch:125%;font-weight:600;font-size:15px;line-height:1.25}
+.call span{grid-column:2;font-size:14px;line-height:1.3;color:var(--ink2)}
+.career{max-width:38em;margin-top:22px;font-size:clamp(16px,1.4vw,19px);line-height:1.36}
+.career>b{display:block;margin-bottom:3px;font-stretch:125%;font-weight:500;font-size:13px;color:var(--quiet)}
+.career>b span{color:var(--lamp)}
+.career>b span::before{content:"·";margin:0 .5em;color:var(--quiet)}
+.career .nowcan{margin-top:6px;font-size:.84em;color:var(--ink2)}
+.career .nowcan b{font-stretch:125%;font-weight:600;font-size:.9em;color:var(--quiet);margin-right:.4em}
+/* the tube: pink liquid, still */
+.liq.back{background:linear-gradient(90deg,rgba(238,168,196,.92),rgba(249,212,226,.88) 20%,rgba(253,228,237,.86) 46%,rgba(251,220,232,.87) 70%,rgba(238,168,196,.92))}
+.liq.front{background:linear-gradient(90deg,rgba(232,128,168,.46),rgba(246,186,209,.2) 20%,rgba(248,198,217,.13) 50%,rgba(246,186,209,.2) 80%,rgba(232,128,168,.46)),
+  radial-gradient(ellipse 60% 38% at 50% 40%,rgba(255,255,255,.2),transparent 72%)}
+.surf{background:rgba(252,216,229,.42)}
+.tglass{box-shadow:inset 0 0 22px rgba(236,150,186,.26)}
+.trim{box-shadow:0 0 16px rgba(244,170,200,.6),inset 0 0 10px rgba(244,170,200,.4)}
+
+.cine .screen{--oc:calc(var(--bar) + var(--u)*.622);--oh:calc(var(--u)*.44);--ow:min(36vw,calc(var(--u)*.6));--kw:clamp(190px,21vw,300px)}
+.cine .lines{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cine .lines path{fill:none;stroke:var(--ink2);stroke-width:1.15}
+.cine .haze,.cine .part.lt .haze{left:0;right:0;width:auto;top:var(--bar);bottom:0;
+  background:linear-gradient(color-mix(in srgb,var(--room) 88%,transparent),transparent 30%,transparent 74%,color-mix(in srgb,var(--room) 78%,transparent))}
+.cine .ptitle{left:0;right:0;width:auto;top:calc(var(--bar) + var(--u)*.02);padding:0 3vw;text-align:center}
+.cine .ptitle .eyebrow{font-size:12.5px}
+.cine .trow{display:block;margin:2px 0 0}
+.cine .ptitle h2{display:inline-block;font-size:min(clamp(34px,5.1vw,76px),var(--fs,999px));line-height:1.03;letter-spacing:-.008em;white-space:nowrap;color:var(--ink);text-shadow:0 0 18px var(--room),0 0 6px var(--room)}
+.cine .part>.lede{position:absolute;left:50%;translate:-50% 0;bottom:max(2.2svh,12px);width:min(66vw,780px);max-width:none;margin:0;text-align:center;
+  font-size:clamp(14.5px,1.22vw,18px);line-height:1.3;color:var(--ink2);text-shadow:0 0 12px var(--room),0 0 4px var(--room)}
+.cine .organ{position:absolute;left:50%;top:var(--oc);translate:-50% -50%;margin:0;width:min(var(--ow),calc(var(--oh)*var(--ar)));
+  transform:translate(var(--ox,0px),var(--oy,0px)) scale(var(--os,1));opacity:var(--oo,0);will-change:transform,opacity}
+.cine .organ::before{content:"";position:absolute;inset:-24%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(36,52,64,.2),rgba(36,52,64,.08) 56%,transparent)}
+.cine .screen.measuring .organ{transform:none}
+.cine .part:not(.on) .organ,.cine .part:not(.on) .calls,.cine .part:not(.on) .lines{visibility:hidden}
+.cine .spot{opacity:min(var(--t),var(--o))}
+.cine .calls{position:absolute;inset:0;display:block;max-width:none;margin:0}
+.cine .call{position:absolute;top:calc(var(--oc) + (var(--r) + .5 - var(--n)/2)*var(--oh)*1.1/var(--n));translate:0 -50%;width:var(--kw);box-shadow:0 10px 24px rgba(25,35,40,.1)}
+.cine .call.L{right:calc(50% + var(--ow)/2 + 3.2vw)}
+.cine .call.R{left:calc(50% + var(--ow)/2 + 3.2vw)}
+.cine .call b{font-size:clamp(13.5px,1.08vw,15.5px)}
+.cine .call span{font-size:clamp(12.5px,.98vw,14px)}
+.cine .career{position:absolute;left:50%;translate:-50% 0;top:calc(var(--bar) + var(--u)*.02 + var(--hh,90px) + 7px);width:min(82vw,1000px);max-width:none;margin:0;padding:10px 20px 11px;border:1px solid var(--hair);border-radius:11px;
+  background:color-mix(in srgb,var(--enamel) 93%,transparent);text-align:center;font-size:clamp(16.5px,1.5vw,21px);line-height:1.3;box-shadow:0 12px 28px rgba(25,35,40,.1)}
+.cine .career>b{font-size:clamp(13.5px,1.1vw,15.5px)}
+/* the room, soft: it lies over the sharp picture while an organ is out */
+.cine .tplate .soft{display:block;opacity:var(--sf,0);pointer-events:none}
+/* a readout on the glass of the two technicians at the bed */
+.cine .visor{display:block;position:absolute;overflow:hidden;mix-blend-mode:screen;opacity:calc(1 - var(--fo,0)*4);pointer-events:none;background:rgba(110,225,255,.1)}
+.visor b{position:absolute;left:-35%;top:-35%;width:170%;height:170%;rotate:33deg;
+  background:repeating-linear-gradient(90deg,#cffcff 0 5px,transparent 5px 8px,#cffcff 8px 10px,transparent 10px 16px) 0 36%/100% 1.6px no-repeat,
+   repeating-linear-gradient(90deg,#cffcff 0 9px,transparent 9px 12px,#cffcff 12px 14px,transparent 14px 23px) 0 42%/100% 1.6px no-repeat,
+   repeating-linear-gradient(90deg,#8af3ff 0 3px,transparent 3px 6px) 22% 48%/46% 1.6px no-repeat,
+   repeating-linear-gradient(90deg,#cffcff 0 12px,transparent 12px 15px,#cffcff 15px 17px,transparent 17px 27px) 0 54%/100% 1.6px no-repeat,
+   repeating-linear-gradient(90deg,#cffcff 0 4px,transparent 4px 7px,#cffcff 7px 13px,transparent 13px 19px) 0 60%/100% 1.6px no-repeat,
+   linear-gradient(90deg,transparent,#e8feff,transparent) 0 0/100% 1px no-repeat;
+  animation:visor 2.6s steps(9) infinite,visorscan 3.4s linear infinite}
+.visor.b b{rotate:-33deg;animation-delay:-1.1s,-1.7s}
+@keyframes visor{to{background-position:-48px 36%,46px 42%,22% 48%,-54px 54%,38px 60%,0 0}}
+@keyframes visorscan{0%{background-position-y:36%,42%,48%,54%,60%,30%}100%{background-position-y:36%,42%,48%,54%,60%,68%}}
+
+@media (max-width:860px){
+  .cine .screen{--oh:calc(var(--th)*.64 + var(--u)*.055);--oc:calc(var(--bar) + 86px + var(--oh)/2);--ow:76vw}
+  .cine .ptitle{display:block;top:var(--bar);max-width:none;padding:6px 5vw 12px;text-align:left;background:linear-gradient(color-mix(in srgb,var(--room) 90%,transparent) 62%,transparent)}
+  .cine .ptitle .eyebrow{font-size:11.5px}
+  .cine .ptitle h2{display:block;font-size:min(30px,var(--fs,999px));white-space:normal}
+  .cine .ptitle h2 span{display:table;white-space:nowrap}
+  .cine .ptitle h2 .tt{font-size:.5em;line-height:1.3}
+  .cine .ptitle h2 .tt::after{content:none}
+  .cine .part>.lede{display:none}
+  .cine .calls{inset:auto 5vw 10px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;align-items:start}
+  .cine .call,.cine .call.L,.cine .call.R{position:static;translate:none;width:auto;column-gap:7px;padding:6px 8px;box-shadow:none}
+  .cine .call i{width:17px;height:17px;font-size:10px;line-height:17px}
+  .cine .call b{font-size:12.5px}
+  .cine .call span{font-size:11.5px;line-height:1.25}
+  .cine .spot{width:17px;height:17px;margin:-8.5px 0 0 -8.5px;font-size:10px;line-height:17px}
+  .cine .career{left:5vw;right:5vw;translate:none;width:auto;top:calc(var(--bar) + 92px + var(--oh));padding:8px 12px 9px;text-align:left;font-size:14.5px;line-height:1.3}
+  .cine .career>b{font-size:12.5px}
+  .cine .career .nowcan{display:none}
+}
+@media (max-width:860px) and (max-height:740px){
+  .cine .call span{display:none}
+  .cine .career{font-size:13px}
+  .cine .career>b{font-size:12px}
+}
+/* my mark */
+.mk{display:inline-block;width:1.3em;height:1.22em;margin-right:.4em;vertical-align:-.2em;fill:currentColor}
+.osig{position:absolute;right:5%;bottom:4%;width:32px;height:30px;margin:0;color:var(--ink2);opacity:.85}
+.stamp{display:none}
+.cine .stamp{display:block;position:absolute;height:auto;aspect-ratio:60/56;margin:0;translate:-50% -50%;color:#8d979d;opacity:.5}
+.cine .osig{opacity:calc(min(1,var(--oo,0))*.85)}
+.bar-name{white-space:nowrap}
+@media (max-width:860px){.bar .mk{margin-right:.3em}}
+@media (max-width:400px){.bar .mk{display:none}}
+
+/* ---------- the units ---------- */
+.gear text{font-family:var(--display)}
+.gear *{transition:fill .8s ease,stroke .8s ease}
+.g-out{fill:none;stroke:var(--line);stroke-width:1.2}
+.c-case{fill:url(#gCase);stroke:var(--edge)}
+.c-foot,.port,.c-plug{fill:var(--chrome)}
+.c-trim{fill:var(--chrome);opacity:.55}
+.c-screw{fill:var(--shade);stroke:var(--edge);stroke-width:.6}
+.c-name{font-size:13px;font-weight:600;font-stretch:125%;fill:var(--ink)}
+.c-kind,.c-lab{font-size:9px;font-weight:500;fill:var(--quiet)}
+.c-kind{font-stretch:125%;letter-spacing:.04em}
+.c-pane{fill:url(#gPane)}
+.c-sheen{fill:#fff;opacity:.035}
+.c-ring{fill:var(--shade);stroke:var(--edge)}
+.c-knob,.c-cap{fill:url(#gKnob);stroke:var(--edge)}
+.c-tick,.c-lever{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.c-lever{stroke-width:4;stroke:var(--chrome)}
+.c-key{fill:url(#gKnob);stroke:var(--edge)}
+.c-key.lit{fill:var(--lamp);stroke:none}
+.c-keytxt{font-size:9px;font-weight:600;fill:var(--ink)}
+.c-key.lit+.c-keytxt{fill:#fff}
+.c-jack,.c-slot{fill:#202325}
+.c-hole{fill:#050606}
+.c-cable{fill:none;stroke:#2a2d2f;stroke-width:5;stroke-linecap:round}
+.c-dot{fill:var(--quiet)}
+.c-stopbase{fill:var(--shade);stroke:var(--edge)}
+.c-stop{fill:var(--red)}
+.c-stoptxt{font-size:11px;font-weight:700;font-stretch:125%;fill:#fff;letter-spacing:.08em}
+.c-lamp{fill:#3b4244}
+html:not(.cine) .c-lamp.lit,html:not(.cine) .c-lamp.pwr,.scene.live .c-lamp.lit,.scene.live .c-lamp.pwr{fill:var(--lamp)}
+html:not(.cine) .c-lamp.red,.scene.live .c-lamp.red{fill:var(--red)}
+.anchor{fill:var(--room);stroke:var(--lamp);stroke-width:1.5}
+.m-red{fill:none;stroke:var(--red);stroke-width:4}
+.m-cap{font-size:8px;font-weight:700;font-stretch:125%;letter-spacing:.12em;fill:#10212c}
+.m-needle{stroke:#0b0f13;stroke-width:1.6;stroke-linecap:round;transform:rotate(-30deg);transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+.w-txt{font-size:10px;font-weight:600;fill:var(--glow)}
+.w-txt.big{font-size:14px}.w-txt.xl{font-size:19px;font-stretch:125%}
+.w-dim{font-size:9px;font-weight:500;fill:#82958d}
+.w-dim.wide{font-stretch:125%;letter-spacing:.14em}
+.w-seg{fill:#1c2422}.w-seg.on{fill:var(--glow)}.w-seg.on.red{fill:var(--red)}
+.w-bulb{fill:rgba(255,255,255,.04);stroke:#62746c}
+.w-plate{fill:#27302d}
+.w-fil{fill:none;stroke:#ffb35c;stroke-width:3;stroke-linecap:round}
+.w-base,.w-port,.w-head,.w-plug{fill:#82958d}
+.w-chip,.w-card{fill:#161a19;stroke:#5f7068}
+.w-card.hot{stroke:var(--glow)}
+.w-bar{fill:#62746c}.w-bar.alt{fill:var(--glow);opacity:.75}
+.w-frame,.w-noscreen{fill:none;stroke:#4d5b55}
+.w-tick{stroke:#62746c;stroke-width:1}.w-tick.maj{stroke:#9db1a9;stroke-width:1.3}
+.w-needle{stroke:var(--glow);stroke-width:2}
+.w-needle-cap{fill:var(--glow)}
+.w-wire,.w-tape{fill:none;stroke:#82958d;stroke-width:1.4;stroke-linecap:round}
+.w-tape{stroke-width:3;stroke:#6a5a44}
+.w-pulse,.w-node,.w-hub{fill:var(--glow)}
+.w-socket{fill:#050606;stroke:#62746c}
+.w-pin{fill:#82958d}
+.w-disc{fill:#1a1f1e;stroke:#82958d;stroke-width:1.4}
+.w-hole{fill:#050606;stroke:#4d5b55}
+.w-check{fill:none;stroke:var(--glow);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.w-limit{stroke:var(--red);stroke-width:2}
+
+
+.c-maker{font-size:8px;font-weight:500;font-stretch:112%;letter-spacing:.03em;fill:var(--quiet)}
+.w-liq{fill:rgba(116,229,178,.07)}
+.w-heart{fill:rgba(116,229,178,.22);stroke:var(--glow);stroke-width:1.6;stroke-linejoin:round}
+.w-bub{fill:none;stroke:#82958d;stroke-width:1}
+.scene.live.on .w-heart{animation:beat 1.15s ease-in-out infinite}
+.scene.live.on .w-bub{animation:rise 2.6s ease-in infinite;animation-delay:calc(var(--i)*-.7s)}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.09)}28%{transform:scale(1)}42%{transform:scale(1.06)}56%{transform:scale(1)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-90px);opacity:0}}
+
 </style>
 </head>
 <body>
-<main>
-  <div class="row">
-    <span class="label">Unit 00 / Standby</span>
-    <span class="lamp" aria-hidden="true"></span>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gCase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-enamel"/><stop offset="1" class="s-shade"/></linearGradient>
+<linearGradient id="gPane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-glass-hi"/><stop offset="1" class="s-glass"/></linearGradient>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s-sky-hi"/><stop offset="1" class="s-sky"/></linearGradient>
+<symbol id="mark" viewBox="0 0 60 56"><g transform="translate(26,32) scale(.5)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><polygon points="0,-46 43.7,-14.2 27,37.2 -27,37.2 -43.7,-14.2"/><polygon points="17.6,-24.3 28.5,9.3 0,30 -28.5,9.3 -17.6,-24.3"/><path d="M0-46L17.6-24.3M0-46L-17.6-24.3M43.7-14.2L17.6-24.3M43.7-14.2L28.5 9.3M27 37.2L28.5 9.3M27 37.2L0 30M-27 37.2L0 30M-27 37.2L-28.5 9.3M-43.7-14.2L-28.5 9.3M-43.7-14.2L-17.6-24.3M17.6-24.3L14.3-4.6M28.5 9.3L8.8 12.1M0 30L-8.8 12.1M-28.5 9.3L-14.3-4.6M-17.6-24.3L0-15"/><polygon points="0,-15 14.3,-4.6 8.8,12.1 -8.8,12.1 -14.3,-4.6" fill="currentColor"/></g><path fill="currentColor" d="M48 13 58 1 56 14ZM47 13 39 3 42 15ZM49 15 56 16 53 21ZM47 15 42 17 45 22Z"/></symbol>
+<radialGradient id="gKnob" cx=".35" cy=".3" r=".9"><stop offset="0" class="s-knob-hi"/><stop offset="1" class="s-knob"/></radialGradient>
+</defs></svg>
+<header class="bar">
+  <a class="bar-name wide" href="#top"><svg class="mk" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg>David Sokolan</a>
+  <div class="bar-right">
+    <span class="bar-now" aria-live="polite"></span>
+    <nav class="dots" aria-label="The twelve parts"><a class="dot" href="#training" data-k="0" aria-label="Part 1: Training"></a><a class="dot" href="#tokens" data-k="1" aria-label="Part 2: Tokens and embeddings"></a><a class="dot" href="#attention" data-k="2" aria-label="Part 3: Attention"></a><a class="dot" href="#generation" data-k="3" aria-label="Part 4: Generation"></a><a class="dot" href="#prompt" data-k="4" aria-label="Part 5: Prompt engineering"></a><a class="dot" href="#context" data-k="5" aria-label="Part 6: Context engineering"></a><a class="dot" href="#rag" data-k="6" aria-label="Part 7: RAG"></a><a class="dot" href="#tools" data-k="7" aria-label="Part 8: Tools and MCP"></a><a class="dot" href="#harness" data-k="8" aria-label="Part 9: Agent harness"></a><a class="dot" href="#agents" data-k="9" aria-label="Part 10: Agents"></a><a class="dot" href="#data" data-k="10" aria-label="Part 11: Data"></a><a class="dot" href="#trust" data-k="11" aria-label="Part 12: Trust and control"></a></nav>
+    <div class="bar-meter"><svg class="meter" viewBox="0 0 200 120" role="img" aria-label="How much of it is human">
+<rect class="m-face" x="0" y="0" width="200" height="120" rx="6"/>
+<path class="m-arc" d="M15.7 79.3A110 110 0 0 1 184.3 79.3"/><path class="m-arc" d="M15.7 79.3L23.4 85.7M53.5 50.3L57.7 59.4M100 40V50M146.5 50.3L142.3 59.4M184.3 79.3L176.6 85.7"/>
+<line class="m-hand" x1="100" y1="150" x2="100" y2="46"/></svg></div>
   </div>
-  <h1>The lab is being built.</h1>
-  <p>Eight modules. One request. Opening soon.</p>
-  <hr>
-  <div class="row">
-    <span class="label">Signal chain</span>
-    <span class="label">Offline</span>
-  </div>
+</header>
+
+<main id="top">
+<div class="film" style="--total:45.80">
+<div class="screen">
+  <div class="fogs" aria-hidden="true"><i></i><i></i></div>
+
+  <section class="scene hero" data-len="3.2">
+    <span class="veil" aria-hidden="true"></span>
+    <div class="opening">
+      <p class="hero-name wide">David Sokolan</p>
+      <h1 class="wide"><span>I build</span> <span>AI agents.</span></h1>
+      <p class="hero-lede">This is an agent bot. It starts as a machine. Every part I activate makes it more human, and able to do more. Scroll, and build it with me.</p>
+    </div>
+    <div class="story">
+      <p class="s-line wide k rise" style="--a:0.3;--z:0.66;--d:0.05;--zd:0.03">I started in sales. I’m a builder now.</p>
+      <ol class="track" aria-label="Where I have worked, in order"><li class="k" style="--a:0.330;--d:.03;--z:.535;--zd:.025"><i></i><b>Verizon</b><span>2014–20</span></li><li class="k" style="--a:0.350;--d:.03;--z:.535;--zd:.025"><i></i><b>Amazon</b><span>2020–22</span></li><li class="k" style="--a:0.370;--d:.03;--z:.535;--zd:.025"><i></i><b>Salesforce</b><span>2022–23</span></li><li class="k" style="--a:0.390;--d:.03;--z:.535;--zd:.025"><i></i><b>Toast</b><span>2024–25</span></li><li class="k" style="--a:0.410;--d:.03;--z:.535;--zd:.025"><i></i><b>Salesforce</b><span>2025</span></li><li class="k" style="--a:0.430;--d:.03;--z:.535;--zd:.025"><i></i><b>Springuru</b><span>2025 to now</span></li><li class="k" style="--a:0.450;--d:.03;--z:.535;--zd:.025"><i></i><b>11 certifications</b><span>AWS, Google, Salesforce</span></li></ol>
+      <p class="s-sub k rise" style="--a:0.55;--z:0.66;--d:0.04;--zd:0.03">Twelve years of selling technology made me want to know how it works. So I stepped away, learned it from the inside, and built it myself.</p>
+    </div>
+    <p class="line wide k rise" style="--a:0.69;--z:0.82;--d:0.05;--zd:0.04">Twelve machines on the tables around it. Each is a part of AI, waiting to be activated.</p>
+    <p class="line wide k rise" style="--a:0.85;--z:0.97;--d:0.05;--zd:0.03">Each is one of its organs. I take each one out and show you what’s inside.</p>
+    <span class="cue" aria-hidden="true"></span>
+  </section>
+
+<section class="scene part lt" id="training" data-k="0" data-len="3.2" data-name="Training" data-at="53.3,43.5">
+  <span class="haze k" style="--a:0.03;--z:0.95;--d:0.06;--zd:0.04" aria-hidden="true"></span>
+  <header class="ptitle k" style="--a:0.03;--z:0.95;--d:0.05;--zd:0.03">
+    <p class="eyebrow">Part 1 of 12 <span>The heart</span></p>
+    <div class="trow"><h2 class="wide"><span class="tt">Foundation model</span> <span class="pn">Training</span></h2></div>
+  </header>
+  <p class="lede k rise" style="--a:0.2;--z:0.8;--d:0.05;--zd:0.04">The heart. Before I ever touch it, it has read more than any person could.</p>
+  <figure class="organ" style="--ar:1.0373"><img src="assets/organ-training.webp" width="1112" height="1072" alt="A robotic heart: four white enamel chambers with steel valves, three glass domes of pale pink fluid, and thin cables looped round it." decoding="async" loading="lazy"><i class="spot k" data-j="0" style="left:27.5%;top:30.3%;--a:0.32;--d:.03;--z:0.8;--zd:.04">1</i><i class="spot k" data-j="1" style="left:48.2%;top:60.7%;--a:0.37;--d:.03;--z:0.8;--zd:.04">2</i><i class="spot k" data-j="2" style="left:72.5%;top:69.7%;--a:0.42;--d:.03;--z:0.8;--zd:.04">3</i><i class="spot k" data-j="3" style="left:72.5%;top:30.3%;--a:0.47;--d:.03;--z:0.8;--zd:.04">4</i><i class="spot k" data-j="4" style="left:24.8%;top:66.1%;--a:0.52;--d:.03;--z:0.8;--zd:.04">5</i><svg class="mk osig" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg></figure>
+  <ol class="calls" aria-label="What is in it"><li class="call L k rise" data-j="0" style="--a:0.32;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>1</i><b>Pretraining</b><span>It read most of what people have written, once.</span></li><li class="call L k rise" data-j="1" style="--a:0.37;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>2</i><b>Parameters</b><span>Billions of tuned numbers. What it learned lives here.</span></li><li class="call R k rise" data-j="2" style="--a:0.42;--d:.04;--z:0.8;--zd:.04;--r:1;--n:2"><i>3</i><b>Gradient descent</b><span>Wrong guess, small correction, billions of times over.</span></li><li class="call R k rise" data-j="3" style="--a:0.47;--d:.04;--z:0.8;--zd:.04;--r:0;--n:2"><i>4</i><b>Fine-tuning</b><span>A second, smaller training for one kind of work.</span></li><li class="call L k rise" data-j="4" style="--a:0.52;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>5</i><b>Human feedback</b><span>People rate its answers so it learns what good looks like.</span></li></ol>
+  <div class="career k rise" style="--a:0.12;--z:0.8;--d:0.05;--zd:0.04"><b>Where I learned it <span>Conceptualization, 2025 to now</span></b><p>In 2025 I stepped away from selling to study: eleven certifications across AWS, Google and Salesforce, with the AWS Solutions Architect next, and testing agents every day. I call this stage conceptualization. I’m still in it, and I’m building agents now.</p><p class="nowcan"><b>Now it can</b> read, write and reason in plain language.</p></div>
+  <svg class="lines" aria-hidden="true" focusable="false"></svg>
+</section>
+<section class="scene part rt" id="tokens" data-k="1" data-len="3.2" data-name="Tokens and embeddings" data-at="53.1,29.0">
+  <span class="haze k" style="--a:0.03;--z:0.95;--d:0.06;--zd:0.04" aria-hidden="true"></span>
+  <header class="ptitle k" style="--a:0.03;--z:0.95;--d:0.05;--zd:0.03">
+    <p class="eyebrow">Part 2 of 12 <span>The eye</span></p>
+    <div class="trow"><h2 class="wide"><span class="tt">Vector space</span> <span class="pn">Tokens and embeddings</span></h2></div>
+  </header>
+  <p class="lede k rise" style="--a:0.2;--z:0.8;--d:0.05;--zd:0.04">The eye. It reads text as pieces, and each piece becomes numbers it can work with.</p>
+  <figure class="organ" style="--ar:1.4906"><img src="assets/organ-tokens.webp" width="1112" height="746" alt="A robotic eye: a white enamel ball with a steel-ringed glass lens, a blue-lit sensor behind it, and a bundle of white cables trailing from the back." decoding="async" loading="lazy"><i class="spot k" data-j="0" style="left:29.3%;top:51.7%;--a:0.32;--d:.03;--z:0.8;--zd:.04">1</i><i class="spot k" data-j="1" style="left:16.7%;top:50.0%;--a:0.37;--d:.03;--z:0.8;--zd:.04">2</i><i class="spot k" data-j="2" style="left:59.0%;top:45.8%;--a:0.42;--d:.03;--z:0.8;--zd:.04">3</i><i class="spot k" data-j="3" style="left:77.0%;top:60.2%;--a:0.47;--d:.03;--z:0.8;--zd:.04">4</i><i class="spot k" data-j="4" style="left:47.3%;top:65.3%;--a:0.52;--d:.03;--z:0.8;--zd:.04">5</i><svg class="mk osig" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg></figure>
+  <ol class="calls" aria-label="What is in it"><li class="call L k rise" data-j="0" style="--a:0.32;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>1</i><b>Token</b><span>A piece of a word. Its unit of reading.</span></li><li class="call L k rise" data-j="1" style="--a:0.37;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>2</i><b>Tokenizer</b><span>The lens that cuts text into those pieces.</span></li><li class="call R k rise" data-j="2" style="--a:0.42;--d:.04;--z:0.8;--zd:.04;--r:0;--n:2"><i>3</i><b>Embedding</b><span>Each token as a list of numbers, placed by meaning.</span></li><li class="call R k rise" data-j="3" style="--a:0.47;--d:.04;--z:0.8;--zd:.04;--r:1;--n:2"><i>4</i><b>Vector space</b><span>The map where similar meanings sit close together.</span></li><li class="call L k rise" data-j="4" style="--a:0.52;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>5</i><b>Token cost</b><span>What I pay for, and how much it can hold at once.</span></li></ol>
+  <div class="career k rise" style="--a:0.12;--z:0.8;--d:0.05;--zd:0.04"><b>Where I learned it <span>Conceptualization, 2025 to now</span></b><p>Studying for my AWS AI certification is where I learned it reads numbers, not words, and that every token is a cost.</p><p class="nowcan"><b>Now it can</b> take in anything typed at it, and tell which words mean nearly the same.</p></div>
+  <svg class="lines" aria-hidden="true" focusable="false"></svg>
+</section>
+<section class="scene part lt" id="attention" data-k="2" data-len="3.2" data-name="Attention" data-at="52.0,26.3">
+  <span class="haze k" style="--a:0.03;--z:0.95;--d:0.06;--zd:0.04" aria-hidden="true"></span>
+  <header class="ptitle k" style="--a:0.03;--z:0.95;--d:0.05;--zd:0.03">
+    <p class="eyebrow">Part 3 of 12 <span>The brain</span></p>
+    <div class="trow"><h2 class="wide"><span class="tt">Model architecture</span> <span class="pn">Attention</span></h2></div>
+  </header>
+  <p class="lede k rise" style="--a:0.2;--z:0.8;--d:0.05;--zd:0.04">The brain. Every word looks at every other word and decides what matters.</p>
+  <figure class="organ" style="--ar:0.9802"><img src="assets/organ-attention.webp" width="1090" height="1112" alt="A robotic brain: two hemispheres of folded white enamel, blue-lit circuits in the folds, and a steel stem underneath." decoding="async" loading="lazy"><i class="spot k" data-j="0" style="left:50.0%;top:39.2%;--a:0.32;--d:.03;--z:0.8;--zd:.04">1</i><i class="spot k" data-j="1" style="left:30.3%;top:32.0%;--a:0.37;--d:.03;--z:0.8;--zd:.04">2</i><i class="spot k" data-j="2" style="left:69.7%;top:32.0%;--a:0.42;--d:.03;--z:0.8;--zd:.04">3</i><i class="spot k" data-j="3" style="left:32.1%;top:61.7%;--a:0.47;--d:.03;--z:0.8;--zd:.04">4</i><i class="spot k" data-j="4" style="left:50.0%;top:82.4%;--a:0.52;--d:.03;--z:0.8;--zd:.04">5</i><svg class="mk osig" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg></figure>
+  <ol class="calls" aria-label="What is in it"><li class="call L k rise" data-j="0" style="--a:0.32;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>1</i><b>Self-attention</b><span>Every word weighs every other word.</span></li><li class="call L k rise" data-j="1" style="--a:0.37;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>2</i><b>Transformer</b><span>The design built on attention. Every modern model uses it.</span></li><li class="call R k rise" data-j="2" style="--a:0.42;--d:.04;--z:0.8;--zd:.04;--r:0;--n:2"><i>3</i><b>Layers</b><span>The same step stacked many times, each finding deeper patterns.</span></li><li class="call L k rise" data-j="3" style="--a:0.47;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>4</i><b>Attention heads</b><span>Many readers at once, each watching for something different.</span></li><li class="call R k rise" data-j="4" style="--a:0.52;--d:.04;--z:0.8;--zd:.04;--r:1;--n:2"><i>5</i><b>Context window</b><span>How much it can keep in view at one time.</span></li></ol>
+  <div class="career k rise" style="--a:0.12;--z:0.8;--d:0.05;--zd:0.04"><b>Where I learned it <span>Conceptualization, 2025 to now</span></b><p>I learned the design under every modern model while studying for my AWS and Google AI certifications.</p><p class="nowcan"><b>Now it can</b> follow who and what a sentence is about, across whole pages.</p></div>
+  <svg class="lines" aria-hidden="true" focusable="false"></svg>
+</section>
+<section class="scene part lt" id="generation" data-k="3" data-len="3.2" data-name="Generation" data-at="52.2,37.0">
+  <span class="haze k" style="--a:0.03;--z:0.95;--d:0.06;--zd:0.04" aria-hidden="true"></span>
+  <header class="ptitle k" style="--a:0.03;--z:0.95;--d:0.05;--zd:0.03">
+    <p class="eyebrow">Part 4 of 12 <span>The voice box</span></p>
+    <div class="trow"><h2 class="wide"><span class="tt">Inference</span> <span class="pn">Generation</span></h2></div>
+  </header>
+  <p class="lede k rise" style="--a:0.2;--z:0.8;--d:0.05;--zd:0.04">The voice. It answers one piece at a time, each a guess at what comes next.</p>
+  <figure class="organ" style="--ar:0.7311"><img src="assets/organ-generation.webp" width="813" height="1112" alt="A robotic voice box: a stack of white enamel rings under a steel mesh speaker, two steel reeds in an open housing, and a glass cylinder of pale pink fluid." decoding="async" loading="lazy"><i class="spot k" data-j="0" style="left:43.1%;top:29.3%;--a:0.32;--d:.03;--z:0.8;--zd:.04">1</i><i class="spot k" data-j="1" style="left:69.0%;top:39.2%;--a:0.37;--d:.03;--z:0.8;--zd:.04">2</i><i class="spot k" data-j="2" style="left:51.7%;top:69.8%;--a:0.42;--d:.03;--z:0.8;--zd:.04">3</i><i class="spot k" data-j="3" style="left:25.9%;top:59.0%;--a:0.47;--d:.03;--z:0.8;--zd:.04">4</i><i class="spot k" data-j="4" style="left:25.9%;top:35.6%;--a:0.52;--d:.03;--z:0.8;--zd:.04">5</i><svg class="mk osig" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg></figure>
+  <ol class="calls" aria-label="What is in it"><li class="call L k rise" data-j="0" style="--a:0.32;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>1</i><b>Next-token prediction</b><span>It writes one piece at a time, each a guess at the next.</span></li><li class="call R k rise" data-j="1" style="--a:0.37;--d:.04;--z:0.8;--zd:.04;--r:0;--n:2"><i>2</i><b>Probabilities</b><span>Every possible next piece gets a score.</span></li><li class="call R k rise" data-j="2" style="--a:0.42;--d:.04;--z:0.8;--zd:.04;--r:1;--n:2"><i>3</i><b>Temperature</b><span>How much chance I let into the choice.</span></li><li class="call L k rise" data-j="3" style="--a:0.47;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>4</i><b>Top-k and top-p</b><span>Only the likeliest pieces stay in the running.</span></li><li class="call L k rise" data-j="4" style="--a:0.52;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>5</i><b>Cost per answer</b><span>Every piece it writes is metered.</span></li></ol>
+  <div class="career k rise" style="--a:0.12;--z:0.8;--d:0.05;--zd:0.04"><b>Where I learned it <span>Salesforce, 2025</span></b><p>At Salesforce in 2025 I watched teams do manual work in ChatGPT and get a different answer each time. This part is why.</p><p class="nowcan"><b>Now it can</b> write an answer, one piece at a time.</p></div>
+  <svg class="lines" aria-hidden="true" focusable="false"></svg>
+</section>
+<section class="scene part lt" id="prompt" data-k="4" data-len="3.2" data-name="Prompt engineering" data-at="54.3,30.5">
+  <span class="haze k" style="--a:0.03;--z:0.95;--d:0.06;--zd:0.04" aria-hidden="true"></span>
+  <header class="ptitle k" style="--a:0.03;--z:0.95;--d:0.05;--zd:0.03">
+    <p class="eyebrow">Part 5 of 12 <span>The ear</span></p>
+    <div class="trow"><h2 class="wide"><span class="tt">Instruction layer</span> <span class="pn">Prompt engineering</span></h2></div>
+  </header>
+  <p class="lede k rise" style="--a:0.2;--z:0.8;--d:0.05;--zd:0.04">The ear. The words that tell it who it is, what the job is, and what good looks like.</p>
+  <figure class="organ" style="--ar:1.1983"><img src="assets/organ-prompt.webp" width="1112" height="928" alt="A robotic inner ear: a white enamel spiral under glass, a steel drum membrane in a ring, three small hinged levers between them, and a steel funnel." decoding="async" loading="lazy"><i class="spot k" data-j="0" style="left:18.5%;top:65.8%;--a:0.32;--d:.03;--z:0.8;--zd:.04">1</i><i class="spot k" data-j="1" style="left:32.0%;top:30.7%;--a:0.37;--d:.03;--z:0.8;--zd:.04">2</i><i class="spot k" data-j="2" style="left:47.3%;top:44.7%;--a:0.42;--d:.03;--z:0.8;--zd:.04">3</i><i class="spot k" data-j="3" style="left:68.0%;top:58.8%;--a:0.47;--d:.03;--z:0.8;--zd:.04">4</i><i class="spot k" data-j="4" style="left:80.6%;top:34.2%;--a:0.52;--d:.03;--z:0.8;--zd:.04">5</i><svg class="mk osig" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg></figure>
+  <ol class="calls" aria-label="What is in it"><li class="call L k rise" data-j="0" style="--a:0.32;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>1</i><b>System prompt</b><span>The standing instructions it hears before anyone speaks.</span></li><li class="call L k rise" data-j="1" style="--a:0.37;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>2</i><b>Role and goal</b><span>Who it is, and what the job is.</span></li><li class="call L k rise" data-j="2" style="--a:0.42;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>3</i><b>Examples</b><span>Show it two good answers and it follows the pattern.</span></li><li class="call R k rise" data-j="3" style="--a:0.47;--d:.04;--z:0.8;--zd:.04;--r:1;--n:2"><i>4</i><b>Output format</b><span>The exact shape I want the answer in.</span></li><li class="call R k rise" data-j="4" style="--a:0.52;--d:.04;--z:0.8;--zd:.04;--r:0;--n:2"><i>5</i><b>Limits</b><span>What it must never say or invent.</span></li></ol>
+  <div class="career k rise" style="--a:0.12;--z:0.8;--d:0.05;--zd:0.04"><b>Where I learned it <span>Springuru, 2025 to now</span></b><p>My Springuru agent only worked once I told it who it was and what never to invent.</p><p class="nowcan"><b>Now it can</b> act like it works here: the right role, tone and format.</p></div>
+  <svg class="lines" aria-hidden="true" focusable="false"></svg>
+</section>
+<section class="scene part rt" id="context" data-k="5" data-len="3.2" data-name="Context engineering" data-at="52.0,40.5">
+  <span class="haze k" style="--a:0.03;--z:0.95;--d:0.06;--zd:0.04" aria-hidden="true"></span>
+  <header class="ptitle k" style="--a:0.03;--z:0.95;--d:0.05;--zd:0.03">
+    <p class="eyebrow">Part 6 of 12 <span>The memory core</span></p>
+    <div class="trow"><h2 class="wide"><span class="tt">Context management</span> <span class="pn">Context engineering</span></h2></div>
+  </header>
+  <p class="lede k rise" style="--a:0.2;--z:0.8;--d:0.05;--zd:0.04">Its working memory. Everything in front of it when it answers: instructions, history, documents, tool results.</p>
+  <figure class="organ" style="--ar:1.0137"><img src="assets/organ-context.webp" width="1112" height="1097" alt="A robotic memory core: a glass cartridge holding a stack of thin lit wafers, clamped in a white enamel cradle with pins underneath and loops of fine cable." decoding="async" loading="lazy"><i class="spot k" data-j="0" style="left:45.5%;top:23.1%;--a:0.32;--d:.03;--z:0.8;--zd:.04">1</i><i class="spot k" data-j="1" style="left:51.8%;top:45.5%;--a:0.37;--d:.03;--z:0.8;--zd:.04">2</i><i class="spot k" data-j="2" style="left:59.0%;top:66.2%;--a:0.42;--d:.03;--z:0.8;--zd:.04">3</i><i class="spot k" data-j="3" style="left:21.2%;top:68.0%;--a:0.47;--d:.03;--z:0.8;--zd:.04">4</i><i class="spot k" data-j="4" style="left:68.0%;top:82.3%;--a:0.52;--d:.03;--z:0.8;--zd:.04">5</i><svg class="mk osig" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg></figure>
+  <ol class="calls" aria-label="What is in it"><li class="call L k rise" data-j="0" style="--a:0.32;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>1</i><b>Short-term memory</b><span>This conversation, kept in view.</span></li><li class="call L k rise" data-j="1" style="--a:0.37;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>2</i><b>Long-term memory</b><span>What it carries from one session to the next.</span></li><li class="call R k rise" data-j="2" style="--a:0.42;--d:.04;--z:0.8;--zd:.04;--r:0;--n:2"><i>3</i><b>Token budget</b><span>Finite space. Everything in view has to earn its place.</span></li><li class="call L k rise" data-j="3" style="--a:0.47;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>4</i><b>Caching</b><span>Reuse what it already read instead of paying twice.</span></li><li class="call R k rise" data-j="4" style="--a:0.52;--d:.04;--z:0.8;--zd:.04;--r:1;--n:2"><i>5</i><b>What to leave out</b><span>Less in view, sharper answers.</span></li></ol>
+  <div class="career k rise" style="--a:0.12;--z:0.8;--d:0.05;--zd:0.04"><b>Where I learned it <span>Salesforce Marketing Cloud, 2022–23</span></b><p>Selling Marketing Cloud to banks taught me the right offer depends on what the customer just did.</p><p class="nowcan"><b>Now it can</b> answer about today: this account, this order, this policy.</p></div>
+  <svg class="lines" aria-hidden="true" focusable="false"></svg>
+</section>
+<section class="scene part rt" id="rag" data-k="6" data-len="3.2" data-name="RAG" data-at="51.2,44.5">
+  <span class="haze k" style="--a:0.03;--z:0.95;--d:0.06;--zd:0.04" aria-hidden="true"></span>
+  <header class="ptitle k" style="--a:0.03;--z:0.95;--d:0.05;--zd:0.03">
+    <p class="eyebrow">Part 7 of 12 <span>The lungs</span></p>
+    <div class="trow"><h2 class="wide"><span class="tt">Knowledge grounding</span> <span class="pn">RAG</span></h2></div>
+  </header>
+  <p class="lede k rise" style="--a:0.2;--z:0.8;--d:0.05;--zd:0.04">The lungs. It breathes in the facts first, then answers from what it found.</p>
+  <figure class="organ" style="--ar:0.9613"><img src="assets/organ-rag.webp" width="1069" height="1112" alt="A pair of robotic lungs: two lobes of white ribbed bellows with branching glass airways inside, joined at a steel windpipe." decoding="async" loading="lazy"><i class="spot k" data-j="0" style="left:21.4%;top:41.0%;--a:0.32;--d:.03;--z:0.8;--zd:.04">1</i><i class="spot k" data-j="1" style="left:50.0%;top:15.8%;--a:0.37;--d:.03;--z:0.8;--zd:.04">2</i><i class="spot k" data-j="2" style="left:50.0%;top:34.7%;--a:0.42;--d:.03;--z:0.8;--zd:.04">3</i><i class="spot k" data-j="3" style="left:65.2%;top:57.2%;--a:0.47;--d:.03;--z:0.8;--zd:.04">4</i><i class="spot k" data-j="4" style="left:78.6%;top:78.8%;--a:0.52;--d:.03;--z:0.8;--zd:.04">5</i><svg class="mk osig" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg></figure>
+  <ol class="calls" aria-label="What is in it"><li class="call L k rise" data-j="0" style="--a:0.32;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>1</i><b>Chunking</b><span>Documents cut into pieces small enough to find.</span></li><li class="call L k rise" data-j="1" style="--a:0.37;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>2</i><b>Search</b><span>Find the pieces closest in meaning to the question.</span></li><li class="call L k rise" data-j="2" style="--a:0.42;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>3</i><b>Reranking</b><span>Put the best few on top.</span></li><li class="call R k rise" data-j="3" style="--a:0.47;--d:.04;--z:0.8;--zd:.04;--r:0;--n:2"><i>4</i><b>Grounding</b><span>Answer from what was found, not from memory.</span></li><li class="call R k rise" data-j="4" style="--a:0.52;--d:.04;--z:0.8;--zd:.04;--r:1;--n:2"><i>5</i><b>Sources</b><span>Show where each answer came from.</span></li></ol>
+  <div class="career k rise" style="--a:0.12;--z:0.8;--d:0.05;--zd:0.04"><b>Where I learned it <span>Springuru, 2025 to now</span></b><p>I gave my agent a knowledge library so it answers from Springuru’s facts, not guesses.</p><p class="nowcan"><b>Now it can</b> look it up first and show where the answer came from.</p></div>
+  <svg class="lines" aria-hidden="true" focusable="false"></svg>
+</section>
+<section class="scene part rt" id="tools" data-k="7" data-len="3.2" data-name="Tools and MCP" data-at="61.5,56.0">
+  <span class="haze k" style="--a:0.03;--z:0.95;--d:0.06;--zd:0.04" aria-hidden="true"></span>
+  <header class="ptitle k" style="--a:0.03;--z:0.95;--d:0.05;--zd:0.03">
+    <p class="eyebrow">Part 8 of 12 <span>The hand</span></p>
+    <div class="trow"><h2 class="wide"><span class="tt">Integration layer</span> <span class="pn">Tools and MCP</span></h2></div>
+  </header>
+  <p class="lede k rise" style="--a:0.2;--z:0.8;--d:0.05;--zd:0.04">The hands. A tool is one thing it can do in another system. MCP is the standard plug that connects them.</p>
+  <figure class="organ" style="--ar:1.5171"><img src="assets/organ-tools.webp" width="1112" height="733" alt="A robotic hand, detached at the wrist: white enamel finger segments, steel tendons and knuckles, and a steel connector ring with pins." decoding="async" loading="lazy"><i class="spot k" data-j="0" style="left:18.5%;top:68.6%;--a:0.32;--d:.03;--z:0.8;--zd:.04">1</i><i class="spot k" data-j="1" style="left:84.2%;top:28.8%;--a:0.37;--d:.03;--z:0.8;--zd:.04">2</i><i class="spot k" data-j="2" style="left:69.8%;top:45.8%;--a:0.42;--d:.03;--z:0.8;--zd:.04">3</i><i class="spot k" data-j="3" style="left:45.5%;top:68.6%;--a:0.47;--d:.03;--z:0.8;--zd:.04">4</i><i class="spot k" data-j="4" style="left:48.2%;top:35.6%;--a:0.52;--d:.03;--z:0.8;--zd:.04">5</i><svg class="mk osig" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg></figure>
+  <ol class="calls" aria-label="What is in it"><li class="call L k rise" data-j="0" style="--a:0.32;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>1</i><b>Tool call</b><span>It asks a system to do one thing, and waits for the result.</span></li><li class="call R k rise" data-j="1" style="--a:0.37;--d:.04;--z:0.8;--zd:.04;--r:0;--n:2"><i>2</i><b>MCP server</b><span>The standard plug. Connect a system once, use it anywhere.</span></li><li class="call R k rise" data-j="2" style="--a:0.42;--d:.04;--z:0.8;--zd:.04;--r:1;--n:2"><i>3</i><b>API</b><span>The door each system opens for it.</span></li><li class="call L k rise" data-j="3" style="--a:0.47;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>4</i><b>Structured output</b><span>Answers in a shape software can read.</span></li><li class="call L k rise" data-j="4" style="--a:0.52;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>5</i><b>Permissions</b><span>Which tools it may touch, and which it may not.</span></li></ol>
+  <div class="career k rise" style="--a:0.12;--z:0.8;--d:0.05;--zd:0.04"><b>Where I learned it <span>Amazon Pay, 2020–22</span></b><p>Amazon Pay was an API plug-in. Every store platform needed different pieces switched on before a payment could flow.</p><p class="nowcan"><b>Now it can</b> reach into other systems and do the work there.</p></div>
+  <svg class="lines" aria-hidden="true" focusable="false"></svg>
+</section>
+<section class="scene part lt" id="harness" data-k="8" data-len="3.2" data-name="Agent harness" data-at="52.1,41.5">
+  <span class="haze k" style="--a:0.03;--z:0.95;--d:0.06;--zd:0.04" aria-hidden="true"></span>
+  <header class="ptitle k" style="--a:0.03;--z:0.95;--d:0.05;--zd:0.03">
+    <p class="eyebrow">Part 9 of 12 <span>The spine</span></p>
+    <div class="trow"><h2 class="wide"><span class="tt">Orchestration</span> <span class="pn">Agent harness</span></h2></div>
+  </header>
+  <p class="lede k rise" style="--a:0.2;--z:0.8;--d:0.05;--zd:0.04">The spine. Everything that holds the model up so it can do real work: the loop, the tools, the memory, the limits.</p>
+  <figure class="organ" style="--ar:0.7545"><img src="assets/organ-harness.webp" width="839" height="1112" alt="A robotic spine: a column of white enamel vertebrae with steel discs, a cable trunk down the back, and a steel shoulder bar with two ball joints at the top." decoding="async" loading="lazy"><i class="spot k" data-j="0" style="left:15.3%;top:21.2%;--a:0.32;--d:.03;--z:0.8;--zd:.04">1</i><i class="spot k" data-j="1" style="left:47.4%;top:45.5%;--a:0.37;--d:.03;--z:0.8;--zd:.04">2</i><i class="spot k" data-j="2" style="left:84.7%;top:21.2%;--a:0.42;--d:.03;--z:0.8;--zd:.04">3</i><i class="spot k" data-j="3" style="left:63.9%;top:54.5%;--a:0.47;--d:.03;--z:0.8;--zd:.04">4</i><i class="spot k" data-j="4" style="left:47.4%;top:86.0%;--a:0.52;--d:.03;--z:0.8;--zd:.04">5</i><svg class="mk osig" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg></figure>
+  <ol class="calls" aria-label="What is in it"><li class="call L k rise" data-j="0" style="--a:0.32;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>1</i><b>Context</b><span>What it sees at every step.</span></li><li class="call L k rise" data-j="1" style="--a:0.37;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>2</i><b>Saved state</b><span>Where it was, so a long job can pick up again.</span></li><li class="call R k rise" data-j="2" style="--a:0.42;--d:.04;--z:0.8;--zd:.04;--r:0;--n:2"><i>3</i><b>Tools and workspace</b><span>What it can use, and where it works.</span></li><li class="call R k rise" data-j="3" style="--a:0.47;--d:.04;--z:0.8;--zd:.04;--r:1;--n:2"><i>4</i><b>Run controls</b><span>Step limits, budgets and stop conditions.</span></li><li class="call L k rise" data-j="4" style="--a:0.52;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>5</i><b>Evaluate and improve</b><span>Check the result, feed it back, run again.</span></li></ol>
+  <div class="career k rise" style="--a:0.12;--z:0.8;--d:0.05;--zd:0.04"><b>Where I learned it <span>Verizon VoIP, 2014–20</span></b><p>At Verizon I sold VoIP: cloud calling with auto-receptionists that answered and routed every call on their own.</p><p class="nowcan"><b>Now it can</b> run a job step by step, inside limits I set.</p></div>
+  <svg class="lines" aria-hidden="true" focusable="false"></svg>
+</section>
+<section class="scene part lt" id="agents" data-k="9" data-len="3.2" data-name="Agents" data-at="54.5,70.0">
+  <span class="haze k" style="--a:0.03;--z:0.95;--d:0.06;--zd:0.04" aria-hidden="true"></span>
+  <header class="ptitle k" style="--a:0.03;--z:0.95;--d:0.05;--zd:0.03">
+    <p class="eyebrow">Part 10 of 12 <span>The leg</span></p>
+    <div class="trow"><h2 class="wide"><span class="tt">Agentic workflows</span> <span class="pn">Agents</span></h2></div>
+  </header>
+  <p class="lede k rise" style="--a:0.2;--z:0.8;--d:0.05;--zd:0.04">The legs. It plans, acts, checks the result, and goes again until the job is done.</p>
+  <figure class="organ" style="--ar:0.4191"><img src="assets/organ-agents.webp" width="466" height="1112" alt="A robotic leg from the knee down: a steel socket and knee joint with two small pistons, a white enamel shin, and a jointed foot." decoding="async" loading="lazy"><i class="spot k" data-j="0" style="left:50.0%;top:12.2%;--a:0.32;--d:.03;--z:0.8;--zd:.04">1</i><i class="spot k" data-j="1" style="left:46.2%;top:39.2%;--a:0.37;--d:.03;--z:0.8;--zd:.04">2</i><i class="spot k" data-j="2" style="left:68.2%;top:27.5%;--a:0.42;--d:.03;--z:0.8;--zd:.04">3</i><i class="spot k" data-j="3" style="left:48.5%;top:60.8%;--a:0.47;--d:.03;--z:0.8;--zd:.04">4</i><i class="spot k" data-j="4" style="left:51.5%;top:78.8%;--a:0.52;--d:.03;--z:0.8;--zd:.04">5</i><i class="spot k" data-j="5" style="left:40.9%;top:90.5%;--a:0.57;--d:.03;--z:0.8;--zd:.04">6</i><svg class="mk osig" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg></figure>
+  <ol class="calls" aria-label="What is in it"><li class="call R k rise" data-j="0" style="--a:0.32;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>1</i><b>Planning</b><span>It breaks a goal into steps before it moves.</span></li><li class="call L k rise" data-j="1" style="--a:0.37;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>2</i><b>Agent loop</b><span>Plan, act, check, repeat.</span></li><li class="call R k rise" data-j="2" style="--a:0.42;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>3</i><b>Parallel</b><span>Several steps at once when none waits on another.</span></li><li class="call L k rise" data-j="3" style="--a:0.47;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>4</i><b>Pipeline</b><span>One step hands its result to the next.</span></li><li class="call R k rise" data-j="4" style="--a:0.52;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>5</i><b>Manager and workers</b><span>One agent directs, others carry out.</span></li><li class="call L k rise" data-j="5" style="--a:0.57;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>6</i><b>Human handoff</b><span>It knows when to stop and ask a person.</span></li></ol>
+  <div class="career k rise" style="--a:0.12;--z:0.8;--d:0.05;--zd:0.04"><b>Where I learned it <span>Toast, 2024–25</span></b><p>At Toast the deals closed on one idea: give owners and staff their time back while the system does the manual work. Toast also brought me into its AI initiative on automating the sales process.</p><p class="nowcan"><b>Now it can</b> take a goal and carry it to the finish on its own.</p></div>
+  <svg class="lines" aria-hidden="true" focusable="false"></svg>
+</section>
+<section class="scene part rt" id="data" data-k="10" data-len="3.2" data-name="Data" data-at="52.1,50.5">
+  <span class="haze k" style="--a:0.03;--z:0.95;--d:0.06;--zd:0.04" aria-hidden="true"></span>
+  <header class="ptitle k" style="--a:0.03;--z:0.95;--d:0.05;--zd:0.03">
+    <p class="eyebrow">Part 11 of 12 <span>The stomach</span></p>
+    <div class="trow"><h2 class="wide"><span class="tt">Data foundation</span> <span class="pn">Data</span></h2></div>
+  </header>
+  <p class="lede k rise" style="--a:0.2;--z:0.8;--d:0.05;--zd:0.04">The stomach. It runs on whatever it’s fed, so I feed it clean, connected records.</p>
+  <figure class="organ" style="--ar:0.7320"><img src="assets/organ-data.webp" width="814" height="1112" alt="A robotic stomach: a curved white enamel vessel with a glass window onto pale pink fluid, a steel intake at the top, an outlet below, and filter rings down one side." decoding="async" loading="lazy"><i class="spot k" data-j="0" style="left:22.4%;top:14.0%;--a:0.32;--d:.03;--z:0.8;--zd:.04">1</i><i class="spot k" data-j="1" style="left:22.4%;top:45.5%;--a:0.37;--d:.03;--z:0.8;--zd:.04">2</i><i class="spot k" data-j="2" style="left:56.9%;top:45.5%;--a:0.42;--d:.03;--z:0.8;--zd:.04">3</i><i class="spot k" data-j="3" style="left:82.8%;top:59.0%;--a:0.47;--d:.03;--z:0.8;--zd:.04">4</i><i class="spot k" data-j="4" style="left:30.2%;top:86.0%;--a:0.52;--d:.03;--z:0.8;--zd:.04">5</i><svg class="mk osig" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg></figure>
+  <ol class="calls" aria-label="What is in it"><li class="call L k rise" data-j="0" style="--a:0.32;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>1</i><b>Clean data</b><span>It can only be as right as what it’s fed.</span></li><li class="call L k rise" data-j="1" style="--a:0.37;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>2</i><b>Identity resolution</b><span>Working out that three records are one person.</span></li><li class="call R k rise" data-j="2" style="--a:0.42;--d:.04;--z:0.8;--zd:.04;--r:0;--n:2"><i>3</i><b>Unified profile</b><span>One record for one customer, across every system.</span></li><li class="call R k rise" data-j="3" style="--a:0.47;--d:.04;--z:0.8;--zd:.04;--r:1;--n:2"><i>4</i><b>Zero copy</b><span>Read the data where it lives instead of moving it.</span></li><li class="call L k rise" data-j="4" style="--a:0.52;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>5</i><b>Storage</b><span>Where it all sits: warehouses, lakes, databases.</span></li></ol>
+  <div class="career k rise" style="--a:0.12;--z:0.8;--d:0.05;--zd:0.04"><b>Where I learned it <span>Toast, 2024–25, and Springuru</span></b><p>Toast connected a restaurant straight to its vendors, warned owners before stock ran out, and showed them when ingredient prices moved. At Springuru I merged 53 profiles into 28 real customers.</p><p class="nowcan"><b>Now it can</b> recognise one customer across every system.</p></div>
+  <svg class="lines" aria-hidden="true" focusable="false"></svg>
+</section>
+<section class="scene part rt" id="trust" data-k="11" data-len="3.2" data-name="Trust and control" data-at="45.8,49.0">
+  <span class="haze k" style="--a:0.03;--z:0.95;--d:0.06;--zd:0.04" aria-hidden="true"></span>
+  <header class="ptitle k" style="--a:0.03;--z:0.95;--d:0.05;--zd:0.03">
+    <p class="eyebrow">Part 12 of 12 <span>The skin</span></p>
+    <div class="trow"><h2 class="wide"><span class="tt">AI governance</span> <span class="pn">Trust and control</span></h2></div>
+  </header>
+  <p class="lede k rise" style="--a:0.2;--z:0.8;--d:0.05;--zd:0.04">The skin. The layer between it and the world: rules it cannot cross, proof it behaves, and my hand on the switch.</p>
+  <figure class="organ" style="--ar:1.0641"><img src="assets/organ-trust.webp" width="1112" height="1045" alt="A section of robotic skin with its layers fanned apart: a white enamel shell, a fine steel mesh, a sensor film dotted with blue lights, and a clear gel layer, joined at a steel hinge." decoding="async" loading="lazy"><i class="spot k" data-j="0" style="left:32.0%;top:14.3%;--a:0.32;--d:.03;--z:0.8;--zd:.04">1</i><i class="spot k" data-j="1" style="left:24.8%;top:45.5%;--a:0.37;--d:.03;--z:0.8;--zd:.04">2</i><i class="spot k" data-j="2" style="left:41.0%;top:75.0%;--a:0.42;--d:.03;--z:0.8;--zd:.04">3</i><i class="spot k" data-j="3" style="left:60.8%;top:48.2%;--a:0.47;--d:.03;--z:0.8;--zd:.04">4</i><i class="spot k" data-j="4" style="left:78.8%;top:72.3%;--a:0.52;--d:.03;--z:0.8;--zd:.04">5</i><svg class="mk osig" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg></figure>
+  <ol class="calls" aria-label="What is in it"><li class="call L k rise" data-j="0" style="--a:0.32;--d:.04;--z:0.8;--zd:.04;--r:0;--n:3"><i>1</i><b>Human in the loop</b><span>A person approves the moves that matter.</span></li><li class="call L k rise" data-j="1" style="--a:0.37;--d:.04;--z:0.8;--zd:.04;--r:1;--n:3"><i>2</i><b>Permissions</b><span>What it may see and do, set per person.</span></li><li class="call L k rise" data-j="2" style="--a:0.42;--d:.04;--z:0.8;--zd:.04;--r:2;--n:3"><i>3</i><b>Prompt injection</b><span>Text that tries to hijack it. This layer keeps it out.</span></li><li class="call R k rise" data-j="3" style="--a:0.47;--d:.04;--z:0.8;--zd:.04;--r:0;--n:2"><i>4</i><b>Evals</b><span>Tests it has to pass before it meets a customer.</span></li><li class="call R k rise" data-j="4" style="--a:0.52;--d:.04;--z:0.8;--zd:.04;--r:1;--n:2"><i>5</i><b>Tracing</b><span>A record of every step it took, and why.</span></li></ol>
+  <div class="career k rise" style="--a:0.12;--z:0.8;--d:0.05;--zd:0.04"><b>Where I learned it <span>Verizon, 2014–20, and Amazon Pay, 2020–22</span></b><p>At Verizon, alongside VoIP, I sold device management: the controls that lock or wipe a company device from anywhere. At Amazon Pay the objection was Amazon seeing every transaction. My answer: the data is there to help you sell more, not to compete with you.</p><p class="nowcan"><b>Now it can</b> be trusted with real customers.</p></div>
+  <svg class="lines" aria-hidden="true" focusable="false"></svg>
+</section>
+  <div class="table"><div class="tcrop"><div class="tplate">
+  <img class="attic" src="assets/attic.jpg" width="3072" height="343" alt="" decoding="async">
+  <img class="shot" src="assets/lab.jpg" width="3072" height="1714" fetchpriority="high" alt="An enormous all-white lab: rows of tall white columns run far back into the distance under a very high ceiling. In the middle the agent bot leans back in a white operating bed, facing us: a white machine body, half of the face still a machine, long black hair, and dozens of thin clear tubes plugged in. On fixed white tables around it stand a glass cylinder holding a heart in liquid, tape decks, amplifiers, a monitor, a synthesizer and a mixing desk, all white, fitted with drip chambers and fluid lines, with clear hoses running to the bed. Five technicians in white hooded suits, ear defenders and amber visors work like a surgical team: one adjusts a fluid bag, one holds a syringe, and the two at the bed lean in and work on it with their hands.">
+  <video class="live" muted loop playsinline preload="none" data-src="assets/lab.mp4" aria-hidden="true"></video>
+  <img class="suit" src="assets/suit-training.webp" alt="" decoding="async" style="left:48.242%;top:21.872%;width:8.594%;height:15.573%"><img class="suit" src="assets/suit-tokens.webp" alt="" decoding="async" style="left:49.023%;top:32.371%;width:6.934%;height:8.924%"><img class="suit" src="assets/suit-attention.webp" alt="" decoding="async" style="left:44.531%;top:39.72%;width:15.918%;height:12.248%"><img class="suit" src="assets/suit-generation.webp" alt="" decoding="async" style="left:47.754%;top:44.969%;width:9.473%;height:8.224%"><img class="suit" src="assets/suit-prompt.webp" alt="" decoding="async" style="left:47.852%;top:37.095%;width:9.277%;height:12.423%"><img class="suit" src="assets/suit-context.webp" alt="" decoding="async" style="left:41.113%;top:46.544%;width:22.754%;height:10.849%"><img class="suit" src="assets/suit-rag.webp" alt="" decoding="async" style="left:47.559%;top:64.567%;width:9.863%;height:23.797%"><img class="suit" src="assets/suit-tools.webp" alt="" decoding="async" style="left:38.867%;top:50.569%;width:27.246%;height:9.449%"><img class="suit" src="assets/suit-harness.webp" alt="" decoding="async" style="left:46.191%;top:35.871%;width:12.598%;height:9.099%"><img class="suit" src="assets/suit-agents.webp" alt="" decoding="async" style="left:46.484%;top:52.843%;width:11.914%;height:16.798%"><img class="suit" src="assets/suit-data.webp" alt="" decoding="async" style="left:46.68%;top:48.469%;width:11.621%;height:8.749%"><img class="suit" src="assets/suit-trust.webp" alt="" decoding="async" style="left:47.168%;top:83.465%;width:10.742%;height:12.598%">
+  <img class="final" src="assets/final.jpg" width="3072" height="1714" fetchpriority="low" alt="The agent bot leans back in the bed, finished: long black hair, one green eye and one brown, a dark bodysuit with thin green lines, and one side of the face still a white machine. The five technicians have stepped back and stand looking on, and the tall white hall runs far back behind them.">
+  <svg class="hoses" viewBox="0 0 3072 1714" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="wire" data-k="0"><path class="hcase" d="M224,929C242,931 300,938 331,943C362,947 387,953 408,957C429,962 440,967 458,969C476,971 500,964 516,969C533,973 544,982 557,996C569,1009 581,1031 590,1051C599,1071 604,1090 611,1114C618,1138 625,1168 631,1195C638,1221 643,1247 651,1273C659,1299 669,1327 680,1351C691,1374 702,1398 717,1416C732,1434 749,1449 771,1461C792,1473 817,1481 846,1489C874,1496 910,1503 942,1506C974,1509 1010,1509 1039,1508C1068,1507 1093,1504 1115,1499C1136,1493 1153,1487 1167,1477C1182,1467 1191,1454 1202,1438C1212,1422 1222,1403 1229,1382C1237,1362 1243,1339 1249,1315C1254,1291 1259,1262 1263,1236C1267,1211 1270,1184 1273,1161C1277,1139 1279,1119 1286,1103C1293,1087 1308,1076 1318,1065C1329,1053 1342,1046 1350,1035C1358,1024 1367,1020 1368,998C1369,976 1362,935 1358,902C1354,869 1346,832 1346,800C1346,769 1349,738 1357,714C1365,689 1377,665 1393,652C1409,638 1435,635 1453,631C1472,627 1488,634 1504,628C1521,622 1539,609 1553,594C1567,579 1578,559 1588,538C1598,518 1608,481 1612,470"/><path class="hliq" pathLength="1" d="M224,929C242,931 300,938 331,943C362,947 387,953 408,957C429,962 440,967 458,969C476,971 500,964 516,969C533,973 544,982 557,996C569,1009 581,1031 590,1051C599,1071 604,1090 611,1114C618,1138 625,1168 631,1195C638,1221 643,1247 651,1273C659,1299 669,1327 680,1351C691,1374 702,1398 717,1416C732,1434 749,1449 771,1461C792,1473 817,1481 846,1489C874,1496 910,1503 942,1506C974,1509 1010,1509 1039,1508C1068,1507 1093,1504 1115,1499C1136,1493 1153,1487 1167,1477C1182,1467 1191,1454 1202,1438C1212,1422 1222,1403 1229,1382C1237,1362 1243,1339 1249,1315C1254,1291 1259,1262 1263,1236C1267,1211 1270,1184 1273,1161C1277,1139 1279,1119 1286,1103C1293,1087 1308,1076 1318,1065C1329,1053 1342,1046 1350,1035C1358,1024 1367,1020 1368,998C1369,976 1362,935 1358,902C1354,869 1346,832 1346,800C1346,769 1349,738 1357,714C1365,689 1377,665 1393,652C1409,638 1435,635 1453,631C1472,627 1488,634 1504,628C1521,622 1539,609 1553,594C1567,579 1578,559 1588,538C1598,518 1608,481 1612,470"/><path class="hflow" d="M224,929C242,931 300,938 331,943C362,947 387,953 408,957C429,962 440,967 458,969C476,971 500,964 516,969C533,973 544,982 557,996C569,1009 581,1031 590,1051C599,1071 604,1090 611,1114C618,1138 625,1168 631,1195C638,1221 643,1247 651,1273C659,1299 669,1327 680,1351C691,1374 702,1398 717,1416C732,1434 749,1449 771,1461C792,1473 817,1481 846,1489C874,1496 910,1503 942,1506C974,1509 1010,1509 1039,1508C1068,1507 1093,1504 1115,1499C1136,1493 1153,1487 1167,1477C1182,1467 1191,1454 1202,1438C1212,1422 1222,1403 1229,1382C1237,1362 1243,1339 1249,1315C1254,1291 1259,1262 1263,1236C1267,1211 1270,1184 1273,1161C1277,1139 1279,1119 1286,1103C1293,1087 1308,1076 1318,1065C1329,1053 1342,1046 1350,1035C1358,1024 1367,1020 1368,998C1369,976 1362,935 1358,902C1354,869 1346,832 1346,800C1346,769 1349,738 1357,714C1365,689 1377,665 1393,652C1409,638 1435,635 1453,631C1472,627 1488,634 1504,628C1521,622 1539,609 1553,594C1567,579 1578,559 1588,538C1598,518 1608,481 1612,470"/></g><g class="wire" data-k="1"><path class="hcase" d="M2220,1023C2228,1026 2256,1027 2268,1040C2280,1053 2289,1075 2292,1100C2295,1125 2292,1164 2286,1190C2280,1216 2270,1237 2256,1255C2242,1273 2224,1286 2200,1300C2176,1314 2137,1328 2110,1336C2083,1344 2062,1356 2040,1350C2018,1344 1992,1325 1976,1300C1960,1275 1954,1230 1946,1200C1938,1170 1936,1138 1928,1118C1920,1098 1909,1093 1898,1082C1887,1071 1872,1064 1862,1050C1852,1036 1843,1025 1840,1000C1837,975 1843,933 1846,900C1849,867 1859,830 1860,800C1861,770 1857,744 1850,722C1843,700 1833,680 1820,668C1807,656 1787,650 1770,648C1753,646 1738,655 1720,654C1702,653 1683,644 1665,640C1647,636 1621,630 1612,628"/><path class="hliq" pathLength="1" d="M2220,1023C2228,1026 2256,1027 2268,1040C2280,1053 2289,1075 2292,1100C2295,1125 2292,1164 2286,1190C2280,1216 2270,1237 2256,1255C2242,1273 2224,1286 2200,1300C2176,1314 2137,1328 2110,1336C2083,1344 2062,1356 2040,1350C2018,1344 1992,1325 1976,1300C1960,1275 1954,1230 1946,1200C1938,1170 1936,1138 1928,1118C1920,1098 1909,1093 1898,1082C1887,1071 1872,1064 1862,1050C1852,1036 1843,1025 1840,1000C1837,975 1843,933 1846,900C1849,867 1859,830 1860,800C1861,770 1857,744 1850,722C1843,700 1833,680 1820,668C1807,656 1787,650 1770,648C1753,646 1738,655 1720,654C1702,653 1683,644 1665,640C1647,636 1621,630 1612,628"/><path class="hflow" d="M2220,1023C2228,1026 2256,1027 2268,1040C2280,1053 2289,1075 2292,1100C2295,1125 2292,1164 2286,1190C2280,1216 2270,1237 2256,1255C2242,1273 2224,1286 2200,1300C2176,1314 2137,1328 2110,1336C2083,1344 2062,1356 2040,1350C2018,1344 1992,1325 1976,1300C1960,1275 1954,1230 1946,1200C1938,1170 1936,1138 1928,1118C1920,1098 1909,1093 1898,1082C1887,1071 1872,1064 1862,1050C1852,1036 1843,1025 1840,1000C1837,975 1843,933 1846,900C1849,867 1859,830 1860,800C1861,770 1857,744 1850,722C1843,700 1833,680 1820,668C1807,656 1787,650 1770,648C1753,646 1738,655 1720,654C1702,653 1683,644 1665,640C1647,636 1621,630 1612,628"/></g><g class="wire" data-k="2"><path class="hcase" d="M363,1000C372,998 404,994 419,991C435,987 439,980 455,979C470,977 497,977 513,981C529,984 538,989 550,1002C561,1014 573,1035 582,1055C591,1074 596,1093 602,1116C609,1140 616,1170 623,1197C629,1223 634,1250 642,1276C651,1302 661,1330 672,1355C683,1379 694,1403 710,1422C726,1441 744,1456 766,1469C789,1481 814,1490 843,1497C872,1505 909,1512 941,1515C974,1518 1010,1518 1039,1517C1069,1516 1095,1513 1117,1507C1139,1502 1157,1495 1173,1484C1188,1474 1198,1459 1209,1443C1220,1426 1230,1406 1238,1385C1246,1364 1252,1342 1257,1317C1263,1292 1268,1264 1272,1238C1276,1212 1279,1185 1282,1163C1286,1141 1287,1122 1294,1107C1301,1091 1314,1082 1325,1071C1336,1060 1350,1054 1359,1042C1369,1030 1377,1017 1382,998C1387,979 1384,954 1390,929C1396,904 1407,874 1418,849C1428,824 1448,791 1454,779"/><path class="hliq" pathLength="1" d="M363,1000C372,998 404,994 419,991C435,987 439,980 455,979C470,977 497,977 513,981C529,984 538,989 550,1002C561,1014 573,1035 582,1055C591,1074 596,1093 602,1116C609,1140 616,1170 623,1197C629,1223 634,1250 642,1276C651,1302 661,1330 672,1355C683,1379 694,1403 710,1422C726,1441 744,1456 766,1469C789,1481 814,1490 843,1497C872,1505 909,1512 941,1515C974,1518 1010,1518 1039,1517C1069,1516 1095,1513 1117,1507C1139,1502 1157,1495 1173,1484C1188,1474 1198,1459 1209,1443C1220,1426 1230,1406 1238,1385C1246,1364 1252,1342 1257,1317C1263,1292 1268,1264 1272,1238C1276,1212 1279,1185 1282,1163C1286,1141 1287,1122 1294,1107C1301,1091 1314,1082 1325,1071C1336,1060 1350,1054 1359,1042C1369,1030 1377,1017 1382,998C1387,979 1384,954 1390,929C1396,904 1407,874 1418,849C1428,824 1448,791 1454,779"/><path class="hflow" d="M363,1000C372,998 404,994 419,991C435,987 439,980 455,979C470,977 497,977 513,981C529,984 538,989 550,1002C561,1014 573,1035 582,1055C591,1074 596,1093 602,1116C609,1140 616,1170 623,1197C629,1223 634,1250 642,1276C651,1302 661,1330 672,1355C683,1379 694,1403 710,1422C726,1441 744,1456 766,1469C789,1481 814,1490 843,1497C872,1505 909,1512 941,1515C974,1518 1010,1518 1039,1517C1069,1516 1095,1513 1117,1507C1139,1502 1157,1495 1173,1484C1188,1474 1198,1459 1209,1443C1220,1426 1230,1406 1238,1385C1246,1364 1252,1342 1257,1317C1263,1292 1268,1264 1272,1238C1276,1212 1279,1185 1282,1163C1286,1141 1287,1122 1294,1107C1301,1091 1314,1082 1325,1071C1336,1060 1350,1054 1359,1042C1369,1030 1377,1017 1382,998C1387,979 1384,954 1390,929C1396,904 1407,874 1418,849C1428,824 1448,791 1454,779"/></g><g class="wire" data-k="3"><path class="hcase" d="M465,1283C479,1285 523,1294 550,1297C577,1301 609,1293 627,1304C645,1315 645,1340 657,1362C668,1383 679,1413 696,1433C713,1454 734,1471 758,1484C781,1498 808,1507 839,1515C869,1523 906,1530 940,1533C973,1536 1010,1536 1040,1535C1071,1534 1097,1531 1121,1525C1145,1519 1166,1511 1183,1499C1200,1487 1212,1471 1224,1453C1236,1435 1246,1414 1255,1392C1263,1370 1269,1346 1275,1321C1281,1296 1286,1267 1290,1241C1294,1215 1296,1187 1300,1166C1303,1145 1304,1128 1311,1114C1317,1100 1327,1094 1338,1083C1348,1073 1362,1064 1371,1050C1380,1037 1379,1017 1392,1002C1406,987 1428,980 1451,962C1474,943 1504,914 1531,893C1557,871 1598,843 1612,833"/><path class="hliq" pathLength="1" d="M465,1283C479,1285 523,1294 550,1297C577,1301 609,1293 627,1304C645,1315 645,1340 657,1362C668,1383 679,1413 696,1433C713,1454 734,1471 758,1484C781,1498 808,1507 839,1515C869,1523 906,1530 940,1533C973,1536 1010,1536 1040,1535C1071,1534 1097,1531 1121,1525C1145,1519 1166,1511 1183,1499C1200,1487 1212,1471 1224,1453C1236,1435 1246,1414 1255,1392C1263,1370 1269,1346 1275,1321C1281,1296 1286,1267 1290,1241C1294,1215 1296,1187 1300,1166C1303,1145 1304,1128 1311,1114C1317,1100 1327,1094 1338,1083C1348,1073 1362,1064 1371,1050C1380,1037 1379,1017 1392,1002C1406,987 1428,980 1451,962C1474,943 1504,914 1531,893C1557,871 1598,843 1612,833"/><path class="hflow" d="M465,1283C479,1285 523,1294 550,1297C577,1301 609,1293 627,1304C645,1315 645,1340 657,1362C668,1383 679,1413 696,1433C713,1454 734,1471 758,1484C781,1498 808,1507 839,1515C869,1523 906,1530 940,1533C973,1536 1010,1536 1040,1535C1071,1534 1097,1531 1121,1525C1145,1519 1166,1511 1183,1499C1200,1487 1212,1471 1224,1453C1236,1435 1246,1414 1255,1392C1263,1370 1269,1346 1275,1321C1281,1296 1286,1267 1290,1241C1294,1215 1296,1187 1300,1166C1303,1145 1304,1128 1311,1114C1317,1100 1327,1094 1338,1083C1348,1073 1362,1064 1371,1050C1380,1037 1379,1017 1392,1002C1406,987 1428,980 1451,962C1474,943 1504,914 1531,893C1557,871 1598,843 1612,833"/></g><g class="wire" data-k="4"><path class="hcase" d="M526,832C530,844 550,883 553,905C556,926 547,947 542,961C537,975 525,980 525,988C525,996 535,996 543,1008C551,1020 565,1040 574,1058C582,1077 587,1095 594,1119C601,1142 607,1172 614,1199C621,1226 626,1252 634,1279C642,1305 652,1334 664,1358C675,1383 687,1408 703,1427C719,1447 739,1463 762,1477C785,1490 811,1498 841,1506C871,1514 907,1521 940,1524C974,1527 1010,1527 1040,1526C1070,1525 1096,1522 1119,1516C1142,1510 1161,1503 1178,1492C1194,1480 1205,1465 1217,1448C1228,1431 1238,1410 1246,1389C1255,1367 1260,1344 1266,1319C1272,1294 1277,1265 1281,1239C1285,1214 1288,1186 1291,1164C1295,1143 1296,1125 1302,1110C1309,1096 1321,1088 1331,1077C1342,1066 1355,1059 1365,1046C1374,1033 1375,1016 1387,998C1400,980 1420,961 1438,939C1457,916 1479,886 1499,861C1519,836 1541,810 1559,791C1578,773 1603,756 1612,749"/><path class="hliq" pathLength="1" d="M526,832C530,844 550,883 553,905C556,926 547,947 542,961C537,975 525,980 525,988C525,996 535,996 543,1008C551,1020 565,1040 574,1058C582,1077 587,1095 594,1119C601,1142 607,1172 614,1199C621,1226 626,1252 634,1279C642,1305 652,1334 664,1358C675,1383 687,1408 703,1427C719,1447 739,1463 762,1477C785,1490 811,1498 841,1506C871,1514 907,1521 940,1524C974,1527 1010,1527 1040,1526C1070,1525 1096,1522 1119,1516C1142,1510 1161,1503 1178,1492C1194,1480 1205,1465 1217,1448C1228,1431 1238,1410 1246,1389C1255,1367 1260,1344 1266,1319C1272,1294 1277,1265 1281,1239C1285,1214 1288,1186 1291,1164C1295,1143 1296,1125 1302,1110C1309,1096 1321,1088 1331,1077C1342,1066 1355,1059 1365,1046C1374,1033 1375,1016 1387,998C1400,980 1420,961 1438,939C1457,916 1479,886 1499,861C1519,836 1541,810 1559,791C1578,773 1603,756 1612,749"/><path class="hflow" d="M526,832C530,844 550,883 553,905C556,926 547,947 542,961C537,975 525,980 525,988C525,996 535,996 543,1008C551,1020 565,1040 574,1058C582,1077 587,1095 594,1119C601,1142 607,1172 614,1199C621,1226 626,1252 634,1279C642,1305 652,1334 664,1358C675,1383 687,1408 703,1427C719,1447 739,1463 762,1477C785,1490 811,1498 841,1506C871,1514 907,1521 940,1524C974,1527 1010,1527 1040,1526C1070,1525 1096,1522 1119,1516C1142,1510 1161,1503 1178,1492C1194,1480 1205,1465 1217,1448C1228,1431 1238,1410 1246,1389C1255,1367 1260,1344 1266,1319C1272,1294 1277,1265 1281,1239C1285,1214 1288,1186 1291,1164C1295,1143 1296,1125 1302,1110C1309,1096 1321,1088 1331,1077C1342,1066 1355,1059 1365,1046C1374,1033 1375,1016 1387,998C1400,980 1420,961 1438,939C1457,916 1479,886 1499,861C1519,836 1541,810 1559,791C1578,773 1603,756 1612,749"/></g><g class="wire" data-k="5"><path class="hcase" d="M2546,721C2549,734 2558,775 2564,800C2570,824 2578,849 2582,865C2586,882 2586,889 2589,898C2591,908 2602,913 2598,922C2594,931 2575,932 2566,953C2558,975 2553,1019 2547,1052C2541,1085 2536,1118 2531,1151C2525,1185 2522,1220 2514,1252C2505,1284 2494,1315 2480,1344C2466,1373 2451,1404 2431,1426C2410,1448 2381,1466 2356,1478C2331,1491 2308,1496 2282,1501C2255,1505 2225,1507 2199,1505C2174,1503 2151,1500 2127,1490C2103,1481 2077,1466 2056,1449C2036,1432 2019,1411 2004,1387C1990,1362 1979,1334 1968,1303C1956,1272 1945,1233 1937,1202C1929,1172 1927,1141 1920,1121C1912,1102 1903,1098 1893,1087C1882,1076 1867,1067 1858,1053C1848,1039 1840,1018 1836,1001C1833,984 1838,969 1838,950C1838,931 1838,899 1838,889"/><path class="hliq" pathLength="1" d="M2546,721C2549,734 2558,775 2564,800C2570,824 2578,849 2582,865C2586,882 2586,889 2589,898C2591,908 2602,913 2598,922C2594,931 2575,932 2566,953C2558,975 2553,1019 2547,1052C2541,1085 2536,1118 2531,1151C2525,1185 2522,1220 2514,1252C2505,1284 2494,1315 2480,1344C2466,1373 2451,1404 2431,1426C2410,1448 2381,1466 2356,1478C2331,1491 2308,1496 2282,1501C2255,1505 2225,1507 2199,1505C2174,1503 2151,1500 2127,1490C2103,1481 2077,1466 2056,1449C2036,1432 2019,1411 2004,1387C1990,1362 1979,1334 1968,1303C1956,1272 1945,1233 1937,1202C1929,1172 1927,1141 1920,1121C1912,1102 1903,1098 1893,1087C1882,1076 1867,1067 1858,1053C1848,1039 1840,1018 1836,1001C1833,984 1838,969 1838,950C1838,931 1838,899 1838,889"/><path class="hflow" d="M2546,721C2549,734 2558,775 2564,800C2570,824 2578,849 2582,865C2586,882 2586,889 2589,898C2591,908 2602,913 2598,922C2594,931 2575,932 2566,953C2558,975 2553,1019 2547,1052C2541,1085 2536,1118 2531,1151C2525,1185 2522,1220 2514,1252C2505,1284 2494,1315 2480,1344C2466,1373 2451,1404 2431,1426C2410,1448 2381,1466 2356,1478C2331,1491 2308,1496 2282,1501C2255,1505 2225,1507 2199,1505C2174,1503 2151,1500 2127,1490C2103,1481 2077,1466 2056,1449C2036,1432 2019,1411 2004,1387C1990,1362 1979,1334 1968,1303C1956,1272 1945,1233 1937,1202C1929,1172 1927,1141 1920,1121C1912,1102 1903,1098 1893,1087C1882,1076 1867,1067 1858,1053C1848,1039 1840,1018 1836,1001C1833,984 1838,969 1838,950C1838,931 1838,899 1838,889"/></g><g class="wire" data-k="6"><path class="hcase" d="M2433,1106C2428,1113 2412,1135 2404,1148C2396,1161 2393,1170 2386,1185C2378,1200 2372,1222 2360,1238C2349,1254 2336,1268 2319,1281C2302,1293 2280,1305 2256,1313C2232,1321 2203,1327 2178,1330C2152,1334 2128,1334 2105,1334C2081,1334 2058,1329 2037,1332C2016,1336 1997,1348 1979,1355C1961,1362 1943,1372 1927,1376C1912,1380 1904,1383 1887,1381C1869,1380 1847,1374 1823,1365C1799,1356 1768,1337 1741,1327C1715,1316 1676,1308 1663,1304"/><path class="hliq" pathLength="1" d="M2433,1106C2428,1113 2412,1135 2404,1148C2396,1161 2393,1170 2386,1185C2378,1200 2372,1222 2360,1238C2349,1254 2336,1268 2319,1281C2302,1293 2280,1305 2256,1313C2232,1321 2203,1327 2178,1330C2152,1334 2128,1334 2105,1334C2081,1334 2058,1329 2037,1332C2016,1336 1997,1348 1979,1355C1961,1362 1943,1372 1927,1376C1912,1380 1904,1383 1887,1381C1869,1380 1847,1374 1823,1365C1799,1356 1768,1337 1741,1327C1715,1316 1676,1308 1663,1304"/><path class="hflow" d="M2433,1106C2428,1113 2412,1135 2404,1148C2396,1161 2393,1170 2386,1185C2378,1200 2372,1222 2360,1238C2349,1254 2336,1268 2319,1281C2302,1293 2280,1305 2256,1313C2232,1321 2203,1327 2178,1330C2152,1334 2128,1334 2105,1334C2081,1334 2058,1329 2037,1332C2016,1336 1997,1348 1979,1355C1961,1362 1943,1372 1927,1376C1912,1380 1904,1383 1887,1381C1869,1380 1847,1374 1823,1365C1799,1356 1768,1337 1741,1327C1715,1316 1676,1308 1663,1304"/></g><g class="wire" data-k="7"><path class="hcase" d="M2237,758C2247,769 2280,807 2299,824C2317,840 2335,846 2350,856C2364,865 2382,858 2387,882C2393,906 2383,964 2383,1000C2383,1036 2386,1069 2386,1100C2386,1131 2387,1165 2383,1189C2379,1212 2374,1224 2364,1240C2354,1257 2342,1274 2324,1288C2307,1301 2283,1313 2259,1322C2235,1330 2204,1336 2179,1339C2153,1343 2127,1343 2105,1343C2082,1343 2064,1350 2043,1342C2023,1334 1998,1319 1984,1295C1969,1271 1963,1228 1955,1198C1947,1168 1945,1135 1936,1115C1928,1094 1915,1088 1903,1077C1892,1066 1871,1061 1867,1049C1864,1036 1877,1015 1883,1002C1890,988 1897,976 1906,966C1915,957 1931,949 1936,946"/><path class="hliq" pathLength="1" d="M2237,758C2247,769 2280,807 2299,824C2317,840 2335,846 2350,856C2364,865 2382,858 2387,882C2393,906 2383,964 2383,1000C2383,1036 2386,1069 2386,1100C2386,1131 2387,1165 2383,1189C2379,1212 2374,1224 2364,1240C2354,1257 2342,1274 2324,1288C2307,1301 2283,1313 2259,1322C2235,1330 2204,1336 2179,1339C2153,1343 2127,1343 2105,1343C2082,1343 2064,1350 2043,1342C2023,1334 1998,1319 1984,1295C1969,1271 1963,1228 1955,1198C1947,1168 1945,1135 1936,1115C1928,1094 1915,1088 1903,1077C1892,1066 1871,1061 1867,1049C1864,1036 1877,1015 1883,1002C1890,988 1897,976 1906,966C1915,957 1931,949 1936,946"/><path class="hflow" d="M2237,758C2247,769 2280,807 2299,824C2317,840 2335,846 2350,856C2364,865 2382,858 2387,882C2393,906 2383,964 2383,1000C2383,1036 2386,1069 2386,1100C2386,1131 2387,1165 2383,1189C2379,1212 2374,1224 2364,1240C2354,1257 2342,1274 2324,1288C2307,1301 2283,1313 2259,1322C2235,1330 2204,1336 2179,1339C2153,1343 2127,1343 2105,1343C2082,1343 2064,1350 2043,1342C2023,1334 1998,1319 1984,1295C1969,1271 1963,1228 1955,1198C1947,1168 1945,1135 1936,1115C1928,1094 1915,1088 1903,1077C1892,1066 1871,1061 1867,1049C1864,1036 1877,1015 1883,1002C1890,988 1897,976 1906,966C1915,957 1931,949 1936,946"/></g><g class="wire" data-k="8"><path class="hcase" d="M982,581C973,583 944,583 928,593C913,603 897,604 889,639C881,673 884,746 882,800C879,853 878,913 876,960C874,1006 874,1053 870,1078C866,1103 857,1101 851,1110C845,1118 833,1120 834,1131C836,1142 851,1159 861,1173C871,1187 882,1202 895,1215C909,1228 926,1241 943,1250C960,1260 979,1266 996,1271C1013,1277 1033,1279 1045,1283C1057,1287 1066,1290 1069,1296C1072,1301 1071,1309 1064,1317C1056,1325 1037,1334 1026,1345C1014,1355 997,1368 994,1381C992,1395 1000,1413 1012,1424C1024,1434 1048,1437 1067,1442C1085,1446 1104,1448 1123,1450C1143,1452 1163,1456 1181,1454C1199,1452 1220,1449 1233,1439C1247,1430 1255,1415 1263,1395C1271,1376 1278,1349 1284,1323C1290,1298 1295,1268 1299,1242C1303,1216 1305,1188 1309,1167C1312,1147 1313,1131 1319,1118C1325,1105 1334,1100 1344,1090C1354,1079 1369,1071 1379,1056C1389,1041 1400,1028 1404,1002C1408,976 1400,934 1402,901C1404,868 1405,831 1413,804C1421,777 1436,756 1451,739C1465,722 1480,713 1498,703C1516,692 1539,682 1558,676C1577,670 1594,670 1612,669C1630,668 1647,667 1667,671C1687,675 1722,689 1733,693"/><path class="hliq" pathLength="1" d="M982,581C973,583 944,583 928,593C913,603 897,604 889,639C881,673 884,746 882,800C879,853 878,913 876,960C874,1006 874,1053 870,1078C866,1103 857,1101 851,1110C845,1118 833,1120 834,1131C836,1142 851,1159 861,1173C871,1187 882,1202 895,1215C909,1228 926,1241 943,1250C960,1260 979,1266 996,1271C1013,1277 1033,1279 1045,1283C1057,1287 1066,1290 1069,1296C1072,1301 1071,1309 1064,1317C1056,1325 1037,1334 1026,1345C1014,1355 997,1368 994,1381C992,1395 1000,1413 1012,1424C1024,1434 1048,1437 1067,1442C1085,1446 1104,1448 1123,1450C1143,1452 1163,1456 1181,1454C1199,1452 1220,1449 1233,1439C1247,1430 1255,1415 1263,1395C1271,1376 1278,1349 1284,1323C1290,1298 1295,1268 1299,1242C1303,1216 1305,1188 1309,1167C1312,1147 1313,1131 1319,1118C1325,1105 1334,1100 1344,1090C1354,1079 1369,1071 1379,1056C1389,1041 1400,1028 1404,1002C1408,976 1400,934 1402,901C1404,868 1405,831 1413,804C1421,777 1436,756 1451,739C1465,722 1480,713 1498,703C1516,692 1539,682 1558,676C1577,670 1594,670 1612,669C1630,668 1647,667 1667,671C1687,675 1722,689 1733,693"/><path class="hflow" d="M982,581C973,583 944,583 928,593C913,603 897,604 889,639C881,673 884,746 882,800C879,853 878,913 876,960C874,1006 874,1053 870,1078C866,1103 857,1101 851,1110C845,1118 833,1120 834,1131C836,1142 851,1159 861,1173C871,1187 882,1202 895,1215C909,1228 926,1241 943,1250C960,1260 979,1266 996,1271C1013,1277 1033,1279 1045,1283C1057,1287 1066,1290 1069,1296C1072,1301 1071,1309 1064,1317C1056,1325 1037,1334 1026,1345C1014,1355 997,1368 994,1381C992,1395 1000,1413 1012,1424C1024,1434 1048,1437 1067,1442C1085,1446 1104,1448 1123,1450C1143,1452 1163,1456 1181,1454C1199,1452 1220,1449 1233,1439C1247,1430 1255,1415 1263,1395C1271,1376 1278,1349 1284,1323C1290,1298 1295,1268 1299,1242C1303,1216 1305,1188 1309,1167C1312,1147 1313,1131 1319,1118C1325,1105 1334,1100 1344,1090C1354,1079 1369,1071 1379,1056C1389,1041 1400,1028 1404,1002C1408,976 1400,934 1402,901C1404,868 1405,831 1413,804C1421,777 1436,756 1451,739C1465,722 1480,713 1498,703C1516,692 1539,682 1558,676C1577,670 1594,670 1612,669C1630,668 1647,667 1667,671C1687,675 1722,689 1733,693"/></g><g class="wire" data-k="9"><path class="hcase" d="M716,662C717,679 714,730 725,762C736,795 762,833 781,858C801,882 830,886 841,910C851,934 844,971 843,1000C842,1030 840,1065 837,1087C834,1109 823,1116 825,1132C828,1147 843,1164 854,1179C864,1194 875,1209 889,1222C903,1235 922,1248 939,1258C956,1268 976,1274 993,1280C1010,1285 1030,1288 1042,1291C1053,1295 1059,1296 1061,1300C1064,1303 1063,1305 1056,1312C1049,1318 1031,1327 1020,1338C1008,1349 988,1364 986,1379C984,1395 994,1419 1007,1431C1020,1443 1046,1446 1065,1450C1084,1455 1103,1457 1123,1459C1142,1461 1163,1465 1182,1463C1201,1461 1223,1457 1238,1447C1253,1436 1262,1419 1271,1399C1280,1379 1286,1351 1292,1325C1298,1299 1303,1270 1308,1244C1312,1218 1315,1189 1318,1169C1320,1149 1316,1133 1321,1122C1326,1112 1334,1110 1349,1105C1364,1100 1388,1091 1409,1091C1431,1091 1453,1096 1476,1104C1500,1113 1539,1135 1551,1141"/><path class="hliq" pathLength="1" d="M716,662C717,679 714,730 725,762C736,795 762,833 781,858C801,882 830,886 841,910C851,934 844,971 843,1000C842,1030 840,1065 837,1087C834,1109 823,1116 825,1132C828,1147 843,1164 854,1179C864,1194 875,1209 889,1222C903,1235 922,1248 939,1258C956,1268 976,1274 993,1280C1010,1285 1030,1288 1042,1291C1053,1295 1059,1296 1061,1300C1064,1303 1063,1305 1056,1312C1049,1318 1031,1327 1020,1338C1008,1349 988,1364 986,1379C984,1395 994,1419 1007,1431C1020,1443 1046,1446 1065,1450C1084,1455 1103,1457 1123,1459C1142,1461 1163,1465 1182,1463C1201,1461 1223,1457 1238,1447C1253,1436 1262,1419 1271,1399C1280,1379 1286,1351 1292,1325C1298,1299 1303,1270 1308,1244C1312,1218 1315,1189 1318,1169C1320,1149 1316,1133 1321,1122C1326,1112 1334,1110 1349,1105C1364,1100 1388,1091 1409,1091C1431,1091 1453,1096 1476,1104C1500,1113 1539,1135 1551,1141"/><path class="hflow" d="M716,662C717,679 714,730 725,762C736,795 762,833 781,858C801,882 830,886 841,910C851,934 844,971 843,1000C842,1030 840,1065 837,1087C834,1109 823,1116 825,1132C828,1147 843,1164 854,1179C864,1194 875,1209 889,1222C903,1235 922,1248 939,1258C956,1268 976,1274 993,1280C1010,1285 1030,1288 1042,1291C1053,1295 1059,1296 1061,1300C1064,1303 1063,1305 1056,1312C1049,1318 1031,1327 1020,1338C1008,1349 988,1364 986,1379C984,1395 994,1419 1007,1431C1020,1443 1046,1446 1065,1450C1084,1455 1103,1457 1123,1459C1142,1461 1163,1465 1182,1463C1201,1461 1223,1457 1238,1447C1253,1436 1262,1419 1271,1399C1280,1379 1286,1351 1292,1325C1298,1299 1303,1270 1308,1244C1312,1218 1315,1189 1318,1169C1320,1149 1316,1133 1321,1122C1326,1112 1334,1110 1349,1105C1364,1100 1388,1091 1409,1091C1431,1091 1453,1096 1476,1104C1500,1113 1539,1135 1551,1141"/></g><g class="wire" data-k="10"><path class="hcase" d="M2820,919C2800,921 2730,930 2700,929C2670,929 2657,917 2639,917C2622,917 2607,923 2596,930C2585,937 2581,936 2575,957C2568,977 2562,1020 2556,1053C2550,1086 2545,1119 2540,1153C2534,1186 2531,1222 2522,1255C2514,1287 2502,1318 2488,1348C2474,1377 2459,1409 2437,1432C2416,1455 2386,1473 2360,1486C2334,1499 2310,1505 2283,1510C2256,1514 2225,1516 2199,1514C2172,1512 2148,1508 2123,1499C2099,1489 2072,1474 2050,1456C2029,1438 2012,1416 1997,1391C1981,1366 1970,1337 1959,1306C1948,1275 1937,1235 1929,1205C1921,1174 1919,1143 1911,1125C1904,1106 1895,1106 1885,1095C1875,1083 1859,1073 1850,1058C1841,1044 1842,1021 1832,1007C1821,993 1803,984 1786,972C1769,960 1745,947 1728,935C1711,923 1692,908 1685,902"/><path class="hliq" pathLength="1" d="M2820,919C2800,921 2730,930 2700,929C2670,929 2657,917 2639,917C2622,917 2607,923 2596,930C2585,937 2581,936 2575,957C2568,977 2562,1020 2556,1053C2550,1086 2545,1119 2540,1153C2534,1186 2531,1222 2522,1255C2514,1287 2502,1318 2488,1348C2474,1377 2459,1409 2437,1432C2416,1455 2386,1473 2360,1486C2334,1499 2310,1505 2283,1510C2256,1514 2225,1516 2199,1514C2172,1512 2148,1508 2123,1499C2099,1489 2072,1474 2050,1456C2029,1438 2012,1416 1997,1391C1981,1366 1970,1337 1959,1306C1948,1275 1937,1235 1929,1205C1921,1174 1919,1143 1911,1125C1904,1106 1895,1106 1885,1095C1875,1083 1859,1073 1850,1058C1841,1044 1842,1021 1832,1007C1821,993 1803,984 1786,972C1769,960 1745,947 1728,935C1711,923 1692,908 1685,902"/><path class="hflow" d="M2820,919C2800,921 2730,930 2700,929C2670,929 2657,917 2639,917C2622,917 2607,923 2596,930C2585,937 2581,936 2575,957C2568,977 2562,1020 2556,1053C2550,1086 2545,1119 2540,1153C2534,1186 2531,1222 2522,1255C2514,1287 2502,1318 2488,1348C2474,1377 2459,1409 2437,1432C2416,1455 2386,1473 2360,1486C2334,1499 2310,1505 2283,1510C2256,1514 2225,1516 2199,1514C2172,1512 2148,1508 2123,1499C2099,1489 2072,1474 2050,1456C2029,1438 2012,1416 1997,1391C1981,1366 1970,1337 1959,1306C1948,1275 1937,1235 1929,1205C1921,1174 1919,1143 1911,1125C1904,1106 1895,1106 1885,1095C1875,1083 1859,1073 1850,1058C1841,1044 1842,1021 1832,1007C1821,993 1803,984 1786,972C1769,960 1745,947 1728,935C1711,923 1692,908 1685,902"/></g><g class="wire" data-k="11"><path class="hcase" d="M2971,796C2972,814 2985,871 2974,903C2963,934 2941,970 2905,987C2869,1003 2802,1006 2758,1004C2714,1002 2668,983 2640,973C2612,963 2600,947 2591,945C2581,943 2587,942 2583,960C2579,978 2570,1022 2565,1055C2559,1087 2554,1121 2549,1154C2543,1188 2540,1224 2531,1257C2522,1290 2511,1321 2496,1352C2482,1382 2466,1415 2444,1438C2422,1462 2391,1481 2364,1494C2338,1508 2312,1514 2285,1519C2257,1523 2224,1525 2198,1523C2173,1521 2157,1508 2132,1509C2106,1510 2077,1521 2045,1527C2014,1533 1977,1541 1943,1546C1909,1551 1873,1555 1841,1556C1809,1557 1778,1554 1750,1551C1721,1548 1682,1540 1669,1538"/><path class="hliq" pathLength="1" d="M2971,796C2972,814 2985,871 2974,903C2963,934 2941,970 2905,987C2869,1003 2802,1006 2758,1004C2714,1002 2668,983 2640,973C2612,963 2600,947 2591,945C2581,943 2587,942 2583,960C2579,978 2570,1022 2565,1055C2559,1087 2554,1121 2549,1154C2543,1188 2540,1224 2531,1257C2522,1290 2511,1321 2496,1352C2482,1382 2466,1415 2444,1438C2422,1462 2391,1481 2364,1494C2338,1508 2312,1514 2285,1519C2257,1523 2224,1525 2198,1523C2173,1521 2157,1508 2132,1509C2106,1510 2077,1521 2045,1527C2014,1533 1977,1541 1943,1546C1909,1551 1873,1555 1841,1556C1809,1557 1778,1554 1750,1551C1721,1548 1682,1540 1669,1538"/><path class="hflow" d="M2971,796C2972,814 2985,871 2974,903C2963,934 2941,970 2905,987C2869,1003 2802,1006 2758,1004C2714,1002 2668,983 2640,973C2612,963 2600,947 2591,945C2581,943 2587,942 2583,960C2579,978 2570,1022 2565,1055C2559,1087 2554,1121 2549,1154C2543,1188 2540,1224 2531,1257C2522,1290 2511,1321 2496,1352C2482,1382 2466,1415 2444,1438C2422,1462 2391,1481 2364,1494C2338,1508 2312,1514 2285,1519C2257,1523 2224,1525 2198,1523C2173,1521 2157,1508 2132,1509C2106,1510 2077,1521 2045,1527C2014,1533 1977,1541 1943,1546C1909,1551 1873,1555 1841,1556C1809,1557 1778,1554 1750,1551C1721,1548 1682,1540 1669,1538"/></g></svg>
+  <div class="tubex" style="left:39.062%;top:-5.993%;width:26.855%;height:104.681%" aria-hidden="true"><div class="tubein"><i class="liq back"></i></div></div>
+  <div class="face f0" style="left:43.394%;top:22.131%;width:17.2%;height:17.2%;--ex:50.2%;--ey:43.31%;--erx:14.75%;--ery:30.18%"><img src="assets/face.webp" width="3072" height="1714" alt="" decoding="async"><img class="lid" src="assets/lid.webp" alt="" decoding="async" style="left:39.697%;top:35.171%;width:9.766%;height:13.123%"><i class="lens" style="left:55.42%;top:41.56%"></i></div><div class="face f2" style="left:43.638%;top:22.943%;width:17.2%;height:17.2%;--ex:50.05%;--ey:41.56%;--erx:15.87%;--ery:30.62%"><img src="assets/face-final.webp" width="3072" height="1714" alt="" decoding="async" fetchpriority="low"><img class="lid" src="assets/lid-final.webp" alt="" decoding="async" fetchpriority="low" style="left:40.137%;top:33.246%;width:19.824%;height:13.123%"></div>
+  <div class="tubeg" style="left:39.062%;top:-5.993%;width:26.855%;height:104.681%" aria-hidden="true"><i class="liq front"></i><i class="surf"></i><i class="tglass"></i><i class="trim"></i></div>
+  <svg class="mk stamp" style="left:52.1%;top:15.6%;width:1.5%" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg><svg class="mk stamp" style="left:52.0%;top:96.4%;width:1.2%" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+  <span class="pin" data-k="0" style="left:52.49%;top:27.47%"></span><span class="pin" data-k="1" style="left:52.49%;top:36.66%"></span><span class="pin" data-k="2" style="left:47.36%;top:45.49%"></span><span class="pin" data-k="3" style="left:52.49%;top:48.64%"></span><span class="pin" data-k="4" style="left:52.49%;top:43.74%"></span><span class="pin" data-k="5" style="left:59.86%;top:51.88%"></span><span class="pin" data-k="6" style="left:54.15%;top:76.12%"></span><span class="pin" data-k="7" style="left:63.04%;top:55.21%"></span><span class="pin" data-k="8" style="left:48.63%;top:40.46%"></span><span class="pin" data-k="9" style="left:50.49%;top:66.58%"></span><span class="pin" data-k="10" style="left:54.88%;top:52.67%"></span><span class="pin" data-k="11" style="left:54.35%;top:89.76%"></span><span class="pin twin" data-k="8" style="left:56.4%;top:40.46%"></span><a class="mark" data-k="0" href="#training" style="left:7.32%;top:54.24%" aria-label="Part 1: Training"><b>1</b></a><a class="mark" data-k="1" href="#tokens" style="left:72.27%;top:59.71%" aria-label="Part 2: Tokens and embeddings"><b>2</b></a><a class="mark" data-k="2" href="#attention" style="left:11.82%;top:58.36%" aria-label="Part 3: Attention"><b>3</b></a><a class="mark" data-k="3" href="#generation" style="left:15.14%;top:74.89%" aria-label="Part 4: Generation"><b>4</b></a><a class="mark" data-k="4" href="#prompt" style="left:17.14%;top:48.56%" aria-label="Part 5: Prompt engineering"><b>5</b></a><a class="mark" data-k="5" href="#context" style="left:82.91%;top:42.08%" aria-label="Part 6: Context engineering"><b>6</b></a><a class="mark" data-k="6" href="#rag" style="left:79.22%;top:64.57%" aria-label="Part 7: RAG"><b>7</b></a><a class="mark" data-k="7" href="#tools" style="left:72.85%;top:44.27%" aria-label="Part 8: Tools and MCP"><b>8</b></a><a class="mark" data-k="8" href="#harness" style="left:31.98%;top:33.95%" aria-label="Part 9: Agent harness"><b>9</b></a><a class="mark" data-k="9" href="#agents" style="left:23.32%;top:38.67%" aria-label="Part 10: Agents"><b>10</b></a><a class="mark" data-k="10" href="#data" style="left:91.8%;top:53.63%" aria-label="Part 11: Data"><b>11</b></a><a class="mark" data-k="11" href="#trust" style="left:96.73%;top:46.46%" aria-label="Part 12: Trust and control"><b>12</b></a>
+  <img class="soft" src="assets/soft.jpg" width="1280" height="714" alt="" decoding="async" aria-hidden="true"></div></div>
+  <nav class="chart" aria-label="The twelve parts, by machine"><a class="tag lt" data-k="0" href="#training" style="--row:0;--ha:0.690;--a:0.420"><b>1</b><span>Training</span><em>speaks</em></a><a class="tag rt" data-k="1" href="#tokens" style="--row:0;--ha:0.704;--a:0.429"><b>2</b><span>Tokens and embeddings</span><em>reads</em></a><a class="tag lt" data-k="2" href="#attention" style="--row:1;--ha:0.718;--a:0.438"><b>3</b><span>Attention</span><em>follows</em></a><a class="tag lt" data-k="3" href="#generation" style="--row:2;--ha:0.732;--a:0.447"><b>4</b><span>Generation</span><em>answers</em></a><a class="tag lt" data-k="4" href="#prompt" style="--row:3;--ha:0.746;--a:0.456"><b>5</b><span>Prompt engineering</span><em>takes direction</em></a><a class="tag rt" data-k="5" href="#context" style="--row:1;--ha:0.760;--a:0.465"><b>6</b><span>Context engineering</span><em>knows today</em></a><a class="tag rt" data-k="6" href="#rag" style="--row:2;--ha:0.774;--a:0.474"><b>7</b><span>RAG</span><em>looks it up</em></a><a class="tag rt" data-k="7" href="#tools" style="--row:3;--ha:0.788;--a:0.483"><b>8</b><span>Tools and MCP</span><em>does the work</em></a><a class="tag lt" data-k="8" href="#harness" style="--row:4;--ha:0.802;--a:0.492"><b>9</b><span>Agent harness</span><em>runs a job</em></a><a class="tag lt" data-k="9" href="#agents" style="--row:5;--ha:0.816;--a:0.501"><b>10</b><span>Agents</span><em>finishes it</em></a><a class="tag rt" data-k="10" href="#data" style="--row:4;--ha:0.830;--a:0.510"><b>11</b><span>Data</span><em>knows the customer</em></a><a class="tag rt" data-k="11" href="#trust" style="--row:5;--ha:0.844;--a:0.519"><b>12</b><span>Trust and control</span><em>can be trusted</em></a></nav></div>
+
+  <section class="scene fin" id="agent" data-len="4.2">
+    <div class="card k rise" style="--a:0.03;--z:0.2;--d:0.04;--zd:0.03">
+      <p class="eyebrow">Twelve parts in</p>
+      <h2 class="wide">All twelve, activated.</h2>
+      <p class="lede">Head to toe, every part switched on.</p>
+    </div>
+    <div class="led k rise" style="--a:0.24;--z:0.6;--d:0.04;--zd:0.03">
+      <p class="eyebrow">Where it led</p>
+      <h2 class="wide">I started in sales. I build these now.</h2>
+      <ul class="proof">
+        <li><b>A live agent</b> on a public site, answering real visitors</li>
+        <li><b>53 profiles</b> merged into the 28 real customers behind them</li>
+        <li><b>One agent</b> giving the same answer from Claude, Slack and Agentforce</li>
+        <li><b>11 certifications</b> across AWS, Google and Salesforce</li>
+      </ul>
+    </div>
+    <p class="next k rise" style="--a:0.32;--z:0.6;--d:0.04;--zd:0.03">I directed every frame of this with Claude and Adobe Firefly. The ideas and the career are mine; the AI did the building.</p>
+    <span class="scrim k" style="--a:0.78;--d:0.1" aria-hidden="true"></span>
+    <p class="thesis wide k rise" style="--a:0.85;--d:0.07">An agent is only as good as what I wire underneath it.<span class="sig"><svg class="mk" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg>David Sokolan</span></p>
+  </section>
+</div>
+</div>
 </main>
+
+<footer class="foot">
+  <div>
+    <p class="foot-name wide"><svg class="mk" viewBox="0 0 60 56" aria-hidden="true" focusable="false"><use href="#mark"/></svg>David Sokolan</p>
+    <p>I build AI agents. Seattle area. 11 certifications across AWS, Google, and Salesforce.</p>
+  </div>
+  <div>
+    <p><a href="https://github.com/davidsokolan-cpu">David Sokolan on GitHub</a></p>
+    <p class="fine">Nobody in these images is a real person. They were generated with Adobe Firefly. Product names belong to their owners.</p>
+  </div>
+</footer>
+<script>
+(() => {
+  const root = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // the plain page stands on its own
+  root.classList.add('cine');
+
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+  const film = $('.film'), screen = $('.screen'), table = $('.table'), tplate = $('.tplate'), suits = $$('.table .suit'), live = $('.table .live');
+  const scenes = $$('.scene'), parts = $$('.scene.part'), fin = $('.scene.fin'), organs = parts.map(s => $('.organ', s));
+  const pins = $$('.pin:not(.twin)'), marks = $$('.table .mark'), dots = $$('.dot'), barNow = $('.bar-now'), wires = $$('.wire'), tags = $$('.table .tag');
+  const N = parts.length, iA = parts.findIndex(s => s.id === 'agents'), iD = parts.findIndex(s => s.id === 'data');
+  const xy = el => [parseFloat(el.style.left), parseFloat(el.style.top)];
+  const pin = pins.map(xy), twins = pins.map((p, i) => $(`.pin.twin[data-k="${i}"]`)), pin2 = twins.map(t => t && xy(t));
+  const mach = marks.map(xy);                                                   // the machine each part lives in: a spot on the wide shot, in percent
+  const org = parts.map(s => s.dataset.at.split(',').map(Number));              // where the organ of each part sits in the figure: the camera goes in there, and the organ comes out from there
+  const side = parts.map(s => s.classList.contains('lt') ? -1 : 1);            // which side of it that machine stands on; its column opens on the same side
+  const FACE = [52.1, 30.3], FACE_H = 10.2;                                     // the middle of its face on the wide shot, and how tall it is there, in percent
+  const lens = scenes.map(s => +s.dataset.len), starts = [];
+  let total = 0; lens.forEach(l => { starts.push(total); total += l; });
+  let unit = 1, filmTop = 0, cur = 0, target = 0, raf = 0, narrow = false, farDy = 0;
+  let P0 = { cx: 0, cy: 0, w: 1, h: 1 }, T0 = { l: 0, t: 0, r: 1, b: 1, w: 1, h: 1 }, home = [];
+  let WHOLE = [50, 50], zFar = 1, zIn = 5.5, inAt = FACE, zEnd = 5.5, endAt = FACE;
+
+  const cache = new WeakMap();
+  const set = (el, name, val) => { let m = cache.get(el); if (!m) cache.set(el, m = {}); if (m[name] !== val) { m[name] = val; el.style.setProperty(name, val); } };
+  const flag = (el, name, on) => { if (el.classList.contains(name) !== on) el.classList.toggle(name, on); };
+  // where a point on the wide shot (in percent) sits on screen for a given camera
+  const proj = (pt, z, f, dy = 0) => [P0.cx + z * (pt[0] - f[0]) / 100 * P0.w, P0.cy + dy + z * (pt[1] - f[1]) / 100 * P0.h];
+  // the camera while a part is open: right in on the figure, on the place its organ sits
+  const camOf = i => ({ z: narrow ? 2.7 : 2.4 * Math.max(zFar, .8), f: org[i] });
+
+  /* ---- geometry: the shots, where each organ stands once it is out, and the lines from its pieces to their names ---- */
+  function layout() {
+    narrow = matchMedia('(max-width: 860px)').matches;
+    unit = (film.offsetHeight - screen.offsetHeight) / total;
+    filmTop = film.getBoundingClientRect().top + scrollY;
+    // measure the room at rest: no zoom, band at its working height, every organ out at its full size
+    const was = ['far'].filter(c => screen.classList.contains(c));
+    table.style.transition = 'none';
+    screen.classList.remove('far'); screen.classList.add('measuring');
+    ['--tz', '--fx', '--fy'].forEach(v => tplate.style.removeProperty(v)); cache.delete(tplate);
+    const sr = screen.getBoundingClientRect();
+    const box = el => { const r = el.getBoundingClientRect(); return { l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top, w: r.width, h: r.height, cx: r.left - sr.left + r.width / 2, cy: r.top - sr.top + r.height / 2 }; };
+    const tb = box(table), pl = box(tplate), barH = parseFloat(getComputedStyle(root).getPropertyValue('--bar')) || 52;
+    P0 = pl; T0 = tb;
+    screen.classList.add('far'); const farH = table.getBoundingClientRect().height; farDy = narrow ? (farH - tb.h) / 2 : 0; screen.classList.remove('far');
+    // the two shots right in on its face: its face fills most of the height, and the close-up of it fills the screen
+    const faceH = FACE_H / 100 * pl.h, cover = 6.5 * tb.w / pl.w;
+    // the whole room, from the top of the picture to the soles of its feet near the foot of it
+    const stageH = narrow ? farH : tb.h, RIG = [0, 0], FEET = 95.5;
+    zFar = Math.min(1, stageH * 100 / ((FEET - RIG[0]) * pl.h));
+    WHOLE = [narrow ? 52 : 50, stageH * 50 / (zFar * pl.h) + RIG[0]];
+    if (narrow) screen.style.removeProperty('--tt'); else screen.style.setProperty('--tt', ((RIG[1] - RIG[0]) / 100 * zFar * pl.h + .013 * tb.h).toFixed(1) + 'px');
+    if (narrow) {
+      zIn = zEnd = clamp(.58 * farH / faceH, 3, 7); inAt = endAt = FACE;
+    } else {
+      zIn = clamp(.62 * tb.h / faceH, 3, 7.5);
+      inAt = [FACE[0] - .15 * tb.w * 100 / (zIn * pl.w), FACE[1] + .02 * tb.h * 100 / (zIn * pl.h)];        // at the start it stands right of the middle, clear of the words
+      zEnd = clamp(Math.max(.6 * tb.h / faceH, cover), 3, .8 * tb.h / faceH);
+      endAt = [FACE[0], FACE[1] + .07 * tb.h * 100 / (zEnd * pl.h)];                                       // at the end it is in the middle, a little high, over the last line
+    }
+    // each title runs right across the screen, as big as it can be on one line (on a phone: the term on one line, the name on the next)
+    parts.forEach(s => {
+      const h = $('.ptitle', s), t = $('h2', h), cs = getComputedStyle(h);
+      t.style.removeProperty('--fs');
+      // (on a phone the title may run past the plate it stands on, as far as the edge of the screen)
+      const room = narrow ? innerWidth - 2 * parseFloat(cs.paddingLeft) : $('.trow', h).clientWidth, w = Math.max(t.scrollWidth, ...$$('span', t).map(e => e.getBoundingClientRect().width), narrow ? 0 : t.getBoundingClientRect().width);
+      if (w > room + .5) t.style.setProperty('--fs', (Math.floor(parseFloat(getComputedStyle(t).fontSize) * room / w * 10) / 10) + 'px');
+      s.style.setProperty('--hh', h.offsetHeight + 'px');
+    });
+    parts.forEach((s, i) => {
+      const ob = box(organs[i]);
+      home[i] = [ob.cx, ob.cy];
+      // a line from each name to its piece of the organ: out of the inner edge of the name, level for a little, then straight to the spot
+      $('.lines', s).innerHTML = narrow ? '' : $$('.call', s).map(c => {
+        const b = box(c), sp = box($(`.spot[data-j="${c.dataset.j}"]`, s)), L = c.classList.contains('L');
+        const x0 = L ? b.r : b.l, x1 = x0 + (L ? 22 : -22);
+        return `<path class="k draw" pathLength="1" style="--a:${c.style.getPropertyValue('--a')};--d:.05;--z:${c.style.getPropertyValue('--z')};--zd:.04" d="M${x0.toFixed(1)},${b.cy.toFixed(1)}H${x1.toFixed(1)}L${sp.cx.toFixed(1)},${sp.cy.toFixed(1)}"/>`;
+      }).join('');
+    });
+    was.forEach(c => screen.classList.add(c)); screen.classList.remove('measuring');
+    table.offsetWidth; table.style.transition = '';
+  }
+
+  // a move between the whole room (t = 0) and a close shot (t = 1): the zoom runs evenly, and the aim travels in step with it so nothing swings
+  const dolly = (z1, at, t) => {
+    const z = zFar * Math.exp(Math.log(z1 / zFar) * t), w = z1 > zFar * 1.001 ? (1 - zFar / z) / (1 - zFar / z1) : t;
+    return [z, [lerp(WHOLE[0], at[0], w), lerp(WHOLE[1], at[1], w)]];
+  };
+  // how far its close-up is opened up: only its head while the room is in view, the whole frame once the camera is right in on it
+  const iris = (z, z1) => 1.5 + ease(clamp((z - 1.6) / (z1 * .6 - 1.6))) + 5 * ease(clamp((z - z1 * .62) / (z1 * .26)));
+
+  /* ---- one number drives everything: how far through the film we are ---- */
+  function apply(U) {
+    const P = scenes.map((s, i) => clamp((U - starts[i]) / lens[i]));
+    const ph = P[0], pf = P[P.length - 1];
+    scenes.forEach((s, i) => { set(s, '--p', P[i].toFixed(4)); flag(s, 'on', P[i] > 0 && (P[i] < 1 || s === fin)); });
+    let now = -1, built = 0;
+    parts.forEach((s, i) => {
+      const p = P[i + 1], linked = p >= .86;                           // a part is activated once its organ is back in and the camera has pulled back
+      flag(pins[i], 'lit', linked); if (twins[i]) flag(twins[i], 'lit', linked);
+      // then the green liquid runs from its machine through the hoses on the floor and into the figure
+      const hl = ease(clamp((p - .88) / .1));
+      set(wires[i], '--hl', hl.toFixed(3)); flag(wires[i], 'on', hl > .985);
+      flag(marks[i], 'lit', linked); flag(tags[i], 'lit', linked);
+      flag(dots[i], 'done', linked);
+      if (p > 0) now = i;
+      if (linked) built++;
+      set(suits[i], '--s', clamp((p - .86) / .08).toFixed(3));
+    });
+    const far = pf > 0 || now < 0;
+    if (pf > 0) now = -1;
+    set(tplate, '--fo', ease(clamp((pf - .04) / .16)).toFixed(3));        // it is finished: whole face, and the technicians step back
+    if (live && live.src) { flag(live, 'out', pf > .24); if (pf > .24) live.pause(); else if (live.paused) live.play().catch(() => {}); }
+    // from the moment it can act alone until what it's fed is clean, it is under glass: the tube comes down round it and fills, and lifts again once the data part is activated
+    const td = ease(clamp((P[iA + 1] - .87) / .07)) * (1 - ease(clamp((P[iD + 1] - .93) / .06)));
+    const tl = ease(clamp((P[iA + 1] - .9) / .09)) * (1 - ease(clamp((P[iD + 1] - .87) / .07)));
+    set(tplate, '--td', td.toFixed(3)); set(tplate, '--tl', tl.toFixed(3));
+    set(table, '--p', pf.toFixed(4)); set(table, '--hp', ph.toFixed(4));
+    flag(screen, 'far', far);
+
+    // the camera
+    const pn = now >= 0 ? P[now + 1] : 0, back = 1 - ease(clamp((pn - .84) / .08));
+    const near = now < 0 ? 0 : ease(clamp((pn - .06) / .15)) * back;                                   // in on the figure, and out again
+    const out = now < 0 ? 0 : ease(clamp((pn - .19) / .12)) * (1 - ease(clamp((pn - .78) / .07)));     // how far the organ of this part is out of the figure
+    const pull = ease(clamp((ph - .05) / .27));                               // the opening: from right in on its face out to the whole room
+    const push = ease(clamp((pf - .63) / .22));                              // the end: back in on its face
+    let f = WHOLE, tz = zFar, fk = 1.5;
+    if (pf > 0) { [tz, f] = dolly(zEnd, endAt, push); fk = iris(tz, zEnd); }
+    else if (now >= 0) { const c = camOf(now); [tz, f] = dolly(c.z, c.f, near); }
+    else { [tz, f] = dolly(zIn, inAt, 1 - pull); fk = iris(tz, zIn); }
+    set(tplate, '--fx', f[0].toFixed(2)); set(tplate, '--fy', f[1].toFixed(2)); set(tplate, '--tz', tz.toFixed(3)); set(tplate, '--fk', fk.toFixed(3));
+    set(tplate, '--sf', out.toFixed(3));                                       // the room goes soft behind an organ that is out
+
+    // the organ comes out of the place it sits in the figure, wherever the camera has put that, and grows to its full size in the middle of the screen
+    if (now >= 0) {
+      const o = organs[now], [x, y] = proj(org[now], tz, f);
+      set(o, '--ox', ((x - home[now][0]) * (1 - out)).toFixed(1) + 'px'); set(o, '--oy', ((y - home[now][1]) * (1 - out)).toFixed(1) + 'px');
+      set(o, '--os', lerp(.05, 1, out).toFixed(4)); set(o, '--oo', clamp(out * 5).toFixed(3));
+    }
+    // each machine has a lamp, and a line to the figure
+    const gone = pf > 0 ? clamp(push * 2.4) : 0;
+    set(tplate, '--pk', (1 - gone).toFixed(3));        // its lamps go out of the last shot too: it is only its face
+    marks.forEach((m, i) => {
+      // at the start the lamps come on one by one as the room comes into view; right in on its face at the end they are out of the picture
+      const up = (ph >= 1 ? 1 : ease(clamp((ph - (.69 + i * .014)) / .05))) * (1 - gone);
+      set(m, '--up', up.toFixed(3)); flag(m, 'now', i === now);
+      set(wires[i], '--wo', ((now >= 0 && i !== now ? .72 : 1) * (1 - gone)).toFixed(3));
+    });
+    dots.forEach((d, i) => flag(d, 'now', i === now));
+    const label = now < 0 ? '' : `${parts[now].dataset.name}, part ${now + 1} of ${N}`;
+    if (barNow.textContent !== label) barNow.textContent = label;
+    set(root, '--v', (pf > 0 ? 100 : built * 100 / N).toFixed(1));
+  }
+
+  function tick() {
+    raf = 0;
+    const d = target - cur;
+    cur = Math.abs(d) < .0008 ? target : cur + d * .13;
+    apply(cur);
+    if (cur !== target) raf = requestAnimationFrame(tick);
+  }
+  function onScroll() {
+    target = clamp((scrollY - filmTop) / unit, 0, total);
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  /* ---- controls ---- */
+  const spot = i => filmTop + (starts[i + 1] + lens[i + 1] * .5) * unit;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1), i = parts.findIndex(s => s.id === id);
+    if (i >= 0) { e.preventDefault(); scrollTo({ top: spot(i), behavior: 'smooth' }); }
+    else if (id === 'top') { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+  /* ---- the technicians never stop: a short take of them at work, looped, over the still wherever something moves. If it can't play, the still room stays ---- */
+  if (live) {
+    const roll = () => { live.addEventListener('playing', () => live.classList.add('on'), { once: true }); live.src = live.dataset.src; live.play().catch(() => {}); };
+    if (document.readyState === 'complete') roll(); else addEventListener('load', roll);
+  }
+
+  let pending = 0;
+  const relayout = () => { clearTimeout(pending); pending = setTimeout(() => { layout(); onScroll(); apply(cur); }, 80); };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', relayout);
+  addEventListener('load', relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+
+  layout();
+  const start = parts.findIndex(s => '#' + s.id === location.hash);
+  if (start >= 0) scrollTo(0, spot(start));
+  cur = target = clamp((scrollY - filmTop) / unit, 0, total);
+  apply(cur);
+})();
+
+</script>
 </body>
 </html>

@@ -89,7 +89,7 @@
     return [z, [lerp(WHOLE[0], at[0], w), lerp(WHOLE[1], at[1], w)]];
   };
   // how far its close-up is opened up: only its head while the room is in view, the whole frame once the camera is right in on it
-  const iris = (z, z1) => 1 + ease(clamp((z - 1.6) / (z1 * .6 - 1.6))) + 5 * ease(clamp((z - z1 * .62) / (z1 * .26)));
+  const iris = (z, z1) => 1.5 + ease(clamp((z - 1.6) / (z1 * .6 - 1.6))) + 5 * ease(clamp((z - z1 * .62) / (z1 * .26)));
 
   /* ---- one number drives everything: how far through the film we are ---- */
   function apply(U) {
@@ -126,7 +126,7 @@
     const out = now < 0 ? 0 : ease(clamp((pn - .19) / .12)) * (1 - ease(clamp((pn - .78) / .07)));     // how far the organ of this part is out of the figure
     const pull = ease(clamp((ph - .05) / .27));                               // the opening: from right in on its face out to the whole room
     const push = ease(clamp((pf - .63) / .22));                              // the end: back in on its face
-    let f = WHOLE, tz = zFar, fk = 1;
+    let f = WHOLE, tz = zFar, fk = 1.5;
     if (pf > 0) { [tz, f] = dolly(zEnd, endAt, push); fk = iris(tz, zEnd); }
     else if (now >= 0) { const c = camOf(now); [tz, f] = dolly(c.z, c.f, near); }
     else { [tz, f] = dolly(zIn, inAt, 1 - pull); fk = iris(tz, zIn); }
