@@ -154,6 +154,26 @@ button{font:inherit;color:inherit}
 .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
 .certs .tile b{font-family:var(--disp);font-weight:400;font-size:28px;color:var(--bronze);display:block;margin-bottom:4px}
 .certs ul{margin-top:10px;display:grid;gap:5px;font-size:15.5px}
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.demo{margin:0;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:#fffdf9;box-shadow:0 0 0 1px rgba(138,99,49,.18)}
+.demo.lead{grid-column:1/-1;display:grid;grid-template-columns:1.6fr 1fr;align-items:center}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#14110e;overflow:hidden;font:inherit;color:#fff}
+button.yt{cursor:pointer}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.yt img{transition:transform .5s ease,opacity .3s ease;opacity:.94}
+button.yt:hover img{transform:scale(1.025);opacity:1}
+button.yt:focus-visible{outline:3px solid var(--ice);outline-offset:-3px}
+.yt .play{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:rgba(20,17,14,.7);box-shadow:0 0 0 1.5px rgba(255,255,255,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.yt .play::before{content:"";position:absolute;left:27px;top:21px;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.yt .len{position:absolute;right:12px;bottom:12px;padding:3px 9px;border-radius:9px;background:rgba(20,17,14,.8);font-size:13.5px;font-weight:550}
+.demo figcaption{display:grid;gap:9px;padding:22px 24px 24px}
+.demo h3{font-family:var(--disp);font-weight:400;font-size:17px;line-height:1.35;text-wrap:balance}
+.demo.lead h3{font-size:clamp(18px,1.7vw,22px)}
+.demo p{font-size:16px;color:var(--ink-2)}
+.demo .built{font-size:14.5px;color:var(--ink)}
+.demo a{justify-self:start;font-size:14.5px;color:var(--bronze);text-underline-offset:4px}
+@media (max-width:760px){.demos{grid-template-columns:1fr}.demo.lead{display:flex}.demo figcaption{padding:18px 18px 20px}}
+@media (prefers-reduced-motion:reduce){.yt img{transition:none}}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:30px}
 .links a{display:block;padding:20px 22px;border-radius:18px;background:var(--ink);color:var(--pearl);text-decoration:none}
 .links a strong{display:block;font-family:var(--disp);font-weight:400;font-size:16px}
@@ -350,9 +370,11 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
   <nav class="tabs" aria-label="Sections">
     <a href="#film">Film</a>
     <a class="opt" href="#why">Why me</a>
+    <a class="opt" href="#demos">Demos</a>
     <details id="res">
       <summary>Resources</summary>
       <div class="menu">
+        <a href="#demos">Demos <span>Three videos</span></a>
         <a href="#work">Springuru build <span>Case study</span></a>
         <a href="#enablement">Certifications <span>Eleven</span></a>
         <a href="#why">Why hire me <span>Summary</span></a>
@@ -501,6 +523,25 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
   </ul>
 </section>
 
+<section class="wrap sec" id="demos">
+  <h2>Demos</h2>
+  <p class="lede">Three builds on camera. Each one plays right here.</p>
+  <div class="demos">
+    <figure class="demo lead">
+      <button class="yt" type="button" data-id="0WNz1cJpn14" data-title="Master the Data: A Point of View on Salesforce Data Foundation" aria-label="Play Master the Data: A Point of View on Salesforce Data Foundation, 3 minutes 37 seconds"><img src="https://i.ytimg.com/vi/0WNz1cJpn14/maxresdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play"></span><span class="len">3:37</span></button>
+      <figcaption><h3>Master the Data: A Point of View on Salesforce Data Foundation</h3><p>My take on why trusted data is what makes AI agents trustworthy, and how MuleSoft, Informatica and Data 360 fit together.</p><a href="https://www.youtube.com/watch?v=0WNz1cJpn14" target="_blank" rel="noopener">Open on YouTube</a></figcaption>
+    </figure>
+    <figure class="demo">
+      <button class="yt" type="button" data-id="DsZbkmElkPo" data-title="Key Selular: Telco Agents on Salesforce" aria-label="Play Key Selular: Telco Agents on Salesforce, 2 minutes 30 seconds"><img src="https://i.ytimg.com/vi/DsZbkmElkPo/maxresdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play"></span><span class="len">2:30</span></button>
+      <figcaption><h3>Key Selular: Telco Agents on Salesforce</h3><p>A two-minute cut of a build in a live Salesforce org for a fictional wireless carrier. An agent resolves a business outage from live data, and identity resolution unifies duplicate customer profiles.</p><p class="built">Built with Agentforce, Data 360, Flow and MuleSoft Agent Fabric.</p><a href="https://www.youtube.com/watch?v=DsZbkmElkPo" target="_blank" rel="noopener">Open on YouTube</a></figcaption>
+    </figure>
+    <figure class="demo">
+      <button class="yt" type="button" data-id="e3b6iy8U5e4" data-title="Springuru on AWS Analytics: Store Once, Serve Every Engine" aria-label="Play Springuru on AWS Analytics: Store Once, Serve Every Engine, 6 minutes 5 seconds"><img src="https://i.ytimg.com/vi/e3b6iy8U5e4/maxresdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play"></span><span class="len">6:05</span></button>
+      <figcaption><h3>Springuru on AWS Analytics: Store Once, Serve Every Engine</h3><p>AI answers which shoe size to manufacture first, from the brand’s own data.</p><p class="built">Built with S3 Tables and Iceberg, Athena, Redshift and Bedrock.</p><a href="https://www.youtube.com/watch?v=e3b6iy8U5e4" target="_blank" rel="noopener">Open on YouTube</a></figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="wrap sec" id="work">
   <h2>Springuru, run like a customer engagement</h2>
   <p class="lede">It started with a chance conversation in a sauna in South Korea. Springuru is a patented pocket-spring shoe that was funded on Kickstarter in 2014 and never had a marketing engine behind it. I lead its U.S. go-to-market and built its whole technical stack myself.</p>
@@ -552,6 +593,14 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
     const b = document.createElement('a'); b.href = l.href; b.rel = 'noopener'; b.target = '_blank';
     b.innerHTML = `<strong>${l.name}</strong><span>${l.note}</span>`; grid.appendChild(b);
   });
+  document.querySelectorAll('button.yt').forEach(b => b.addEventListener('click', () => {
+    const box = document.createElement('div'), f = document.createElement('iframe');
+    box.className = 'yt';
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;
+    f.title = b.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    box.appendChild(f); b.replaceWith(box);
+  }));
+
   const res = document.getElementById('res');
   document.addEventListener('click', e => { if (res.open && !res.contains(e.target)) res.open = false; });
   res.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { res.open = false; }));
