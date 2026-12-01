@@ -152,6 +152,67 @@ footer{padding:26px 20px 50px;border-top:1px solid rgba(170,226,255,.14);text-al
   .board{padding:16px 14px 18px;border-radius:18px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dr,.node,.win video{transition:none}}
+
+/* ===== v4: white lab on a tube screen, to match the main page ===== */
+body{background:#f3f5f8}
+.wrap,footer{--night:#f3f5f8;--hud:#3f4a5e;--hud2:#4d5a70;--hud3:#6a7689;--line:#dfe4eb;--line2:#b9c3d0;--cy:#3f7fb8;--au:#5b6a84;--glass:linear-gradient(180deg,#fff,#fbfcfd)}
+body{overflow-x:clip}
+.wrap{position:relative;color:#3f4a5e}
+.wrap::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:3;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(30,45,75,.075) 0 1px,transparent 1px 3px)}
+.tools input{background:#fff;color:#3f4a5e}
+.tools input:focus{box-shadow:0 0 0 3px rgba(63,127,184,.18)}
+.chips button{background:#fff}
+.chips button[aria-pressed=true]{color:#fff}
+.dr{box-shadow:0 0 0 1px #dfe4eb,0 26px 50px -40px rgba(30,45,75,.4)}
+.dr::before{box-shadow:none}
+.dr[aria-pressed=true]{box-shadow:0 0 0 1px var(--cy),0 22px 46px -30px rgba(30,45,75,.55)}
+.board{background:#fff}
+.bh{border-bottom-color:#dfe4eb}
+.pn button,.two div{background:#f6f8fa}
+.layer{border-color:#dfe4eb;background:#fbfcfd}
+.layer h4{border-bottom-color:#dfe4eb}
+.node{border-color:#dfe4eb;background:#fff}
+.node[aria-pressed=true]{background:#eaf2fa;box-shadow:0 0 0 1px var(--cy)}
+.insp{background:#fff}
+.cells div{background:#f6f8fa;border-color:#dfe4eb}
+.tags li{border-color:#cdd4dd}
+.also{border-top-color:#dfe4eb}
+.back:hover{background:#eaf2fa}
+footer{border-top-color:#dfe4eb;background:#f3f5f8}
+.mo .fx .w{display:inline-block;white-space:nowrap}
+.mo .fx .ch{display:inline-block;padding:.22em 0;margin:-.22em 0;color:transparent;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 380' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%235b6a84'/%3E%3Cstop offset='.4' stop-color='%233f4a5e'/%3E%3Cstop offset='1' stop-color='%23455065'/%3E%3C/linearGradient%3E%3Cpath fill='%23e6edf5' d='M0 26Q60 -12 120 26T240 26V380H0Z'/%3E%3Cpath fill='%23aebccf' d='M0 52Q60 16 120 52T240 52V380H0Z'/%3E%3Cpath fill='url(%23g)' d='M0 82Q60 48 120 82T240 82V380H0Z'/%3E%3C/svg%3E") repeat-x calc(var(--x,0)*-1px) 2.7em/2.4em 3.8em;-webkit-background-clip:text;background-clip:text}
+.mo .fx.on .ch{animation:fill 1.6s cubic-bezier(.3,.6,.3,1) calc(var(--dl,0)*1ms) both}
+@keyframes fill{0%{background-position:calc(var(--x,0)*-1px) 2.7em}100%{background-position:calc(var(--x,0)*-1px + 2.4em) -1.25em}}
+
+/* ===== the cabinet as a wired machine ===== */
+.qc{position:relative;isolation:isolate;margin-top:6px;padding-bottom:10px}
+.qc::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:-30px;bottom:-30px;pointer-events:none;background:radial-gradient(520px 300px at 50% 150px,rgba(143,182,226,.2),transparent),repeating-radial-gradient(circle at 50% 150px,transparent 0 62px,rgba(63,74,94,.075) 62px 63px),repeating-linear-gradient(90deg,transparent 0 119px,rgba(63,74,94,.055) 119px 120px),repeating-linear-gradient(180deg,transparent 0 119px,rgba(63,74,94,.04) 119px 120px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 70px,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(180deg,transparent,#000 70px,#000 calc(100% - 70px),transparent)}
+.qcore{display:block;width:min(420px,86%);height:auto;margin:0 auto 50px;fill:none;stroke:#8696ad;stroke-width:1.2}
+.qcore .pl{fill:#fff;stroke:#7f8fa6}
+.qcore .rod{stroke:#a9b5c6}
+.qcore .coil{stroke:#5d9bd6}
+.qcore .ring{stroke:#c3cddb;stroke-dasharray:3 9}
+.qcore .chip{fill:#5d9bd6;stroke:#fff;stroke-width:2}
+.qcore .glow{fill:rgba(93,155,214,.25);stroke:none}
+.mo .qcore .ring{animation:spin 26s linear infinite}.mo .qcore .ring.r2{animation-duration:18s;animation-direction:reverse}
+@keyframes spin{to{stroke-dashoffset:-240}}
+.mo .qcore .glow{transform-origin:210px 232px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.35}}
+.qw{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible;fill:none}
+.qw .w{stroke:#b3bdcb;stroke-width:1.2;stroke-linejoin:round}
+.qw .s{stroke:#5d9bd6;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:4 96}
+.mo .qw .s{animation:sig var(--t,4s) linear var(--dl,0s) infinite}
+@keyframes sig{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.cab{position:relative;z-index:1;gap:30px 14px}
+.dr{padding:30px 18px 18px;border-radius:6px;background:#fff;border-color:#cfd7e1}
+.dr::before{top:-6px;width:26px;height:11px;margin-left:-13px;border-radius:3px;background:#fff;border:1px solid #8696ad;opacity:1}
+.dr::after{content:"";position:absolute;top:13px;right:14px;width:7px;height:7px;border-radius:50%;background:#8fb6e2;box-shadow:0 0 8px rgba(143,182,226,.95)}
+.dr[aria-pressed=true]::before{background:var(--cy);border-color:var(--cy);box-shadow:none}
+.dr[aria-pressed=true]::after{background:var(--cy)}
+.dr .v{padding-right:18px}
+.dr h3{font-size:14px}
+.mo .fx.inst .ch{animation-duration:.01s;animation-delay:0s}
+@media (max-width:640px){.cab{gap:26px 10px}.qcore{margin-bottom:40px}}
 </style>
 </head>
 <body>
@@ -161,7 +222,7 @@ footer{padding:26px 20px 50px;border-top:1px solid rgba(170,226,255,.14);text-al
   <a class="brand" href="index.html" aria-label="David Sokolan, back to the lab"><svg aria-hidden="true"><use href="#mark"/></svg><span>David Sokolan</span></a>
   <nav class="tabs" aria-label="Sections">
     <a href="index.html#film">Film</a>
-    <a class="opt" href="index.html#why">Why me</a>
+    <a class="opt" href="index.html#why">Impact</a>
     <a class="opt" href="index.html#demos">Demos</a>
     <a href="backroom.html" aria-current="page">Back room</a>
   </nav>
@@ -190,7 +251,18 @@ footer{padding:26px 20px 50px;border-top:1px solid rgba(170,226,255,.14);text-al
   </div>
   <p class="count" id="count" aria-live="polite"></p>
 
+  <div class="qc" id="qc">
+  <svg class="qcore" viewBox="0 0 420 252" aria-hidden="true">
+    <ellipse class="ring" cx="210" cy="120" rx="204" ry="112"/><ellipse class="ring r2" cx="210" cy="120" rx="168" ry="92"/>
+    <rect class="pl" x="120" y="6" width="180" height="10" rx="5"/>
+    <g class="rod"><path d="M150 16V44M270 16V44M210 16V44M128 52V90M292 52V90M176 54V90M244 54V90M146 98V132M274 98V132M210 100V132M166 140V170M254 140V170M190 178V202M230 178V202M210 208V222"/></g>
+    <g class="coil"><path d="M176 54q10 6 0 12t0 12 0 12M244 54q-10 6 0 12t0 12 0 12M210 100q9 5 0 10t0 10 0 12"/></g>
+    <ellipse class="pl" cx="210" cy="46" rx="150" ry="13"/><ellipse class="pl" cx="210" cy="92" rx="118" ry="11"/><ellipse class="pl" cx="210" cy="134" rx="88" ry="9.5"/><ellipse class="pl" cx="210" cy="172" rx="60" ry="8"/><ellipse class="pl" cx="210" cy="204" rx="36" ry="6"/>
+    <circle class="glow" cx="210" cy="232" r="16"/><circle class="chip" cx="210" cy="232" r="8"/>
+  </svg>
+  <svg class="qw" id="qw" aria-hidden="true"></svg>
   <div class="cab" id="cab"></div>
+</div>
   <p class="none" id="none" hidden>Nothing matched. Try Iceberg, MCP, OWD, zero-copy or Bedrock.</p>
 
   <section class="board" id="board" aria-live="polite" aria-label="Open drawer">
@@ -254,7 +326,7 @@ footer{padding:26px 20px 50px;border-top:1px solid rgba(170,226,255,.14);text-al
     list.forEach(c => {
       const h = hits(c, st.q), b = el('button', 'dr'); b.type = 'button'; b.setAttribute('aria-pressed', c.id === st.cert);
       const v = el('span', 'v'); v.appendChild(el('span', '', c.vendorLabel)); if (KIND[c.kind]) v.appendChild(el('em', '', KIND[c.kind]));
-      b.append(v, el('h3', '', c.title), el('span', 'st', c.status), el('span', 'ls', c.lesson));
+      b.append(v, el('h3', '', c.title), el('span', 'st', c.status));
       if (h.length) b.appendChild(el('span', 'hit', `Found in: ${h[0][2]}${h.length > 1 ? ` and ${h.length - 1} more` : ''}`));
       b.addEventListener('click', () => open(c.id, h.length ? `${h[0][0]}-${h[0][1]}` : '0-0', true));
       cab.appendChild(b);
@@ -321,6 +393,63 @@ footer{padding:26px 20px 50px;border-top:1px solid rgba(170,226,255,.14);text-al
       if (es[0].isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
     }).observe(v);
   }
+})();
+</script>
+
+<script>
+/* liquid lettering, and the wires from the core to every module */
+(() => {
+  const qc = document.getElementById('qc'), cab = document.getElementById('cab'), qw = document.getElementById('qw');
+  const NS = 'http://www.w3.org/2000/svg', R = (a, b) => a + Math.random() * (b - a);
+  function wires() {
+    if (!qc) return;
+    const o = qc.getBoundingClientRect(), core = qc.querySelector('.qcore').getBoundingClientRect(), cards = [...cab.querySelectorAll('.dr')].map(d => d.getBoundingClientRect());
+    qw.setAttribute('width', o.width); qw.setAttribute('height', o.height); qw.textContent = '';
+    if (!cards.length) return;
+    const cx = core.left + core.width / 2 - o.left, cy = core.top + core.height * .955 - o.top, top0 = Math.min(...cards.map(r => r.top)), bus = top0 - o.top - 24;
+    cards.forEach((r, i) => {
+      const x = r.left + r.width / 2 - o.left, y = r.top - o.top - 6; let d;
+      if (r.top - top0 < 14) d = 'M' + cx + ' ' + cy + 'V' + bus + 'H' + x + 'V' + y;
+      else { const up = cards.filter(q => Math.abs(q.left - r.left) < 4 && q.bottom < r.top).sort((p, q) => q.bottom - p.bottom)[0]; if (!up) return; d = 'M' + x + ' ' + (up.bottom - o.top) + 'V' + y; }
+      const w = document.createElementNS(NS, 'path'), s = document.createElementNS(NS, 'path');
+      w.setAttribute('class', 'w'); w.setAttribute('d', d); s.setAttribute('class', 's'); s.setAttribute('d', d); s.setAttribute('pathLength', '100');
+      s.style.setProperty('--t', R(2.6, 5).toFixed(1) + 's'); s.style.setProperty('--dl', (-R(0, 4)).toFixed(1) + 's');
+      qw.append(w, s);
+    });
+  }
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window);
+  if (!still) document.documentElement.classList.add('mo');
+  function split(el) {
+    const text = el.textContent.replace(/\s+/g, ' ').trim();
+    (function walk(node) { [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.nodeValue.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(' ')); return; } const w = document.createElement('span'); w.className = 'w'; for (const ch of t) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; w.appendChild(s); } f.appendChild(w); }); c.replaceWith(f); }
+      else if (c.nodeType === 1 && c.namespaceURI !== NS) walk(c);
+    }); })(el);
+    el.setAttribute('aria-label', text); el.classList.add('fx');
+  }
+  function align(list) { list.forEach(el => { const cs = [...el.querySelectorAll('.ch')]; if (!cs.length) return; const box = el.getBoundingClientRect(), rs = cs.map(c => c.getBoundingClientRect()), bot = Math.max(...rs.map(r => r.bottom)), w = Math.max(...rs.map(r => r.right)) - box.left || 1;
+    cs.forEach((c, i) => { const r = rs[i], x = r.left - box.left; c.style.setProperty('--x', x.toFixed(1)); c.style.setProperty('--dl', (Math.round((bot - r.bottom) / Math.max(r.height * .55, 1)) * 520 + x / w * 280).toFixed(0)); }); }); }
+  const io = still ? null : new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '0px 0px -8% 0px' });
+  const fixed = still ? [] : [...document.querySelectorAll('.wrap>.facts,.wrap>.note,.also p')].filter(e => e.textContent.trim());
+  fixed.forEach(e => { split(e); io.observe(e); });
+  /* the cards are rebuilt on every search, filter and click: the first build pours in, later ones appear at once */
+  let seen = false, cards = [];
+  function dress() {
+    if (!still) {
+      cards = [...cab.querySelectorAll('.dr .v>span,.dr .v>em,.dr h3,.dr .st,.dr .hit')].filter(e => e.textContent.trim());
+      cards.forEach(e => { if (e.classList.contains('fx')) return; split(e); if (seen) e.classList.add('inst', 'on'); else io.observe(e); });
+      align(cards);
+    }
+    wires();
+  }
+  if (cab) {
+    new MutationObserver(dress).observe(cab, { childList: true });
+    if (!still) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => { seen = true; }, 3200); } }).observe(cab);
+  }
+  dress(); align(fixed);
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { align(fixed); align(cards); wires(); }, 220); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { align(fixed); align(cards); wires(); });
+  addEventListener('load', wires);
 })();
 </script>
 </body>

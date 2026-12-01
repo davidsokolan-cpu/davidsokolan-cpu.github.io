@@ -174,6 +174,73 @@ button.yt:focus-visible{outline:3px solid var(--ice);outline-offset:-3px}
 .demo a{justify-self:start;font-size:14.5px;color:var(--bronze);text-underline-offset:4px}
 @media (max-width:760px){.demos{grid-template-columns:1fr}.demo.lead{display:flex}.demo figcaption{padding:18px 18px 20px}}
 @media (prefers-reduced-motion:reduce){.yt img{transition:none}}
+.gist{display:none}
+.door{position:relative;display:grid;align-items:end;min-height:min(80vh,700px);overflow:hidden;background:#05070d;color:#eef8ff}
+.door img,.door video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%;transform:scaleX(-1);filter:saturate(.82) brightness(.36) contrast(1.3)}
+.door video{opacity:0;transition:opacity 1.2s ease}.door video.on{opacity:1}
+.door .tint{position:absolute;inset:0;background:radial-gradient(58% 72% at 10% 34%,rgba(30,170,205,.24),transparent 70%),radial-gradient(52% 70% at 94% 58%,rgba(255,84,150,.17),transparent 70%),linear-gradient(180deg,rgba(10,13,22,.9),rgba(30,22,70,.3) 22%,rgba(10,13,22,.12) 45%,rgba(10,13,22,.82) 86%,#0a0d16),linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 46%,transparent 55%)}
+.door .bars{position:absolute;inset:0;pointer-events:none}
+.door .bars i{position:absolute;top:0;bottom:0;width:16px;margin-left:-8px;background:linear-gradient(90deg,#03050b,#121a30 45%,#1b2646 55%,#03050b);box-shadow:0 0 0 1px rgba(170,226,255,.12),0 0 40px rgba(0,0,0,.6)}
+.door .bars i:nth-child(1){left:33.33%}.door .bars i:nth-child(2){left:66.66%}
+.door .say{position:relative;max-width:820px;padding:clamp(120px,22vh,220px) clamp(20px,6vw,92px) clamp(36px,7vh,76px)}
+.door .who{font-family:var(--disp);font-size:13px;letter-spacing:.03em;color:var(--au)}
+.door h2{margin-top:10px;font-family:var(--disp);font-weight:400;font-size:clamp(28px,4.4vw,54px);line-height:1.12;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.door .say>p:not(.who){margin-top:14px;max-width:38em;font-size:clamp(16.5px,1.35vw,19px);color:rgba(216,236,250,.9)}
+.door .enter{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:16px 28px;border-radius:999px;text-decoration:none;font-weight:650;font-size:17.5px;color:#fff;border:1px solid var(--line);background:linear-gradient(180deg,rgba(34,52,92,.78),rgba(12,20,42,.86));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(143,220,255,.25),0 0 34px rgba(110,200,255,.35);transition:box-shadow .25s ease,transform .25s ease}
+.door .enter svg{width:22px;height:22px;transition:transform .25s ease}
+.door .enter:hover{box-shadow:0 0 0 1px var(--cy),0 0 46px rgba(110,200,255,.6);transform:translateY(-1px)}
+.door .enter:hover svg{transform:translateX(4px)}
+.stats i.x{font-style:normal}
+@media (max-width:760px){.stats i.x{display:none}.gist{display:block;margin-top:2px;font-size:14.5px;line-height:1.4;font-weight:600;color:#fff}.door .bars i:nth-child(1){left:86%}.door .bars i:nth-child(2){display:none}.door{min-height:74vh}}
+@media (max-height:520px) and (min-width:761px){.gist{display:block;font-size:13.5px;line-height:1.35;font-weight:600;color:#fff}}
+@media (prefers-reduced-motion:reduce){.door video,.door .enter,.door .enter svg{transition:none}}
+.impact{position:relative;overflow:hidden;overflow:clip;background:#06080f;color:#eef8ff}
+.impact .plate{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;pointer-events:none}
+.impact .plate img{position:absolute;left:-4%;top:-4%;width:108%;height:108%;object-fit:cover;object-position:50% 42%;filter:saturate(.78) brightness(.48) contrast(1.12)}
+.mo .impact .plate img{animation:plate 46s ease-in-out infinite alternate}
+@keyframes plate{from{transform:scale(1) translate3d(-1.2%,.6%,0)}to{transform:scale(1.07) translate3d(1.2%,-.8%,0)}}
+.impact .plate::after{content:"";position:absolute;inset:0;background:radial-gradient(48% 60% at 6% 18%,rgba(30,170,210,.17),transparent 70%),radial-gradient(46% 58% at 97% 80%,rgba(255,140,90,.13),transparent 70%),radial-gradient(120% 90% at 62% 40%,rgba(6,8,15,0) 0,rgba(6,8,15,.5) 58%,rgba(6,8,15,.9) 100%),linear-gradient(90deg,rgba(6,8,15,.72),rgba(6,8,15,.4) 46%,rgba(6,8,15,.5))}
+canvas.atmo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.grain{position:absolute;inset:-70px;z-index:1;opacity:.1;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mo .grain{animation:grain .8s steps(4) infinite}
+@keyframes grain{to{transform:translate3d(-52px,40px,0)}}
+.impact::before,.impact::after{content:"";position:absolute;left:0;right:0;height:180px;z-index:1;pointer-events:none}
+.impact::before{top:0;background:linear-gradient(180deg,#0a0d16,rgba(10,13,22,0))}
+.impact::after{bottom:0;background:linear-gradient(0deg,#0a0d16,rgba(10,13,22,0))}
+.impact .in{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,120px) clamp(20px,5vw,56px) clamp(72px,9vw,130px)}
+.impact h2{font-family:var(--disp);font-weight:400;font-size:clamp(30px,5.2vw,68px);line-height:1.08;text-wrap:balance;text-shadow:0 0 34px rgba(143,220,255,.28)}
+.impact .lede{margin-top:20px;max-width:34em;font-size:clamp(18px,1.55vw,22px);line-height:1.5;color:rgba(216,236,250,.86)}
+.impact .play{position:relative;margin-top:clamp(44px,6vw,84px);padding-left:clamp(26px,3.4vw,48px)}
+.impact .play::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:1px;background:linear-gradient(180deg,var(--cy),rgba(143,220,255,.25) 60%,var(--au))}
+.impact .play>li{position:relative;display:grid;grid-template-columns:minmax(240px,37%) 1fr;gap:10px clamp(24px,5vw,72px);align-items:start;padding:clamp(26px,3.4vw,44px) 0}
+.impact .play>li+li{border-top:1px solid rgba(170,226,255,.16)}
+.impact .play>li::before{content:"";position:absolute;left:calc(-1*clamp(26px,3.4vw,48px));top:calc(clamp(26px,3.4vw,44px) + 14px);width:11px;height:11px;border-radius:50%;background:#0a0d16;box-shadow:0 0 0 1.5px var(--cy),0 0 16px rgba(110,200,255,.8)}
+.impact .play .num b{position:relative;display:block;width:fit-content;white-space:nowrap;font-family:var(--disp);font-weight:400;font-size:clamp(38px,4.7vw,66px);line-height:1;letter-spacing:-.01em;color:#fff;text-shadow:0 0 30px rgba(143,220,255,.35)}
+.impact .play .num span{display:block;margin-top:12px;max-width:16em;font-size:15.5px;line-height:1.4;color:var(--au)}
+.impact .play h3{font-family:var(--disp);font-weight:400;font-size:clamp(17px,1.7vw,22px);line-height:1.3}
+.impact .play div p{margin-top:12px;max-width:38em;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.6;color:rgba(226,240,250,.9)}
+.impact .play div p b{color:#fff;font-weight:700}
+.ask{margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(240px,37%) 1fr;gap:18px clamp(24px,5vw,72px);padding-left:clamp(26px,3.4vw,48px)}
+.ask h3{font-family:var(--disp);font-weight:400;font-size:14px;line-height:1.5;color:var(--au);max-width:15em}
+.ask li{padding:clamp(12px,1.4vw,18px) 0;font-size:clamp(19px,2.1vw,28px);line-height:1.3;font-weight:350;color:#fff}
+.ask li+li{border-top:1px solid rgba(170,226,255,.16)}
+.ask li:first-child{padding-top:0}
+.impact .origin{margin-top:clamp(36px,5vw,64px);padding-left:clamp(26px,3.4vw,48px);max-width:46em;font-size:16px;color:rgba(196,214,236,.72)}
+@media (max-width:760px){.impact .play>li,.ask{grid-template-columns:1fr}.play .num span{max-width:none}.ask{gap:14px}}
+.impact .play .num b::after{content:"";position:absolute;left:-14%;right:-14%;top:56%;height:1px;background:linear-gradient(90deg,transparent,rgba(143,220,255,.85) 30%,#fff 50%,rgba(143,220,255,.85) 70%,transparent);box-shadow:0 0 14px 1px rgba(143,220,255,.7);opacity:0;transform:scaleX(.2)}
+.mo .impact .play::after{content:"";position:absolute;left:3px;top:14px;width:5px;height:96px;border-radius:3px;background:linear-gradient(180deg,rgba(143,220,255,0),var(--cy) 70%,#fff);filter:blur(.6px);box-shadow:0 0 18px 2px rgba(110,200,255,.55);opacity:0;animation:rail 7.5s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes rail{0%{top:14px;opacity:0}6%{opacity:.95}90%{opacity:.95}100%{top:calc(100% - 110px);opacity:0}}
+.mo .impact .play>li:not(.lit) .num b{opacity:.12}
+.mo .impact .play>li:not(.lit) .num span,.mo .impact .play>li:not(.lit)>div{opacity:.25}
+.mo .impact .play>li .num span,.mo .impact .play>li>div{transition:opacity .9s ease .35s}
+.mo .impact .play>li.lit .num b{animation:ignite 1.15s linear both}
+.mo .impact .play>li.lit .num b::after{animation:flare 1.5s ease-out .1s both}
+.mo .impact .play>li.lit::before{animation:node 1.6s ease-out both}
+@keyframes ignite{0%{opacity:.12}7%{opacity:1}11%{opacity:.25}18%{opacity:.9}23%{opacity:.4}31%{opacity:1}58%{opacity:1}62%{opacity:.7}66%,100%{opacity:1}}
+@keyframes flare{0%{opacity:0;transform:scaleX(.2)}25%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.25)}}
+@keyframes node{0%{box-shadow:0 0 0 1.5px var(--cy),0 0 0 rgba(110,200,255,0)}30%{box-shadow:0 0 0 2px #fff,0 0 34px 6px rgba(110,200,255,.95)}100%{box-shadow:0 0 0 1.5px var(--cy),0 0 16px rgba(110,200,255,.8)}}
+.mo .impact header.lit h2{animation:sign 1.6s linear both}
+@keyframes sign{0%{opacity:.2;text-shadow:none}6%{opacity:1}10%{opacity:.35}16%{opacity:1}22%{opacity:.6}28%,100%{opacity:1;text-shadow:0 0 34px rgba(143,220,255,.28)}}
 .sec .more{margin-top:22px;max-width:48em;font-size:16px;color:var(--ink-2)}
 .sec .acts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:20px;font-size:15.5px}
 .sec .acts a{color:var(--bronze);text-underline-offset:4px}
@@ -358,6 +425,84 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
 .amber{background:radial-gradient(ellipse 22% 30% at 50% 67%,rgba(255,196,110,.32),rgba(255,196,110,0) 70%),radial-gradient(ellipse 26% 40% at 80% 38%,rgba(255,110,196,.12),rgba(255,110,196,0) 70%)}
 .aura{left:38%;top:8%;width:24%;height:55%}
 .halo{left:43.5%;top:4.2%}
+
+/* ===== v4: everything after the main room. White lab on a tube screen; lettering fills as liquid ===== */
+.lab{--paper:#f3f5f8;--hair:#dfe4eb;--slate:#3f4a5e;--mute:#5f6b7e;--sig:#8fb6e2;--ink:#3f4a5e;--ink-2:#5f6b7e;--bronze:#5b6a84;--pearl:#fff;position:relative;overflow:hidden;background:#0b0e13;color:var(--slate)}
+.screen{position:relative;background:linear-gradient(180deg,#fbfcfd,var(--paper) 520px);box-shadow:inset 0 0 150px rgba(40,60,95,.17);padding-bottom:clamp(40px,6vw,80px)}
+.screen::before,.screen::after{content:"";position:absolute;top:0;bottom:0;width:220px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='1700' fill='none' stroke='%23dfe4eb'%3E%3Cpath stroke='%23e9edf2' d='M34 0V1700'/%3E%3Cpath d='M46 0V230L76 260V640L46 670V1120L76 1150V1430L46 1460V1700M58 0V150L88 180H150M76 430H128M46 880H18M76 1300H140L160 1320V1380'/%3E%3Cg fill='%23cdd4dd' stroke='none'%3E%3Cpath d='M148 178h5v5h-5zM126 428h5v5h-5zM158 1378h5v5h-5z'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='76' cy='260' r='3.5'/%3E%3Ccircle cx='46' cy='670' r='3.5'/%3E%3Ccircle cx='76' cy='1150' r='3.5'/%3E%3C/g%3E%3C/svg%3E") repeat-y}
+.screen::before{left:0}.screen::after{right:0;transform:scaleX(-1)}
+.mo .lab:not(.power) .screen{visibility:hidden}
+.scan,.roll,.noise{position:absolute;left:0;right:0;z-index:3;pointer-events:none}
+.scan{top:0;bottom:0;background:repeating-linear-gradient(180deg,rgba(30,45,75,.085) 0 1px,transparent 1px 3px)}
+.roll{top:0;height:200px;background:linear-gradient(180deg,transparent,rgba(120,160,215,.07) 42%,rgba(255,255,255,.3) 50%,rgba(120,160,215,.07) 58%,transparent)}
+.mo .roll{animation:roll 9s linear infinite}
+@keyframes roll{from{transform:translateY(-220px)}to{transform:translateY(var(--h,6000px))}}
+.noise{top:0;bottom:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .25 0 0 0 0 .35 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mo .noise{animation:nz .45s steps(4) infinite}
+@keyframes nz{to{background-position:130px 95px}}
+.mo .lab.power .noise{animation:nz .45s steps(4) infinite,burst 1.2s ease-out both}
+@keyframes burst{0%{opacity:.6}100%{opacity:.06}}
+.mo .lab.power .screen>section{animation:jit .55s steps(7) .22s both}
+@keyframes jit{0%{transform:translate(0,7px) skewX(.7deg);opacity:.6}25%{transform:translate(-4px,-5px)}50%{transform:translate(3px,3px) skewX(-.4deg);opacity:1}75%{transform:translate(-1px,1px)}100%{transform:none}}
+.wire{position:absolute;top:0;pointer-events:none;fill:none;stroke:var(--hair);stroke-width:1}
+.wire.c{left:50%;width:min(760px,92%);height:150px;transform:translateX(-50%)}
+.wire .dim{stroke:#e9edf2}.wire .pad{fill:#cdd4dd;stroke:none}
+.wire .sig{stroke:var(--sig);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:3 97;animation:sig var(--t,8s) linear var(--dl,0s) infinite}
+@keyframes sig{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.screen>section{position:relative;z-index:1}
+.lab .tag{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:12.5px;color:var(--mute)}
+.lab .tag::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#1fa9dc;box-shadow:0 0 0 4px rgba(31,169,220,.16)}
+.lab h2,.lab h3{color:var(--slate)}
+.lab a{color:var(--slate)}
+/* the back room doorway */
+.wl-door{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,64px);align-items:center;max-width:1180px;margin:0 auto;padding:clamp(120px,13vw,170px) clamp(20px,5vw,56px) 0}
+.wl-door h2{margin-top:16px;font-family:var(--disp);font-weight:400;font-size:clamp(28px,3.7vw,48px);line-height:1.08}
+.lab .lede{margin-top:18px;max-width:34em;font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--mute)}
+.lab .enter,.lab .sec .acts a.go{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:15px 26px;border-radius:999px;background:#fff;border:1px solid #c5cfdb;color:var(--slate);text-decoration:none;font-weight:650;font-size:17px;box-shadow:0 14px 26px -18px rgba(40,55,90,.5);transition:border-color .2s ease,box-shadow .2s ease}
+.lab .sec .acts a.go{margin-top:0;padding:12px 20px;font-size:15.5px}
+.lab .enter:hover,.lab .sec .acts a.go:hover{background:#fff;border-color:var(--slate);box-shadow:0 16px 30px -16px rgba(40,55,90,.6)}
+.lab .enter svg{width:22px;height:22px}
+.glass{position:relative;display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#0b0e13;box-shadow:0 0 0 1px var(--hair),0 0 0 7px #fff,0 0 0 8px var(--hair),0 34px 60px -36px rgba(30,45,75,.55)}
+.glass img,.glass video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%;transform:scaleX(-1)}
+.glass video{opacity:0;transition:opacity 1.2s ease}.glass video.on{opacity:1}
+/* impact */
+.wl-impact .in{max-width:1180px;margin:0 auto;padding:clamp(90px,11vw,150px) clamp(20px,5vw,56px) 0}
+.wl-impact h2{margin-top:16px;font-family:var(--disp);font-weight:400;font-size:clamp(30px,5.2vw,68px);line-height:1.08;text-wrap:balance}
+.wplay{position:relative;margin-top:clamp(44px,6vw,80px);padding-left:clamp(26px,3.4vw,48px)}
+.wplay::before{content:"";position:absolute;left:5px;top:14px;bottom:14px;width:2px;border-radius:2px;background:#c3cad3}
+.mo .wplay::after{content:"";position:absolute;left:4px;top:14px;width:4px;height:34px;border-radius:4px;background:linear-gradient(180deg,rgba(143,182,226,0),var(--sig));box-shadow:0 0 10px rgba(143,182,226,.8);animation:railw 6s linear infinite}
+@keyframes railw{0%{top:14px;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:calc(100% - 48px);opacity:0}}
+.wplay>li{position:relative;display:grid;grid-template-columns:minmax(240px,37%) 1fr;gap:10px clamp(24px,5vw,72px);padding:clamp(26px,3.4vw,44px) 0}
+.wplay>li+li{border-top:1px solid var(--hair)}
+.wplay>li::before{content:"";position:absolute;left:calc(-1*clamp(26px,3.4vw,48px));top:calc(clamp(26px,3.4vw,44px) + 12px);width:14px;height:14px;margin-left:-1px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4f6f8,#a3acb8 55%,#7d8794);box-shadow:0 0 0 5px var(--paper)}
+.wplay .num b{display:block;width:fit-content;white-space:nowrap;font-family:var(--disp);font-weight:400;font-size:clamp(38px,4.7vw,66px);line-height:1.05;color:var(--slate)}
+.wplay .num .lbl{display:block;margin-top:12px;max-width:16em;font-size:15.5px;line-height:1.4;color:var(--mute)}
+.wplay h3{font-family:var(--disp);font-weight:400;font-size:clamp(17px,1.7vw,22px);line-height:1.3}
+.wplay div p{margin-top:12px;max-width:38em;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.6}
+.lab .ask h3{color:var(--mute)}
+.lab .ask li{color:var(--slate)}
+.lab .ask li+li{border-top-color:var(--hair)}
+.lab .origin{margin-top:clamp(36px,5vw,64px);padding-left:clamp(26px,3.4vw,48px);max-width:46em;font-size:16px;color:var(--mute)}
+/* the sections that follow */
+.lab .tile,.lab .steps>li,.lab .demo,.lab .links a{background:#fff;border-radius:8px;box-shadow:0 0 0 1px var(--hair),0 30px 60px -44px rgba(30,45,75,.35)}
+.lab .links a:hover{background:#fff;box-shadow:0 0 0 1px var(--slate),0 30px 60px -40px rgba(30,45,75,.45)}
+.lab .links a span{color:var(--mute)}
+.lab .wrap{padding-top:clamp(90px,11vw,150px);padding-bottom:0}
+.lab .demo a,.lab .sec .acts a:not(.go){text-decoration:none}
+.mo .lab .demo a .vis,.mo .lab .sec .acts a:not(.go) .vis{padding-bottom:2px;border-bottom:1px solid var(--sig)}
+@media (max-width:760px){.wl-door,.wplay>li{grid-template-columns:1fr}.wplay .num .lbl{max-width:none}.screen::after{display:none}.screen::before{width:120px;opacity:.7}}
+footer{background:#f3f5f8;border-top-color:#dfe4eb;color:#5f6b7e}
+footer svg{color:#5b6a84}
+/* lettering: invisible until scrolled to, then pale blue-grey paint rises through it from the bottom line up */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mo .fx .w{display:inline-block;white-space:nowrap}
+.mo .fx .ch{display:inline-block;padding:.22em 0;margin:-.22em 0;color:transparent;-webkit-text-stroke:var(--sw,.5px) transparent;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 380' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%235b6a84'/%3E%3Cstop offset='.4' stop-color='%233f4a5e'/%3E%3Cstop offset='1' stop-color='%23455065'/%3E%3C/linearGradient%3E%3Cpath fill='%23e6edf5' d='M0 26Q60 -12 120 26T240 26V380H0Z'/%3E%3Cpath fill='%23aebccf' d='M0 52Q60 16 120 52T240 52V380H0Z'/%3E%3Cpath fill='url(%23g)' d='M0 82Q60 48 120 82T240 82V380H0Z'/%3E%3C/svg%3E") repeat-x calc(var(--x,0)*-1px) 2.7em/2.4em 3.8em;-webkit-background-clip:text;background-clip:text}
+.mo .fx.on .ch{animation:fill 1.6s cubic-bezier(.3,.6,.3,1) calc(var(--dl,0)*1ms) both}
+@keyframes fill{0%{background-position:calc(var(--x,0)*-1px) 2.7em;-webkit-text-stroke-color:transparent}14%{-webkit-text-stroke-color:#c5cfdb}100%{background-position:calc(var(--x,0)*-1px + 2.4em) -1.25em;-webkit-text-stroke-color:var(--oc,transparent)}}
+.mo .lab h2 .ch,.mo .wplay .num b .ch,.mo .lab .tile>b .ch{--sw:1.1px;--oc:#3f4a5e}
+.mo .lab h3 .ch{--sw:.7px;--oc:#3f4a5e}
+.mo .lab h2 .vis,.mo .wplay .num b{display:inline-block;filter:url(#chrome) drop-shadow(1.2px 0 0 rgba(255,70,70,.2)) drop-shadow(-1.2px 0 0 rgba(70,150,255,.22))}
+@media (prefers-reduced-motion:reduce){.wire .sig{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -374,7 +519,7 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
   <a class="brand" href="#film" aria-label="David Sokolan, back to the start"><svg aria-hidden="true"><use href="#mark"/></svg><span>David Sokolan</span></a>
   <nav class="tabs" aria-label="Sections">
     <a href="#film">Film</a>
-    <a class="opt" href="#why">Why me</a>
+    <a class="opt" href="#why">Impact</a>
     <a class="opt" href="#demos">Demos</a>
     <a class="opt" href="backroom.html">Back room</a>
     <details id="res">
@@ -384,7 +529,7 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
         <a href="#work">Springuru build <span>Case study</span></a>
         <a href="#enablement">Certifications <span>Ten</span></a>
         <a href="backroom.html">Back room <span>Study maps</span></a>
-        <a href="#why">Why hire me <span>Summary</span></a>
+        <a href="#why">How I make an impact <span>Summary</span></a>
         <hr>
         <div id="menu-links"></div>
       </div>
@@ -428,8 +573,8 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
       <p class="who">David Sokolan · AI strategist and builder</p>
       <h1>Twelve years in the room with buyers. Now I build what I was describing.</h1>
       <p>Scroll to watch an agent come online, one part at a time. Each part is a chapter of my career: the problem, what I did, and how it led me to the data underneath.</p>
-      <ul class="proof"><li><b>#1</b><span>in VoIP sales nationwide</span></li><li><b>$1.5M</b><span>Marketing Cloud deal</span></li><li><b>53 → 28</b><span>records unified, built solo</span></li></ul>
-      <a class="skip" href="#why">Skip to why hire me</a>
+      <ul class="proof"><li><b>#1</b><span>in VoIP sales, company-wide</span></li><li><b>$1.5M</b><span>Marketing Cloud deal</span></li><li><b>53 → 28</b><span>records unified, built solo</span></li></ul>
+      <a class="skip" href="#why">Skip to how I make an impact</a>
     </div>
     <div class="cue" aria-hidden="true"><span>Scroll to start the build</span><i></i></div>
 
@@ -437,24 +582,27 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
       <header><svg aria-hidden="true"><use href="#i-spine"/></svg><p class="part">Part 1 of 5</p><h2>Spine and nerves</h2><p class="term">Connection and orchestration</p></header>
       <p class="where" data-type>Verizon, 2014–2020</p>
       <ul class="stats">
-        <li><b>#1</b><span>in VoIP sales nationwide</span></li>
+        <li><b>#1</b><span>in VoIP sales company-wide<i class="x">, small and mid-size business,</i> 2017 and 2018</span></li>
         <li><b>170–190%</b><span>of quota</span></li>
         <li><b>2015–2018</b><span>top commission company-wide</span></li>
       </ul>
-      <p class="story"><b>The problem.</b> Construction, fiber and media crews worked from job sites and temporary locations. A landline took weeks to install, and their phones, tablets and routers were managed in separate places.</p>
-      <p class="story"><b>What I did.</b> I sold VoIP as a mobile call center: lines over portable internet, a virtual receptionist, backup routers and device management, all run from one business portal and set up in hours.</p>
+      <p class="gist">Four carriers sold the same cell plan. VoIP was my way in.</p>
+      <p class="story"><b>The problem.</b> Four carriers pitched every business the same cell plans. Their office phones ran on old hardwired systems, with bills scattered across providers.</p>
+      <p class="story"><b>What I did.</b> I led with VoIP: office and cell phones on one bill and one portal the business ran itself. A construction company went from a three-to-four-week wait to working phones in a day or two. I trained my district on the play, it spread across the West Coast, and Verizon later made VoIP a core quota metric.</p>
       <ul class="chips" aria-label="AI components in this part"><li>Tools and MCP</li><li>Orchestration</li><li>Agent harness</li></ul>
-      <p class="take"><em>The data underneath:</em> once everything ran through one portal, the customer could see and control their whole operation for the first time.</p>
+      <p class="take"><em>The data underneath:</em> one place to see and control every line. It's the play I'd run for an AI deployment: one fast use case, one control point, then expand.</p>
     </article>
     <article class="card" data-scene="2" data-side="right" data-k="shield">
       <header><svg aria-hidden="true"><use href="#i-shield"/></svg><p class="part">Part 2 of 5</p><h2>Shield</h2><p class="term">Trust and control</p></header>
       <p class="where" data-type>Amazon Pay, 2020–2022</p>
       <ul class="stats">
         <li><b>150–160%</b><span>of quota</span></li>
+        <li><b>18%+</b><span>more completed checkouts for the brands I launched</span></li>
         <li><b>4 brands</b><span>launched above my segment</span></li>
       </ul>
-      <p class="story"><b>The problem.</b> Merchants were losing sales to slow checkouts and abandoned carts, but they held back because they feared Amazon would use their sales data.</p>
-      <p class="story"><b>What I did.</b> I showed them Amazon Pay doesn't see what's in the cart, then turned the worry into the reason to buy: the fastest, most secure checkout, a name shoppers trust, and co-marketing on Amazon.com.</p>
+      <p class="gist">Brands that wouldn't sell on Amazon got its checkout on their own terms.</p>
+      <p class="story"><b>The problem.</b> Online shopping surged in 2020, and many brands refused to sell on Amazon. They feared for their sales data and didn't want Amazon's marketplace rules on returns.</p>
+      <p class="story"><b>What I did.</b> I offered the checkout shoppers already trust, on the brand's own site and terms: a simple plugin, their own return policy and their own customer relationship. Amazon Pay doesn't see what's in the cart.</p>
       <ul class="chips" aria-label="AI components in this part"><li>Guardrails</li><li>Grounding</li><li>Governance</li></ul>
       <p class="take"><em>The data underneath:</em> the deal was won or lost on who could see the data. Trust comes before any technology.</p>
     </article>
@@ -465,8 +613,9 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
         <li><b>$1.5M</b><span>Marketing Cloud deal on a three-year agreement</span></li>
         <li><b>+$1M</b><span>further expansion of that account over three years</span></li>
       </ul>
-      <p class="story"><b>The problem.</b> Financial services firms were sending campaigns without knowing what their customers were doing, so they missed the onboarding window and the right moment for an offer.</p>
-      <p class="story"><b>What I did.</b> I sold a unified customer profile with automated onboarding journeys and real-time reporting, so offers for mortgages, loans and cards were timed from each customer's engagement.</p>
+      <p class="gist">One customer profile that marketing, sales and service could all see.</p>
+      <p class="story"><b>The problem.</b> Digital banking was taking off, and a financial institution's marketing, sales and service teams had no shared view of the customer.</p>
+      <p class="story"><b>What I did.</b> I sold one profile all three teams could see, with real-time reporting and automated journeys for onboarding and for offers on mortgages, loans and cards. The team spotted at-risk depositors sooner.</p>
       <ul class="chips" aria-label="AI components in this part"><li>Foundation model</li><li>Prompt engineering</li><li>Context engineering</li></ul>
       <p class="take"><em>The data underneath:</em> the unified profile was the real product. It also opened the door for the core account team to a larger data sale.</p>
     </article>
@@ -477,8 +626,9 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
         <li><b data-n="75">75</b><span>restaurant locations closed, ahead of my target</span></li>
         <li><b>AI initiative</b><span>invited in, and brought back after I left</span></li>
       </ul>
-      <p class="story"><b>The problem.</b> Restaurants change owners, staff and menus faster than any CRM keeps up. New reps took too long to get productive, and the outreach tool wasn't connected to the CRM.</p>
-      <p class="story"><b>What I did.</b> I closed deals on giving owners their time back. Inside Toast's AI initiative I gave the field view on onboarding reps faster and keeping territory data current. After I left, Toast and an AI partner brought me back into the discussion.</p>
+      <p class="gist">Every delivery partner on one platform.</p>
+      <p class="story"><b>The problem.</b> After COVID, restaurants needed delivery revenue, and every delivery partner was a separate system.</p>
+      <p class="story"><b>What I did.</b> I sold Toast as the one platform for all of them, so a dining room could add delivery or open a ghost kitchen and see every order and report in one place. Toast invited me into its AI initiative for the field's view, and brought me back with an AI partner after I left.</p>
       <ul class="chips" aria-label="AI components in this part"><li>Agents</li><li>Actions</li><li>Agentic workflows</li></ul>
       <p class="take"><em>The data underneath:</em> AI fails on stale data. I learned that in the field.</p>
     </article>
@@ -489,8 +639,9 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
         <li><b>53 → 28</b><span>source records resolved into real customers</span></li>
         <li><b data-n="10">10</b><span>certifications across AWS, Google and Salesforce</span></li>
       </ul>
-      <p class="story"><b>The problem.</b> In 2025 I was back at Salesforce selling Service Cloud, Marketing Cloud and Data 360 as Agentforce launched. I could see how fast AI was moving, and I wanted to be building with it. Springuru had a patent and a product but no marketing engine.</p>
-      <p class="story"><b>What I did.</b> After five months I stepped away to build one myself: MuleSoft APIs into Salesforce, Data 360 resolving signups into one profile per person, and an Agentforce concierge grounded on the brand's own knowledge.</p>
+      <p class="gist">I left to build the thing I was selling.</p>
+      <p class="story"><b>The problem.</b> I was back at Salesforce selling Service Cloud, Marketing Cloud and Data 360 as Agentforce launched, and I wanted to have built it myself. Springuru had a patented shoe for professionals who stand and walk all day, and no marketing behind it.</p>
+      <p class="story"><b>What I did.</b> After five months I left to build: MuleSoft APIs into Salesforce, Data 360 resolving signups into one profile per person, and an Agentforce concierge grounded on the brand's own knowledge.</p>
       <ul class="chips" aria-label="AI components in this part"><li>Data foundation</li><li>Identity resolution</li><li>RAG</li></ul>
       <p class="take"><em>The data underneath:</em> every role pointed here. No agent works until the data underneath is unified, and I've done that work with my own hands.</p>
     </article>
@@ -498,7 +649,7 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
     <div class="fin" data-scene="6">
       <h2>The agent is online.</h2>
       <p>Every role led to the same place: the data underneath. I've sold it, advised on it from the field, and built it myself. That's what I bring to your customer.</p>
-      <div class="btns"><a class="btn solid" href="#why">Why hire me</a><a class="btn" href="#work">See the Springuru build</a></div>
+      <div class="btns"><a class="btn solid" href="#why">How I make an impact</a><a class="btn" href="backroom.html">Go behind the glass</a></div>
     </div>
 
     <div class="rail">
@@ -514,20 +665,52 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
   </div>
 </section>
 
-<section class="wrap sec" id="why">
-  <h2>Why a leader would hire me</h2>
-  <p class="lede">Across every role the pattern was the same: connect the systems, fix the data underneath, and turn manual work into results. I've done it from three seats.</p>
-  <div class="three">
-    <div class="tile"><h3>The seller</h3><p>Twelve years with buyers across telecom, payments, marketing and restaurants. <b>#1 in VoIP sales nationwide</b> at Verizon, <b>150–160% of quota</b> at Amazon Pay, and a <b>$1.5M</b> Marketing Cloud deal that grew by another $1M.</p></div>
-    <div class="tile"><h3>The field voice on AI</h3><p>Toast invited me into its AI initiative for the view from the field, then brought me back with an AI partner after I left. I know what breaks when a tool meets a real sales day.</p></div>
-    <div class="tile"><h3>The builder</h3><p>I stood up Springuru's Salesforce stack on my own: integration, unified data, a working agent, a storefront and dashboards. I've also built agents on Amazon Bedrock. <b>Ten certifications</b>, with the AWS Solutions Architect next.</p></div>
+<div class="lab" id="lab">
+ <div class="screen">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="chrome" x="-4%" y="-25%" width="108%" height="150%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="h"/><feSpecularLighting in="h" surfaceScale="4" specularConstant=".85" specularExponent="20" lighting-color="#ffffff" result="s"><feDistantLight azimuth="235" elevation="56"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="si"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="si"/></feMerge></filter></defs></svg>
+<svg class="wire c" viewBox="0 0 760 150" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><path d="M374 0V46L354 66H80L60 86V132"/><path d="M386 0V58L406 78H690L710 98V124"/><path class="dim" d="M380 0V30"/><rect class="pad" x="57.5" y="130" width="5" height="5"/><rect class="pad" x="707.5" y="122" width="5" height="5"/><path class="sig" pathLength="100" style="--t:4.5s" d="M374 0V46L354 66H80L60 86V132"/><path class="sig" pathLength="100" style="--t:5.5s;--dl:1.6s" d="M386 0V58L406 78H690L710 98V124"/></svg>
+<section class="wl-door" id="door" aria-label="The back room">
+  <div class="say">
+    <p class="tag">Behind the glass</p>
+    <h2>The back room</h2>
+    <p class="lede">This is the lab from the other side. One drawer per certification: what I learned, what I built to pass it, and the study maps I made along the way.</p>
+    <a class="enter" href="backroom.html">Enter the back room<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
-  <h3 class="sub">What that means for your customer</h3>
-  <ul class="means">
-    <li>I start with the business problem, then choose the technology.</li>
-    <li>I get a nervous buyer to yes by taking the data question as seriously as they do.</li>
-    <li>I've walked the full path myself: connect the sources, unify the data, ground the agent, measure.</li>
-  </ul>
+  <a class="glass" href="backroom.html" tabindex="-1" aria-hidden="true"><img src="assets/room.jpg" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="assets/room.mp4"></video></a>
+</section>
+
+<section class="wl-impact" id="why">
+  <div class="in">
+    <header>
+      <p class="tag">Impact</p>
+      <h2>How I make an impact</h2>
+      <p class="lede">The same play has worked in every role. Find the one use case that proves value fast, put everything in one place the customer controls, then expand.</p>
+    </header>
+    <ol class="wplay">
+      <li>
+        <p class="num"><b>#1</b><span class="lbl">in VoIP sales company-wide, 2017 and 2018</span></p>
+        <div><h3>Find the way in</h3><p>Four carriers were selling the same cell plan, so I led with VoIP and won small and mid-size businesses the others couldn't. At Amazon Pay the way in was brands that refused to sell on Amazon. For the brands I launched, completed checkouts rose <b>at least 18%</b>.</p></div>
+      </li>
+      <li>
+        <p class="num"><b>$1.5M</b><span class="lbl">Marketing Cloud deal, then $1M more</span></p>
+        <div><h3>Put it in one place</h3><p>One customer profile that marketing, sales and service could all see. Before that, one bill and one portal for every phone at Verizon. After it, every delivery partner on one platform at Toast, across <b>75 locations</b>.</p></div>
+      </li>
+      <li>
+        <p class="num"><b>53 → 28</b><span class="lbl">records resolved into real customers</span></p>
+        <div><h3>Build it, then teach it</h3><p>I built Springuru's stack myself: MuleSoft APIs on CloudHub into Salesforce, Data 360 identity resolution, and an Agentforce agent grounded on a knowledge library with a custom Flow action. At Verizon I trained my district on the VoIP play and it spread across the West Coast.</p></div>
+      </li>
+    </ol>
+    <div class="ask">
+      <h3>Four questions I start every customer with</h3>
+      <ul>
+        <li>What wastes your people's time?</li>
+        <li>What are you afraid of getting wrong?</li>
+        <li>What number are you trying to hit?</li>
+        <li>What part of the business makes the money, and what gets in its way?</li>
+      </ul>
+    </div>
+    <p class="origin">I started on the phones at a fundraising call center, where I learned to open with “I'm not selling anything.” Since then: ten certifications across Salesforce, AWS and Google, and agents built on Amazon Bedrock as well as Agentforce.</p>
+  </div>
 </section>
 
 <section class="wrap sec" id="demos">
@@ -551,7 +734,7 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
 
 <section class="wrap sec" id="work">
   <h2>Springuru, run like a customer engagement</h2>
-  <p class="lede">It started with a chance conversation in a sauna in South Korea. Springuru is a patented pocket-spring shoe that was funded on Kickstarter in 2014 and never had a marketing engine behind it. I lead its U.S. go-to-market and built its whole technical stack myself.</p>
+  <p class="lede">It started with a chance conversation in a sauna in South Korea. Springuru is a patented pocket-spring shoe for professionals who stand and walk all day. It was funded on Kickstarter in 2014 and never had a marketing engine behind it. I lead its U.S. go-to-market and built its whole technical stack myself.</p>
   <ol class="steps">
     <li><h3>The problem</h3><p>Signups arriving from a storefront, a website and social lead ads, with no single view of who was interested and nothing to answer their questions.</p></li>
     <li><h3>What I built</h3><ul>
@@ -563,6 +746,7 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
     <li><h3>The result</h3><p>53 source records resolved into 28 real customers. Every signup lands in one place, and the agent answers from the brand's own facts. Springuru is pre-launch, so these are build results.</p></li>
     <li><h3>What it means for a customer</h3><p>This is the path most companies need before an agent is worth switching on: connect the sources, unify the data, ground the agent, then measure. I've walked it end to end.</p></li>
   </ol>
+  <p class="acts"><a class="go" href="https://www.springuru.co" target="_blank" rel="noopener">Visit springuru.co</a><a href="#demos">Watch the build on camera</a></p>
 </section>
 
 <section class="wrap sec" id="enablement">
@@ -581,6 +765,9 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
   <h2>More to look at</h2>
   <div class="links" id="link-grid"></div>
 </section>
+ <i class="scan" aria-hidden="true"></i><i class="roll" aria-hidden="true"></i><i class="noise" aria-hidden="true"></i>
+ </div>
+</div>
 </main>
 
 <footer><svg aria-hidden="true"><use href="#mark"/></svg><p>I directed every frame of this with Claude and Adobe Firefly. The ideas and the career are mine; the AI did the building.</p></footer>
@@ -609,6 +796,15 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
     f.title = b.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     box.appendChild(f); b.replaceWith(box);
   }));
+
+  const dv = document.querySelector('.glass video');
+  if (dv && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    dv.addEventListener('playing', () => dv.classList.add('on'), { once: true });
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { if (!dv.src) dv.src = dv.dataset.src; dv.play().catch(() => {}); } else dv.pause();
+    }).observe(dv);
+  }
+
 
   const res = document.getElementById('res');
   document.addEventListener('click', e => { if (res.open && !res.contains(e.target)) res.open = false; });
@@ -780,6 +976,73 @@ footer svg{flex:none;width:30px;height:28px;color:var(--bronze)}
   addEventListener('resize', size); size();
   const U0 = read(); apply(U0); Object.assign(cur, target); place(cur);
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+/* white lab: tube switch-on, then liquid lettering */
+(() => {
+  const lab = document.getElementById('lab'); if (!lab) return;
+  const screen = lab.querySelector('.screen');
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window) || !screen.animate) { document.documentElement.classList.remove('mo'); return; }
+  document.documentElement.classList.add('mo');
+  const SEL = 'h2,h3,p,li,figcaption a,.acts a,.enter,.links a,.tile>b';
+  const all = [...lab.querySelectorAll(SEL)].filter(e => !e.querySelector(SEL) && !e.closest('button') && e.textContent.trim());
+  function split(el) {
+    const text = el.textContent.replace(/\s+/g, ' ').trim();
+    (function walk(node) {
+      [...node.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(tok => {
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            for (const ch of tok) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; w.appendChild(s); }
+            frag.appendChild(w);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1 && c.namespaceURI !== 'http://www.w3.org/2000/svg') walk(c);
+      });
+    })(el);
+    const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true'); vis.className = 'vis';
+    while (el.firstChild) vis.appendChild(el.firstChild);
+    const sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = text;
+    el.append(sr, vis); el.classList.add('fx');
+  }
+  all.forEach(split);
+  /* the paint level rises from the bottom of each block to the top; the wave runs unbroken from one character to the next */
+  function align() {
+    screen.style.setProperty('--h', screen.offsetHeight + 'px');
+    all.forEach(el => {
+      const cs = [...el.querySelectorAll('.ch')]; if (!cs.length) return;
+      const box = el.getBoundingClientRect(), rs = cs.map(c => c.getBoundingClientRect());
+      const bot = Math.max(...rs.map(r => r.bottom)), w = Math.max(...rs.map(r => r.right)) - box.left || 1;
+      cs.forEach((c, i) => {
+        const r = rs[i], x = r.left - box.left;
+        c.style.setProperty('--x', x.toFixed(1));
+        c.style.setProperty('--dl', (Math.round((bot - r.bottom) / Math.max(r.height * .55, 1)) * 520 + x / w * 280).toFixed(0));
+      });
+    });
+  }
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(align, 220); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+  const fill = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }), { rootMargin: '0px 0px -12% 0px' });
+  const drain = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.classList.remove('on'); }));
+  /* switch the tube on: a bright line, the picture opens from it, a burst of static, then the lettering fills */
+  function power() {
+    if (lab.classList.contains('power')) return;
+    const r = screen.getBoundingClientRect(), H = r.height, y = Math.min(Math.max((Math.max(r.top, 0) + Math.min(r.bottom, innerHeight)) / 2 - r.top, 4), H - 4);
+    lab.classList.add('power');
+    screen.animate([
+      { clipPath: 'inset(' + (y - 1.5) + 'px 49% ' + (H - y - 1.5) + 'px 49%)' },
+      { clipPath: 'inset(' + (y - 1.5) + 'px 0 ' + (H - y - 1.5) + 'px 0)', offset: .3 },
+      { clipPath: 'inset(' + (y - 4) + 'px 0 ' + (H - y - 4) + 'px 0)', offset: .44 },
+      { clipPath: 'inset(0px 0 0px 0)' }
+    ], { duration: 900, easing: 'cubic-bezier(.3,.7,.2,1)' });
+    setTimeout(() => { align(); all.forEach(e => { fill.observe(e); drain.observe(e); }); }, 780);
+  }
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(power, 250); } }, { rootMargin: '0px 0px -25% 0px' }).observe(lab);
 })();
 </script>
 </body>
