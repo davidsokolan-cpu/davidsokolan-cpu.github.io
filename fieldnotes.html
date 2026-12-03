@@ -25,7 +25,7 @@ a{color:inherit}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 .mk{font-family:"Brush","Kalam",cursive;font-weight:400;letter-spacing:.2px}
 .note{font-family:"Albert",system-ui,sans-serif;font-size:12.35px;text-align:center;padding:8px 12px;color:#4a4d54;background:#e9e7e2}
-svg path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+svg path:not(:where(#embedded-messaging *,.embedded-messaging *,[class*="embeddedMessaging"] *)){fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 
 .frame{position:relative;max-width:852px;margin:16px auto 0;padding:15px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28))}
 .side{position:absolute;overflow:hidden}
