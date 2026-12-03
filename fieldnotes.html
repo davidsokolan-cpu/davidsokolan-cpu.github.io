@@ -1331,13 +1331,13 @@ h3.ctr.chk,.wft{font-size:32.3px}
 .tul{display:none}
 .paper .stp{color:var(--ink);border-color:var(--ink);outline-color:var(--ink)}
 @media (min-width:980px){
- .stops{--ts:4s}
- .js .stops.anim.go li .ndc path{transition:stroke-dashoffset 1s ease-in-out calc(var(--i)*var(--ts))}
- .js .stops.anim.go li .dot .num{transition:opacity .4s ease-out calc(var(--i)*var(--ts) + .55s)}
- .js .stops.anim.go li .who{transition:clip-path .8s linear calc(var(--i)*var(--ts) + .15s)}
- .js .stops.anim.go li .stat{transition:clip-path .8s linear calc(var(--i)*var(--ts) + .9s)}
+ .stops{--ts:2.8s}
+ .js .stops.anim.go li .ndc path{transition:stroke-dashoffset .8s ease-in-out calc(var(--i)*var(--ts))}
+ .js .stops.anim.go li .dot .num{transition:opacity .35s ease-out calc(var(--i)*var(--ts) + .45s)}
+ .js .stops.anim.go li .who{transition:clip-path .6s linear calc(var(--i)*var(--ts) + .1s)}
+ .js .stops.anim.go li .stat{transition:clip-path .65s linear calc(var(--i)*var(--ts) + .7s)}
  .js .stops.anim.go li::before{transition:clip-path .35s linear calc(var(--i)*var(--ts) - .35s)}
- .js .stops.anim.go li::after{transition:clip-path .35s linear calc(var(--i)*var(--ts) + 3.3s)}
+ .js .stops.anim.go li::after{transition:clip-path .35s linear calc((var(--i) + 1)*var(--ts) - .7s)}
  .stops.tsr summary{transition:transform .18s ease-out,padding .55s cubic-bezier(.3,.1,.2,1)}
  .stops.tsr .dot{transition:height .55s cubic-bezier(.3,.1,.2,1),margin .55s cubic-bezier(.3,.1,.2,1),opacity .3s}
  .stops.tsr .stat{max-height:80px;transition:max-height .55s cubic-bezier(.3,.1,.2,1),opacity .3s}

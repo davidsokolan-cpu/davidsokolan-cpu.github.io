@@ -1331,13 +1331,13 @@ h3.ctr.chk,.wft{font-size:32.3px}
 .tul{display:none}
 .paper .stp{color:var(--ink);border-color:var(--ink);outline-color:var(--ink)}
 @media (min-width:980px){
- .stops{--ts:4s}
- .js .stops.anim.go li .ndc path{transition:stroke-dashoffset 1s ease-in-out calc(var(--i)*var(--ts))}
- .js .stops.anim.go li .dot .num{transition:opacity .4s ease-out calc(var(--i)*var(--ts) + .55s)}
- .js .stops.anim.go li .who{transition:clip-path .8s linear calc(var(--i)*var(--ts) + .15s)}
- .js .stops.anim.go li .stat{transition:clip-path .8s linear calc(var(--i)*var(--ts) + .9s)}
+ .stops{--ts:2.8s}
+ .js .stops.anim.go li .ndc path{transition:stroke-dashoffset .8s ease-in-out calc(var(--i)*var(--ts))}
+ .js .stops.anim.go li .dot .num{transition:opacity .35s ease-out calc(var(--i)*var(--ts) + .45s)}
+ .js .stops.anim.go li .who{transition:clip-path .6s linear calc(var(--i)*var(--ts) + .1s)}
+ .js .stops.anim.go li .stat{transition:clip-path .65s linear calc(var(--i)*var(--ts) + .7s)}
  .js .stops.anim.go li::before{transition:clip-path .35s linear calc(var(--i)*var(--ts) - .35s)}
- .js .stops.anim.go li::after{transition:clip-path .35s linear calc(var(--i)*var(--ts) + 3.3s)}
+ .js .stops.anim.go li::after{transition:clip-path .35s linear calc((var(--i) + 1)*var(--ts) - .7s)}
  .stops.tsr summary{transition:transform .18s ease-out,padding .55s cubic-bezier(.3,.1,.2,1)}
  .stops.tsr .dot{transition:height .55s cubic-bezier(.3,.1,.2,1),margin .55s cubic-bezier(.3,.1,.2,1),opacity .3s}
  .stops.tsr .stat{max-height:80px;transition:max-height .55s cubic-bezier(.3,.1,.2,1),opacity .3s}
@@ -1829,7 +1829,7 @@ h3.ctr.chk,.wft{font-size:32.3px}
   function tsh(){if(tl.matches(':hover')||tl.contains(document.activeElement))return;tl.classList.add('tsh')}
   function top(){clearTimeout(ht);tl.classList.remove('tsh')}
   function tlat(){clearTimeout(ht);ht=setTimeout(tsh,10000)}
-  ht=setTimeout(tsh,5000);
+  ht=setTimeout(tsh,2500);
   tl.addEventListener('mouseenter',top);tl.addEventListener('mouseleave',tlat);
   tl.addEventListener('focusin',top);tl.addEventListener('focusout',tlat);
  }
@@ -1838,13 +1838,13 @@ h3.ctr.chk,.wft{font-size:32.3px}
   var ds=[].slice.call(tl.querySelectorAll('details')),tm=[],cur=null,dead=false;
   function stop(){if(dead)return;dead=true;tm.forEach(clearTimeout);if(cur&&!cur.parentElement.matches(':hover'))cur.open=false;cur=null}
   ds.forEach(function(d,i){
-   tm.push(setTimeout(function(){if(dead)return;if(cur)cur.open=false;cur=d;d.open=true},(i*ts+1)*1000));
-   tm.push(setTimeout(function(){if(dead)return;if(cur===d){d.open=false;cur=null}},(i*ts+5)*1000));
+   tm.push(setTimeout(function(){if(dead)return;if(cur)cur.open=false;cur=d;d.open=true},(i*ts+.8)*1000));
+   tm.push(setTimeout(function(){if(dead)return;if(cur===d){d.open=false;cur=null}},((i+1)*ts+.8)*1000));
   });
   tl.addEventListener('mouseenter',stop);tl.addEventListener('focusin',stop);
-  return 1.3;
+  return 1;
  }
- if(tl&&'MutationObserver' in window){var mo=new MutationObserver(function(){if(tl.classList.contains('go')){mo.disconnect();var ts=parseFloat(getComputedStyle(tl).getPropertyValue('--ts'))||.64,ex=ts>=3?tlTour(ts):0;setTimeout(function(){tl.classList.remove('anim');tl.classList.add('tsr');tlArm()},Math.max(6200,(tl.children.length*ts+.5+ex)*1000))}});mo.observe(tl,{attributes:true,attributeFilter:['class']})}
+ if(tl&&'MutationObserver' in window){var mo=new MutationObserver(function(){if(tl.classList.contains('go')){mo.disconnect();var ts=parseFloat(getComputedStyle(tl).getPropertyValue('--ts'))||.64,ex=ts>=2?tlTour(ts):0;setTimeout(function(){tl.classList.remove('anim');tl.classList.add('tsr');tlArm()},Math.max(6200,(tl.children.length*ts+.5+ex)*1000))}});mo.observe(tl,{attributes:true,attributeFilter:['class']})}
  }catch(err){H.classList.remove('wri')}
 })();
 </script>
