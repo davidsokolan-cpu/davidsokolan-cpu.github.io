@@ -95,18 +95,22 @@ svg.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;a
 .wb .tray::before{content:"";display:block;width:34%;height:.28cqw;margin-left:8%;background:linear-gradient(90deg,#1c1c1f 0 30%,#0000 30% 36%,#1d4fb8 36% 66%,#0000 66% 72%,#cf2f2a 72%);transform:translateY(-.3cqw)}
 .wb .legs{display:block;height:5.6cqw;margin:0 14%;border-left:.28cqw solid #c3c7cc;border-right:.28cqw solid #c3c7cc}
 /* phone: the lab sits in a band; the five notes and their orbs sit above and below it */
-.narrow .orb{width:7.6cqw;height:7.6cqw;margin:-3.8cqw 0 0 -3.8cqw}
-.narrow .lb{white-space:normal;max-width:29.5cqw}
+.narrow .orb{width:38px;height:38px;margin:-19px 0 0 -19px;filter:drop-shadow(0 3px 4px rgba(70,80,100,.22))}
+.narrow .lb{white-space:normal;max-width:44vw;gap:1.5px}
 .narrow .lb b{font-size:16.5px}.narrow .lb span{font-size:12.5px;max-width:none}
-.narrow .lb-brain{left:33.6%;top:-40%}
-.narrow .lb-spine{right:3.6%;top:-40%}
-.narrow .lb-hands{left:33.6%;top:113%}
-.narrow .lb-heart{right:3.6%;top:113%}
-.narrow .lb-ears{left:42%;right:auto;top:150%;max-width:30cqw}
-.narrow .wb{left:80.5%;top:141%;width:16%;transform:none}
+.narrow .lb::after{width:15px}
+.narrow .lb-brain{left:calc(var(--sl,0px) + 12px);top:auto;bottom:calc(100% + 44px)}
+.narrow .lb-spine{right:calc(var(--sr,0px) + 12px);top:auto;bottom:calc(100% + 44px)}
+.narrow .lb-hands{left:calc(var(--sl,0px) + 12px);top:calc(100% + 44px)}
+.narrow .lb-heart{right:calc(var(--sr,0px) + 12px);top:calc(100% + 44px)}
+.narrow .lb-ears{left:calc(var(--sl,0px) + 15.5vw);right:auto;top:calc(100% + var(--et,116px));max-width:46vw}
+.narrow .wb{left:auto;right:calc(var(--sr,0px) + 12px);top:calc(100% + var(--wt,142px));width:24vw;transform:none}
 .narrow .wb:hover{transform:scale(1.04)}
-.narrow .wb .h{font-size:1.75cqw}.narrow .wb .n{display:none}.narrow .wb .cap{font-size:19px;left:auto;right:0}
-.narrow .wb .in{aspect-ratio:10/9;padding:1.4cqw 1.1cqw}.narrow .wb .legs{display:none}
+.narrow .wb .h{font-size:2.6vw}.narrow .wb .n{display:none}.narrow .wb .cap{font-size:19px;left:auto;right:0;bottom:calc(100% + 3px)}
+.narrow .wb .face{padding:.7vw;box-shadow:0 5px 8px rgba(60,66,78,.2)}.narrow .wb .u{height:1px;margin:.5vw 0 .9vw}.narrow .wb .tray{height:.8vw}.narrow .wb .tray::before{height:.4vw;transform:translateY(-.45vw)}
+.narrow .wb .in{aspect-ratio:10/8;padding:2.1vw 1.65vw}.narrow .wb .legs{display:none}
+.narrow .who{display:none}
+.narrow.tiny .wb .face,.narrow.tiny .wb .tray{display:none}
 .who{position:absolute;left:28px;top:20px;font-family:var(--hand);font-size:22px;text-shadow:0 0 6px #fff}
 .status{position:absolute;left:50%;top:22px;transform:translateX(-50%);white-space:nowrap;font-family:var(--display);font-size:12.5px;letter-spacing:.06em;color:var(--soft);text-shadow:0 0 8px #fff,0 0 3px #fff;animation:note .8s 3s both}
 .online .status{color:var(--green)}
@@ -125,7 +129,7 @@ svg.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;a
 .vision.on .vq u{transform:rotate(45deg)}
 @media (hover:hover){.vision:hover .vmore{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .28s,transform .28s,visibility 0s}.vision:hover .vq u{transform:rotate(45deg)}}
 .open .vision{opacity:.2!important}.open .vision>*{pointer-events:none}
-.room.narrow .vision{left:8px;right:8px;top:42px;width:auto;max-width:none;transform:none}
+.room.narrow .vision{left:8px;right:8px;top:12px;width:auto;max-width:none;transform:none}
 .room.narrow .vision::before{left:4%;right:4%;top:-12px;bottom:-12px}
 .room.narrow .vision b{font-size:min(3.75vw,16px);line-height:1.13}.room.narrow .vision .vbr{display:inline}
 .room.narrow .vision .vs{position:fixed;left:18px;right:18px;bottom:9px;margin:0;max-width:none;font-size:12px;line-height:1.35}
@@ -133,8 +137,8 @@ svg.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;a
 .room.narrow .vmore{position:fixed;left:12px;right:12px;top:auto;bottom:74px;width:auto;padding:15px 18px 16px;transform:translateY(8px);background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(255,251,244,.94))}
 .room.narrow .vmore::before{display:none}.room.narrow .vmore p{font-size:13.5px;line-height:1.45}
 .room.narrow .vision.on .vmore,.room.narrow .vision:focus-visible .vmore{transform:none}
-.room.narrow .status{bottom:66px}
-@media (max-height:779px){.room.narrow .vision{display:none}.room.narrow .status{bottom:22px}}
+.room.narrow .status{bottom:calc(var(--vb,58px) + 6px)}
+.room.narrow.tight .status{display:none}
 .narrow .status{top:auto;bottom:22px}
 .sample{position:absolute;left:24px;bottom:14px;font-size:11.5px;color:var(--soft)}
 .narrow .sample{display:none}
@@ -229,22 +233,39 @@ h3.sub{margin-top:24px;font-family:var(--display);font-weight:400;font-size:13.5
       still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   /* the lab is always shown whole, wide; on a phone it becomes a band that keeps the agent and the builder in view */
   function fit(){
-    var vw=window.innerWidth,vh=window.innerHeight,narrow=vw/vh<1.05,w=narrow?vw*1.5:vw,h=w/AR;
+    var vw=window.innerWidth,vh=window.innerHeight,narrow=vw/vh<1.05,w=vw,h=w/AR,L=0,top=(vh-h)*.5;
     room.classList.toggle('narrow',narrow);
+    if(narrow){
+      /* phone: the notes hug the screen edges; the lab is sized to the height left over, zoomed out and centred on the agent */
+      var q=function(c){return document.querySelector(c)},oh=function(c){var e=q(c);return e?e.offsetHeight:0},
+          vb=q('.vision b'),vs=q('.vision .vs'),T=(vb?vb.offsetHeight:34)+22,B=(vs?vs.offsetHeight:50)+19,gap=44,
+          tb=Math.max(oh('.lb-brain'),oh('.lb-spine')),et=gap+oh('.lb-hands')+16,wt=gap+oh('.lb-heart')+12+24,
+          below,fixed,spare,minH=vw*1.02/AR;
+      room.classList.remove('tiny');
+      below=Math.max(et+oh('.lb-ears'),wt+oh('.wb'))+6;fixed=T+tb+gap+below+B;
+      if(vh-fixed<minH){room.classList.add('tiny');below=Math.max(et+oh('.lb-ears'),wt)+6;fixed=T+tb+gap+below+B;}
+      h=Math.max(minH,Math.min(vw*1.28/AR,vh-fixed));w=h*AR;spare=Math.max(0,vh-fixed-h);
+      room.classList.toggle('tight',spare<28);
+      top=T+tb+gap+(spare<28?spare*.5:(spare-24)*.5);
+      L=Math.min(0,vw/2-w/2,vw-.985*w);
+      room.style.setProperty('--sl',(-L)+'px');room.style.setProperty('--sr',(L+w-vw)+'px');
+      room.style.setProperty('--et',et+'px');room.style.setProperty('--wt',wt+'px');room.style.setProperty('--vb',(B-10)+'px');
+      NPOS={brain:[(30-L)/w,-22/h],spine:[(vw-30-L)/w,-22/h],hands:[(30-L)/w,(h+22)/h],heart:[(vw-30-L)/w,(h+22)/h],ears:[(vw*.085-L)/w,(h+et+24)/h]};
+    }else{room.classList.remove('tight');room.classList.remove('tiny');}
     scene.style.width=w+'px';scene.style.height=h+'px';
-    scene.style.left=(narrow?-.315*w:0)+'px';scene.style.top=((vh-h)*(narrow?.4:.5))+'px';
+    scene.style.left=L+'px';scene.style.top=top+'px';
     draw();
   }
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
   /* where each orb agent hovers, as a fraction of the lab (wide) or of the band (phone) */
   var POS={wide:{brain:[.23,.275],hands:[.207,.565],ears:[.284,.862],spine:[.765,.331],heart:[.753,.545]},
            narrow:{brain:[.365,-.09],spine:[.935,-.09],hands:[.365,1.06],heart:[.935,1.06],ears:[.385,1.585]}},
-      orbs={},G={},geo=null;
+      orbs={},G={},geo=null,NPOS;
   KEYS.forEach(function(k,i){orbs[k]=document.querySelector('.orb-'+k);
     var g=el('g',{},beams);G[k]={g:g,glow:el('line',{'class':'glow'},g),core:el('line',{'class':'core'},g),halo:el('circle',{'class':'halo',r:9},g),dot:el('circle',{'class':'dot',r:2.4},g),ph:i*1.3};});
   function draw(){
     var sr=scene.getBoundingClientRect(),hr=holo.getBoundingClientRect(),narrow=room.classList.contains('narrow');
-    geo={sx:sr.left,sy:sr.top,sw:sr.width,sh:sr.height,hx:hr.left,hy:hr.top,hw:hr.width,hh:hr.height,pos:POS[narrow?'narrow':'wide'],r:sr.width*(narrow?.038:.0235)};
+    geo={sx:sr.left,sy:sr.top,sw:sr.width,sh:sr.height,hx:hr.left,hy:hr.top,hw:hr.width,hh:hr.height,pos:narrow?(NPOS||POS.narrow):POS.wide,r:narrow?19:sr.width*.0235};
     frame(performance.now());
   }
   function frame(now){
