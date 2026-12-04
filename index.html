@@ -1369,6 +1369,121 @@ h3.ctr.chk,.wft{font-size:32.3px}
 .js .flow .step,.js .sticky{opacity:0;transition:opacity .45s ease,translate .45s ease;translate:0 8px}
 .js .flow.in .step,.js .stickies.in .sticky{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.js .draw{clip-path:none;transition:none}.js .flow .step,.js .sticky{opacity:1;translate:0 0;transition:none}.orb{transition:none}.orb .o1{animation:none}}
+
+/* ===== feedback pass: stats lead the first screen; three blocks; the checks are a strip ===== */
+/* the timeline line no longer crosses a circle when it is hovered */
+.stops summary{position:relative;z-index:1}
+.stops.tsh .dot{height:auto;opacity:1;pointer-events:auto}.stops.tsh .stat{max-height:none;opacity:1}
+/* phones and tablets: the number is the big thing in each row */
+@media (max-width:979px){
+ .hero .pathsec{grid-column:1/-1;margin:18px 0 0}
+ .hero .pathsec .stops{zoom:1}.hero .pathsec .stops .card{zoom:1}
+ .stops summary{grid-template-columns:108px minmax(0,1fr) 20px;padding:14px 0 15px}
+ .stops li:not(:last-child)::before{left:53px;top:44px}
+ .stops .dot{min-width:58px;height:50px;padding:0 13px}
+ .stops .dot .num{font-size:26px}
+ .ndc{inset:-3px -2px;width:calc(100% + 4px);height:calc(100% + 6px)}
+ .stops .co{font-size:27.5px}
+ .stops .stat{flex-direction:column-reverse;justify-content:flex-end;align-items:flex-start;gap:1px;margin-top:4px}
+ .stops .lab3{font-size:17px;line-height:1.2}
+ .stops .yr{font-size:14.5px}
+}
+@media (min-width:700px) and (max-width:979px){.hero{grid-template-rows:auto auto 1fr auto}.hero .photo{grid-row:1/4}.hero .pathsec{grid-row:4;margin-top:26px}}
+@media (max-width:420px){.stops summary{grid-template-columns:100px minmax(0,1fr) 20px}.stops li:not(:last-child)::before{left:49px}.stops .dot{padding:0 12px}.stops .dot .num{font-size:22px}}
+/* desktop: the stats run the full width of the board, under the photo and the headline */
+@media (min-width:980px){
+ .hero{grid-template-rows:1fr auto auto 1fr auto;row-gap:10px}
+ .hero .photo{grid-row:1/5}
+ .hero>div:last-child{grid-row:2;padding-top:0}
+ .hero .toprow{grid-row:3;margin-top:8px}
+ .hero .pathsec{grid-column:1/-1;grid-row:5;margin:26px 0 0}
+ .hero .pathsec .stops{zoom:1;--tg:0px;--wh:38px;--dm:16px;--dh:72px;grid-template-columns:1fr 1.5fr 1.5fr 1fr 1.1fr 1.05fr;grid-auto-flow:row;grid-auto-columns:auto;justify-content:stretch}
+ .hero .pathsec .stops .card{zoom:1}
+ .stops .who{height:var(--wh)}
+ .stops .co{font-size:29px}
+ .stops .dot{min-width:84px;height:var(--dh);padding:0 20px;margin:var(--dm) 0 14px;background:none}
+ .stops.tsr .stat{max-height:none}
+ .stops .dot .num{font-size:40px;letter-spacing:.5px}
+ .ndc{inset:-5px -3px;width:calc(100% + 6px);height:calc(100% + 10px)}
+ .ndc path{stroke-width:2.8}
+ .stops li:not(:first-child)::before,.stops li:not(:last-child)::after{top:calc(var(--wh) + 4px + var(--dm) + var(--dh)/2 - 1.5px);height:3px}
+ .stops li:not(:first-child)::before{left:-1px;right:calc(50% + var(--hw,60px))}
+ .stops li:not(:last-child)::after{left:calc(50% + var(--hw,60px));right:-1px}
+ .stops .yr{font-size:16px}
+ .stops .lab3{font-size:19px;line-height:1.18}
+ .stops summary{padding:0 4px 12px}
+ /* the detail card opens above its stat, so it never drops below the first screen */
+ .stops .card{top:auto;bottom:calc(100% + 6px);width:640px;padding:30px 22px 14px}
+ .stops .card dl{display:grid;grid-template-columns:.8fr 1.25fr 1.1fr;margin-top:4px}
+ .stops .card dl>div{padding:6px 0 4px}
+ .stops .card dl>div+div{border-top:0;border-left:1px solid #dcd9cc;margin-left:16px;padding-left:16px}
+ .hero .pathsec:hover,.hero .pathsec:focus-within,.hero .pathsec:has(details[open]){position:relative;z-index:25}
+ .hero .toprow:hover,.hero .toprow:focus-within,.hero .toprow:has(details[open]){z-index:30}
+ /* all six stats are drawn in a few seconds */
+ .stops{--ts:.8s}
+}
+@media (min-width:1180px){
+ .hero .pathsec{margin-top:30px}
+ .hero .pathsec .stops{zoom:1;--tg:0px;--dh:84px;--dm:18px}
+ .hero .pathsec .stops .card{zoom:1}
+ .stops .co{font-size:32px}
+ .stops .dot{min-width:98px;padding:0 22px}
+ .stops .dot .num{font-size:50px}
+ .ndc path{stroke-width:2.4}
+ .stops .yr{font-size:17px}
+ .stops .lab3{font-size:21px}
+}
+@media (min-width:980px) and (max-height:760px){
+ .hero{grid-template-columns:150px 1fr;padding-top:8px}
+ .photo .pcall{min-height:70px;padding:8px 4px 14px;font-size:22px}.photo .pcall small{font-size:13px}
+ .hero h1{font-size:40px}
+ .hero .pathsec{margin-top:14px}
+ .hero .pathsec .stops{--dh:70px;--dm:10px}
+ .stops .dot .num{font-size:42px}.stops .dot{padding:0 18px;margin-bottom:8px}
+ .stops .lab3{font-size:19px}
+}
+/* a metal joint between the three blocks of the board */
+.plansec .sheet::after,.builtsec .wf::after{content:none}
+.plansec .sheet{padding-bottom:6px}.builtsec .wf{padding-bottom:0}
+.seam{position:relative;height:22px;margin:54px calc(var(--bp)*-1) 0;
+ background:linear-gradient(to top,#6d727a 0,#dcdee0 10%,#c9ccd0 28%,#b3b7bc 55%,#c8cbcf 72%,#9a9ea5 90%,#585d65 100%) top/100% 50% no-repeat,linear-gradient(to bottom,#7d828a 0,#f7f8f8 9%,#e2e4e6 24%,#c2c5ca 52%,#d4d6d9 70%,#a4a8ae 88%,#5f646c 100%) bottom/100% 50% no-repeat;
+ box-shadow:0 5px 7px -3px rgba(0,0,0,.32),0 -3px 5px -3px rgba(0,0,0,.18)}
+@media (min-width:700px){.seam{margin-top:76px}}
+/* the line that links one block to the next */
+.kick{margin:44px auto 0;max-width:340px;text-align:center;font-size:20px;line-height:1.2;color:var(--blue);text-wrap:balance}
+.kick .nw2{display:block}
+.kick+h2.sec,.builtsec .kick+h2.sec{margin-top:8px}
+.gethd h2.sec{margin-bottom:0}
+.gethd+.q1{margin-top:30px}
+@media (min-width:700px){.kick .nw2{display:inline;white-space:nowrap}.kick{margin-top:60px;max-width:none;font-size:25px}.kick+h2.sec,.builtsec .kick+h2.sec{margin-top:10px}.gethd+.q1{margin-top:40px}}
+/* the four checks, as a strip under the builds */
+.builtsec .paper.lite{width:auto;max-width:940px;margin:36px auto 0;padding:0;rotate:0deg;background:none;box-shadow:none;border:0}
+.builtsec .paper.lite::before,.builtsec .paper.lite::after{content:none}
+.paper.lite .stp{font-size:24px;padding:8px 16px 6px;margin-bottom:12px;rotate:-1deg;background:none}
+.paper.lite .ckx,.paper.lite .nums p{color:#2b2c30}
+.paper.lite .nums{margin-top:14px;gap:18px 8px}
+@media (min-width:700px){.builtsec .paper.lite{margin-top:44px}.paper.lite .stp{font-size:32px;padding:10px 24px 7px}.paper.lite .nums{gap:14px}
+ .paper.lite .mfr{width:150px;height:106px;--u:calc(150px/170)}.paper.lite .nums .mfr .bign{font-size:30px}.paper.lite .nums p{font-size:15.5px}.paper.lite .nd{font-size:14px}}
+/* what makes me different: four notes, each in its own marker */
+.diffsec h2.sec{font-size:40.85px;margin-top:56px}
+.dfl{list-style:none;margin:22px auto 0;padding:0;display:grid;gap:26px;max-width:960px}
+.dfl li{position:relative;padding-left:16px}
+.dfl li::before{content:"";position:absolute;left:0;top:6px;bottom:4px;width:4px;border-radius:4px;background:var(--mc);rotate:1.2deg}
+.dfl h3{margin:0 0 4px;font-weight:400;font-size:29px;line-height:1.05;color:var(--mc)}
+.dfl p{margin:0;font-size:17px;line-height:1.4;color:#2b2c30}
+.dfl .d1{--mc:var(--blue)}.dfl .d2{--mc:var(--red)}.dfl .d3{--mc:var(--green)}.dfl .d4{--mc:var(--ink)}
+@media (min-width:700px){.diffsec h2.sec{font-size:50.35px;margin-top:84px}.dfl{grid-template-columns:1fr 1fr;gap:38px 56px;margin-top:34px}.dfl li{padding-left:20px}.dfl h3{font-size:36px}.dfl p{font-size:19px}}
+/* the close */
+.closer{margin:64px 0 0;text-align:center}
+.closer .kick{margin-top:0;color:var(--ink);font-size:30px}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 22px;margin:22px 0 0}
+.cta .stkr.big{font-size:27px;padding:13px 26px 10px;rotate:-1.5deg}
+.cta .stkr:nth-child(2){rotate:1.4deg}.cta .stkr:nth-child(3){rotate:-1deg}
+.closer+.labd{margin:54px 0 40px}
+.closer+.labd .labgate.up{font-size:19px}
+@media (min-width:700px){.closer{margin-top:96px}.closer .kick{font-size:44px}.cta{margin-top:28px}.cta .stkr.big{font-size:36px;padding:16px 34px 12px}.cta .stkr{font-size:19px}
+ .closer+.labd{margin:70px 0 50px}.closer+.labd .labgate.up{font-size:22px}}
+@media (hover:hover) and (pointer:fine){.cta .stkr:hover{translate:0 -2px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1423,19 +1538,10 @@ h3.ctr.chk,.wft{font-size:32.3px}
 <div><h1 class="mk">Agents only work where the data is ready. <span class="nw2">I make it ready.</span></h1></div>
 </section>
 
-<section class="q1" id="aiq" aria-labelledby="q1h"><p class="q1k mk">The first question I ask any team that wants AI agents:</p><h2 class="mk q1h" id="q1h"><span>Should this be AI at all?<svg class="q1u" viewBox="0 0 600 24" aria-hidden="true"><path pathLength="1" d="M6 9 C140 3 330 5 594 8"/><path pathLength="1" d="M46 19 C210 14 390 15 556 18"/></svg></span></h2><div class="q1r"><div class="q1ri"><p class="q1c">I start at the bottleneck that costs the business the most, break it into steps, and sort every step:</p><ul><li style="--i:0"><span class="gr2"><svg viewBox="0 0 120 140" aria-hidden="true"><path pathLength="1" style="--k:0" d="M60 138 C55 120 66 104 60 76"/><path pathLength="1" style="--k:1" d="M59 114 C50 109 44 103 41 94"/><path pathLength="1" style="--k:2" d="M41 94 c-7 -1 -11 -7 -9 -13 c7 1 10 7 9 13"/><path pathLength="1" style="--k:3" d="M61 101 C70 96 76 91 80 82"/><path pathLength="1" style="--k:4" d="M80 82 c1 -7 7 -10 13 -9 c-1 7 -7 10 -13 9"/><path pathLength="1" style="--k:5" d="M46 30 L31 45 L46 60"/><path pathLength="1" style="--k:6" d="M74 30 L89 45 L74 60"/><path pathLength="1" style="--k:7" d="M67 25 L53 65"/></svg></span><span class="tx"><b class="mk">Code</b><span class="cap">when a rule can answer it.</span></span></li><li style="--i:1"><span class="gr2"><svg viewBox="0 0 120 140" aria-hidden="true"><path pathLength="1" style="--k:0" d="M60 138 C55 120 66 104 60 76"/><path pathLength="1" style="--k:1" d="M59 114 C50 109 44 103 41 94"/><path pathLength="1" style="--k:2" d="M41 94 c-7 -1 -11 -7 -9 -13 c7 1 10 7 9 13"/><path pathLength="1" style="--k:3" d="M61 101 C70 96 76 91 80 82"/><path pathLength="1" style="--k:4" d="M80 82 c1 -7 7 -10 13 -9 c-1 7 -7 10 -13 9"/><path pathLength="1" style="--k:5" d="M60 18 C62 36 68 43 86 45 C68 47 62 54 60 70 C58 54 52 47 34 45 C52 43 58 36 60 18 Z"/><path pathLength="1" style="--k:6" d="M90 16 c1 5 3 7 8 8 c-5 1 -7 3 -8 8 c-1 -5 -3 -7 -8 -8 c5 -1 7 -3 8 -8 Z"/></svg></span><span class="tx"><b class="mk">AI</b><span class="cap">when the words are messy.</span></span></li><li style="--i:2"><span class="gr2"><svg viewBox="0 0 120 140" aria-hidden="true"><path pathLength="1" style="--k:0" d="M60 138 C55 120 66 104 60 76"/><path pathLength="1" style="--k:1" d="M59 114 C50 109 44 103 41 94"/><path pathLength="1" style="--k:2" d="M41 94 c-7 -1 -11 -7 -9 -13 c7 1 10 7 9 13"/><path pathLength="1" style="--k:3" d="M61 101 C70 96 76 91 80 82"/><path pathLength="1" style="--k:4" d="M80 82 c1 -7 7 -10 13 -9 c-1 7 -7 10 -13 9"/><path pathLength="1" style="--k:5" d="M60 20 a11.5 11.5 0 1 0 .01 0 a11.5 11.5 0 0 0 -.01 0"/><path pathLength="1" style="--k:6" d="M37 68 C39 52 49 46 60 46 C71 46 81 52 83 68"/></svg></span><span class="tx"><b class="mk">A person</b><span class="cap">when a mistake costs trust.</span></span></li></ul></div></div><p class="q1m mk" aria-hidden="true">How I sort it <i>+</i></p><p class="q1e"><b>What lands on AI is the use case.</b> In my <a href="#wf">Reviews build</a>, that was one step out of six.</p><svg class="q1box" aria-hidden="true"><path class="qf" pathLength="1"/><path class="ql" pathLength="1"/></svg></section>
-
-<section aria-labelledby="plan" class="plansec">
-<div class="sheet" id="sheet"><i class="mc m1"></i><i class="mc m2"></i><i class="mc m3"></i><i class="mc m4"></i>
-<h2 id="plan" class="sec"><span class="su"><span class="hl">My First 90 Days</span><svg class="tul" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 8 C70 3 185 4 296 7"/></svg></span></h2>
-<ol class="cols"><li><span class="chip">Days 1–30</span><div class="ybx" tabindex="0" role="button" aria-expanded="false"><h3 class="mk">Find it</h3><div class="roll"><div class="rin"><p class="ido"><b class="lb">I do</b>Meet the sponsor and the people doing the work. Ask four questions: Time, Number, Risk, Data. Say which steps should not be AI.</p><ul class="more"><li>Run an agent design workshop and rank use cases by business value and data readiness.</li><li>Record today’s number for the one thing we will move.</li></ul></div></div><span class="och mk">The outcome <i aria-hidden="true">+</i></span></div><div class="outc"><p><b class="lb">The outcome</b>A ranked short list, a data readiness read, and a one-page success plan signed by both sponsors.</p></div></li><li><span class="chip">Days 31–60</span><div class="ybx" tabindex="0" role="button" aria-expanded="false"><h3 class="mk">Build it</h3><div class="roll"><div class="rin"><p class="ido"><b class="lb">I do</b>Build the top use case as one proof of concept made to go to production, on your data and tools.</p><ul class="more"><li>Write the test set first, so “good” is defined before launch.</li><li>Put a check around every AI step and set what it must never do.</li><li>Demo every week to the people who will use it.</li></ul></div></div><span class="och mk">The outcome <i aria-hidden="true">+</i></span></div><div class="outc"><p><b class="lb">The outcome</b>A workflow in real hands, a pass rate on the test set, and a cost per run.</p></div></li><li><span class="chip">Days 61–90</span><div class="ybx" tabindex="0" role="button" aria-expanded="false"><h3 class="mk">Check it</h3><div class="roll"><div class="rin"><p class="ido"><b class="lb">I do</b>Measure against the day-one number and fix what the checks catch.</p><ul class="more"><li>Train the team and track adoption.</li><li>Hand over the runbook and take field lessons back to product.</li><li>Rank what comes next.</li></ul></div></div><span class="och mk">The outcome <i aria-hidden="true">+</i></span></div><div class="outc"><p><b class="lb">The outcome</b>The result in your number, adoption figures, a runbook, and next quarter’s roadmap.</p></div></li></ol>
-<p class="wk"><b>Every week:</b> thirty minutes with the sponsor and the account team, in plain language.</p>
-<p class="wk two"><b>Every customer:</b> the three steps stay the same. The use case, the data and the tools change.</p>
-<button class="morebt" type="button" aria-expanded="false">Full plan <span aria-hidden="true">+</span></button>
-</div>
-</section>
+<div class="seam" aria-hidden="true"></div>
 
 <section aria-labelledby="built" class="builtsec">
+<p class="kick mk">12 years selling technology. <span class="nw2">Then I built with it myself.</span></p>
 <h2 id="built" class="sec"><span class="su"><span class="hl">My Builds</span><svg class="tul" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 8 C70 3 185 4 296 7"/></svg></span></h2>
 <div class="intro yr1"><a class="shoew" href="https://www.springuru.co" target="_blank" rel="noopener"><svg class="shoe" viewBox="0 0 228 104" role="img" aria-label="Marker sketch of a shoe with a row of springs inside the sole"><g class="sk"><path d="M24 30 C21 42 21 56 23 68"/><path d="M24 30 C36 27 50 30 60 37 C64 33 70 28 78 27 C100 40 140 50 176 56 C192 59 202 64 205 70"/><path d="M88 37 l11 -7 M101 42 l11 -7 M114 46 l11 -7"/><path d="M19 69 C80 67 150 69 207 71"/><path d="M19 70 C16 80 17 91 23 94 C80 96 150 95 197 94 C206 92 210 82 207 71"/></g><g class="sp"><path d="M30 75 l12 3 l-12 3 l12 3 l-12 3 l12 3"/><path d="M52 75 l12 3 l-12 3 l12 3 l-12 3 l12 3"/><path d="M74 75 l12 3 l-12 3 l12 3 l-12 3 l12 3"/><path d="M96 75 l12 3 l-12 3 l12 3 l-12 3 l12 3"/><path d="M118 75 l12 3 l-12 3 l12 3 l-12 3 l12 3"/><path d="M140 75 l12 3 l-12 3 l12 3 l-12 3 l12 3"/><path d="M162 75 l12 3 l-12 3 l12 3 l-12 3 l12 3"/><path d="M183 75 l12 3 l-12 3 l12 3 l-12 3 l12 3"/></g></svg><span class="brand">Springuru</span></a><div><p class="lead big">From August 2025 to November 2026 I ran the U.S. market for Springuru, a pre-launch startup with a patented pocket-spring shoe.</p>
 <p class="lead">Everything below was built for it. The whole SaaS and AI back end took me four months. Claude wrote the code. I set the direction, the rules and the approvals.</p></div></div>
@@ -1483,24 +1589,54 @@ h3.ctr.chk,.wft{font-size:32.3px}
 <rect x="9" y="6.3" width="33" height="1.5" rx=".75" fill="url(#spc)"/><rect x="48" y="7.4" width="97" height="1.3" rx=".65" fill="url(#spc)"/>
 <rect x="48" y="20.5" width="97" height=".7" fill="#fff" opacity=".3"/><rect x="9" y="21.9" width="33" height=".7" fill="#fff" opacity=".22"/>
 </svg></span></h3><p class="lead"><span class="wd">It</span> <span class="wd">found</span> <span class="wd">the</span> <span class="wd">top</span> <span class="wd">complaint</span> <span class="wd">in</span> <span class="wd">competitor</span> <span class="wd">shoe</span> <span class="wd">reviews,</span> <span class="wd">so</span> <span class="wd">Springuru’s</span> <span class="wd">welcome</span> <span class="wd">email</span> <span class="wd">could</span> <span class="wd">answer</span> <span class="wd">it</span> <span class="wd">first.</span> <span class="wd">It</span> <span class="wd">ran</span> <span class="wd">in</span> <span class="wd">n8n</span> <span class="wd">every</span> <span class="wd">Monday.</span></p><div class="wsteps"><span class="wstep "><span class="wbox"><svg class="sk" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><span class="wd">Apify pulls reviews</span></span><svg class="warr" viewBox="0 0 34 20" width="34" height="20" aria-hidden="true"><path d="M2 10 C10 8 19 12 30 10"/><path d="M23 4 L31 10 L23 16"/></svg></span><span class="wstep chk"><span class="wbox"><svg class="sk" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><span class="wd">Code strips names</span></span><svg class="warr" viewBox="0 0 34 20" width="34" height="20" aria-hidden="true"><path d="M2 10 C10 8 19 12 30 10"/><path d="M23 4 L31 10 L23 16"/></svg></span><span class="wstep ai"><span class="wbox"><svg class="sk" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><span class="wd">Claude names the complaint</span></span><svg class="warr" viewBox="0 0 34 20" width="34" height="20" aria-hidden="true"><path d="M2 10 C10 8 19 12 30 10"/><path d="M23 4 L31 10 L23 16"/></svg></span><span class="wstep chk"><span class="wbox"><svg class="sk" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><span class="wd">Code picks the top one</span></span><svg class="warr" viewBox="0 0 34 20" width="34" height="20" aria-hidden="true"><path d="M2 10 C10 8 19 12 30 10"/><path d="M23 4 L31 10 L23 16"/></svg></span><span class="wstep chk"><span class="wbox"><svg class="sk" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><span class="wd">My approved line</span></span><svg class="warr" viewBox="0 0 34 20" width="34" height="20" aria-hidden="true"><path d="M2 10 C10 8 19 12 30 10"/><path d="M23 4 L31 10 L23 16"/></svg></span><span class="wstep "><span class="wbox"><svg class="sk" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg><span class="wd">Marketing Cloud</span></span></span></div><p class="key"><span class="wd kb">Blue</span> <span class="wd">is</span> <span class="wd">the</span> <span class="wd">AI</span> <span class="wd">step.</span> <span class="wd kg">Green</span> <span class="wd">is</span> <span class="wd">a</span> <span class="wd">check</span> <span class="wd">around</span> <span class="wd">it.</span></p><p class="found"><span class="wd">From</span> <span class="wd">140</span> <span class="wd">reviews,</span> <span class="wd">sizing</span> <span class="wd">came</span> <span class="wd">out</span> <span class="wd">on</span> <span class="wd">top:</span> <span class="wd">49</span> <span class="wd">of</span> <span class="wd">140.</span></p></div></div>
-<h2 class="sec vdt" id="verdict"><span class="su"><span class="hl">The Verdict</span></span></h2>
-<div class="paper" role="group" aria-label="Checks on the AI’s work"><i class="ptape t1"></i><i class="ptape t2"></i><i class="ptape t3"></i><span class="pnum" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span></span>
+<div class="paper lite" role="group" aria-label="Checks on the AI’s work">
 <div class="chkb" id="chkb">
-<p class="vhead"><span>In the matter of: <em>the AI’s work in my builds</em></span><span>Exhibits A to D</span></p>
-<p class="vlab">Verdict</p>
 <h3 class="mk stp"><span>The AI never gets the last word</span></h3>
-<p class="ckx">Every AI step in my builds has a check around it. These are four checks I ran on Claude’s work and what each one showed, each drawn in its own marker.</p>
+<p class="ckx">Every AI step in my builds has a check around it. Here are four checks I ran on Claude’s work.</p>
 <div class="nums">
-<div class="pop"><span class="exh">Exhibit A</span><span class="mfr m1"><svg class="mfs" viewBox="0 0 170 120" style="--j:0" aria-hidden="true"><path pathLength="1" class="" style="--k:0" d="M80 12 C114 11 139 30 138 56 C137 82 112 100 80 100 C47 100 22 82 22 56 C22 31 46 13 82 12"/><path pathLength="1" class="p2" style="--k:1" d="M76 15 C108 13 135 32 134 57 C133 80 110 97 81 97 C50 97 26 80 26 56 C26 34 47 17 74 15"/><path pathLength="1" class="" style="--k:2" d="M124 88 L152 112"/><path pathLength="1" class="" style="--k:3" d="M129 84 L157 108"/></svg><span class="bign mk">8 of 10</span></span><p><b>My read matched Claude’s.</b><span class="nd">A spot check on 10 reviews. On the other 2, Claude kept details I skimmed past.</span></p></div>
-<div class="pop"><span class="exh">Exhibit B</span><span class="mfr m2"><svg class="mfs" viewBox="0 0 170 120" style="--j:1" aria-hidden="true"><path pathLength="1" class="" style="--k:0" d="M85 18 C112 18 133 39 133 66 C133 93 112 114 85 114 C58 114 37 93 37 66 C37 39 58 18 87 18"/><path pathLength="1" class="p2" style="--k:1" d="M84 22 C108 21 129 41 129 66 C129 90 109 110 85 110 C61 110 41 90 41 66 C41 42 60 23 82 22"/><path pathLength="1" class="" style="--k:2" d="M85 18 V8"/><path pathLength="1" class="" style="--k:3" d="M75 7 H95"/><path pathLength="1" class="" style="--k:4" d="M121 31 L129 23"/></svg><span class="bign mk">19 sec</span></span><p><b>Claude named the complaint in 60 reviews.</b><span class="nd">It cost about half a cent. By hand I took about 6 seconds a review.</span></p></div>
-<div class="pop"><span class="exh">Exhibit C</span><span class="mfr m3"><svg class="mfs" viewBox="0 0 170 120" style="--j:2" aria-hidden="true"><path pathLength="1" class="" style="--k:0" d="M22 114 V34 Q22 20 36 20 H134 Q148 20 148 34 V114"/><path pathLength="1" class="" style="--k:1" d="M36 114 V42 Q36 34 44 34 H126 Q134 34 134 42 V114"/><path pathLength="1" class="" style="--k:2" d="M8 116 C50 114 120 117 162 115"/><path pathLength="1" class="" style="--k:3" d="M76 20 a9 9 0 0 1 18 0"/><path pathLength="1" class="" style="--k:4" d="M85 6 V1 M71 11 L67 6 M99 11 L103 6"/></svg><span class="bign mk">1 of 3</span></span><p><b>AI drafts failed my fact check.</b><span class="nd">One of three buyer guides implied a size chart that does not exist.</span></p></div>
-<div class="pop"><span class="exh">Exhibit D</span><span class="mfr m4"><svg class="mfs" viewBox="0 0 170 120" style="--j:3" aria-hidden="true"><path pathLength="1" class="" style="--k:0" d="M20 8 C21 44 19 80 20 116"/><path pathLength="1" class="" style="--k:1" d="M11 116 H29"/><path pathLength="1" class="" style="--k:2" d="M20 14 C60 2 105 30 156 14 C157 38 155 60 156 84 C105 100 60 72 20 84"/><path pathLength="1" class="p2" style="--k:3" d="M24 18 C62 7 104 34 152 19 M152 80 C104 95 62 68 24 80"/></svg><span class="bign mk">10 of 25</span></span><p><b>AI answers flagged by code.</b><span class="nd">Claude suggested 25 websites. Code confirmed 15 and sent 10 to a person.</span></p></div>
-<p class="vsig"><span class="mk">David Sokolan</span><small>Reviewed and signed</small></p>
+<div class="pop"><span class="mfr m1"><svg class="mfs" viewBox="0 0 170 120" style="--j:0" aria-hidden="true"><path pathLength="1" class="" style="--k:0" d="M80 12 C114 11 139 30 138 56 C137 82 112 100 80 100 C47 100 22 82 22 56 C22 31 46 13 82 12"/><path pathLength="1" class="p2" style="--k:1" d="M76 15 C108 13 135 32 134 57 C133 80 110 97 81 97 C50 97 26 80 26 56 C26 34 47 17 74 15"/><path pathLength="1" class="" style="--k:2" d="M124 88 L152 112"/><path pathLength="1" class="" style="--k:3" d="M129 84 L157 108"/></svg><span class="bign mk">8 of 10</span></span><p><b>My read matched Claude’s.</b><span class="nd">A spot check on 10 reviews. On the other 2, Claude kept details I skimmed past.</span></p></div>
+<div class="pop"><span class="mfr m2"><svg class="mfs" viewBox="0 0 170 120" style="--j:1" aria-hidden="true"><path pathLength="1" class="" style="--k:0" d="M85 18 C112 18 133 39 133 66 C133 93 112 114 85 114 C58 114 37 93 37 66 C37 39 58 18 87 18"/><path pathLength="1" class="p2" style="--k:1" d="M84 22 C108 21 129 41 129 66 C129 90 109 110 85 110 C61 110 41 90 41 66 C41 42 60 23 82 22"/><path pathLength="1" class="" style="--k:2" d="M85 18 V8"/><path pathLength="1" class="" style="--k:3" d="M75 7 H95"/><path pathLength="1" class="" style="--k:4" d="M121 31 L129 23"/></svg><span class="bign mk">19 sec</span></span><p><b>Claude named the complaint in 60 reviews.</b><span class="nd">It cost about half a cent. By hand I took about 6 seconds a review.</span></p></div>
+<div class="pop"><span class="mfr m3"><svg class="mfs" viewBox="0 0 170 120" style="--j:2" aria-hidden="true"><path pathLength="1" class="" style="--k:0" d="M22 114 V34 Q22 20 36 20 H134 Q148 20 148 34 V114"/><path pathLength="1" class="" style="--k:1" d="M36 114 V42 Q36 34 44 34 H126 Q134 34 134 42 V114"/><path pathLength="1" class="" style="--k:2" d="M8 116 C50 114 120 117 162 115"/><path pathLength="1" class="" style="--k:3" d="M76 20 a9 9 0 0 1 18 0"/><path pathLength="1" class="" style="--k:4" d="M85 6 V1 M71 11 L67 6 M99 11 L103 6"/></svg><span class="bign mk">1 of 3</span></span><p><b>AI drafts failed my fact check.</b><span class="nd">One of three buyer guides implied a size chart that does not exist.</span></p></div>
+<div class="pop"><span class="mfr m4"><svg class="mfs" viewBox="0 0 170 120" style="--j:3" aria-hidden="true"><path pathLength="1" class="" style="--k:0" d="M20 8 C21 44 19 80 20 116"/><path pathLength="1" class="" style="--k:1" d="M11 116 H29"/><path pathLength="1" class="" style="--k:2" d="M20 14 C60 2 105 30 156 14 C157 38 155 60 156 84 C105 100 60 72 20 84"/><path pathLength="1" class="p2" style="--k:3" d="M24 18 C62 7 104 34 152 19 M152 80 C104 95 62 68 24 80"/></svg><span class="bign mk">10 of 25</span></span><p><b>AI answers flagged by code.</b><span class="nd">Claude suggested 25 websites. Code confirmed 15 and sent 10 to a person.</span></p></div>
 </div>
 </div>
 </div>
 </section>
-<p class="labd"><a class="labgate up" href="backroom.html" aria-label="Enter the lab: the agent being built"><span class="lg-w" aria-hidden="true"><b>Enter the lab</b></span><span class="lg-l" aria-hidden="true"><b>Enter the lab</b></span><i class="lg-s" aria-hidden="true"></i><em class="lwarn" aria-hidden="true"><b>Warning</b><i class="l1">You are about to leave the whiteboard.</i><i class="l2">Past this door the marker stops and the agent starts.</i></em></a><span>Where the agent gets built: what I studied, what I built, how I got here.</span></p>
+
+<div class="seam" aria-hidden="true"></div>
+
+<div class="gethd">
+<p class="kick mk">That is what I have done. <span class="nw2">This is what I would do for you.</span></p>
+<h2 id="get" class="sec"><span class="su"><span class="hl">What you get with me on your team</span><svg class="tul" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 8 C70 3 185 4 296 7"/></svg></span></h2>
+</div>
+
+<section class="q1" id="aiq" aria-labelledby="q1h"><p class="q1k mk">The first question I ask any team that wants AI agents:</p><h2 class="mk q1h" id="q1h"><span>Should this be AI at all?<svg class="q1u" viewBox="0 0 600 24" aria-hidden="true"><path pathLength="1" d="M6 9 C140 3 330 5 594 8"/><path pathLength="1" d="M46 19 C210 14 390 15 556 18"/></svg></span></h2><div class="q1r"><div class="q1ri"><p class="q1c">I start at the bottleneck that costs the business the most, break it into steps, and sort every step:</p><ul><li style="--i:0"><span class="gr2"><svg viewBox="0 0 120 140" aria-hidden="true"><path pathLength="1" style="--k:0" d="M60 138 C55 120 66 104 60 76"/><path pathLength="1" style="--k:1" d="M59 114 C50 109 44 103 41 94"/><path pathLength="1" style="--k:2" d="M41 94 c-7 -1 -11 -7 -9 -13 c7 1 10 7 9 13"/><path pathLength="1" style="--k:3" d="M61 101 C70 96 76 91 80 82"/><path pathLength="1" style="--k:4" d="M80 82 c1 -7 7 -10 13 -9 c-1 7 -7 10 -13 9"/><path pathLength="1" style="--k:5" d="M46 30 L31 45 L46 60"/><path pathLength="1" style="--k:6" d="M74 30 L89 45 L74 60"/><path pathLength="1" style="--k:7" d="M67 25 L53 65"/></svg></span><span class="tx"><b class="mk">Code</b><span class="cap">when a rule can answer it.</span></span></li><li style="--i:1"><span class="gr2"><svg viewBox="0 0 120 140" aria-hidden="true"><path pathLength="1" style="--k:0" d="M60 138 C55 120 66 104 60 76"/><path pathLength="1" style="--k:1" d="M59 114 C50 109 44 103 41 94"/><path pathLength="1" style="--k:2" d="M41 94 c-7 -1 -11 -7 -9 -13 c7 1 10 7 9 13"/><path pathLength="1" style="--k:3" d="M61 101 C70 96 76 91 80 82"/><path pathLength="1" style="--k:4" d="M80 82 c1 -7 7 -10 13 -9 c-1 7 -7 10 -13 9"/><path pathLength="1" style="--k:5" d="M60 18 C62 36 68 43 86 45 C68 47 62 54 60 70 C58 54 52 47 34 45 C52 43 58 36 60 18 Z"/><path pathLength="1" style="--k:6" d="M90 16 c1 5 3 7 8 8 c-5 1 -7 3 -8 8 c-1 -5 -3 -7 -8 -8 c5 -1 7 -3 8 -8 Z"/></svg></span><span class="tx"><b class="mk">AI</b><span class="cap">when the words are messy.</span></span></li><li style="--i:2"><span class="gr2"><svg viewBox="0 0 120 140" aria-hidden="true"><path pathLength="1" style="--k:0" d="M60 138 C55 120 66 104 60 76"/><path pathLength="1" style="--k:1" d="M59 114 C50 109 44 103 41 94"/><path pathLength="1" style="--k:2" d="M41 94 c-7 -1 -11 -7 -9 -13 c7 1 10 7 9 13"/><path pathLength="1" style="--k:3" d="M61 101 C70 96 76 91 80 82"/><path pathLength="1" style="--k:4" d="M80 82 c1 -7 7 -10 13 -9 c-1 7 -7 10 -13 9"/><path pathLength="1" style="--k:5" d="M60 20 a11.5 11.5 0 1 0 .01 0 a11.5 11.5 0 0 0 -.01 0"/><path pathLength="1" style="--k:6" d="M37 68 C39 52 49 46 60 46 C71 46 81 52 83 68"/></svg></span><span class="tx"><b class="mk">A person</b><span class="cap">when a mistake costs trust.</span></span></li></ul></div></div><p class="q1m mk" aria-hidden="true">How I sort it <i>+</i></p><p class="q1e"><b>What lands on AI is the use case.</b> In my <a href="#wf">Reviews build</a>, that was one step out of six.</p><svg class="q1box" aria-hidden="true"><path class="qf" pathLength="1"/><path class="ql" pathLength="1"/></svg></section>
+
+<section aria-labelledby="plan" class="plansec">
+<div class="sheet" id="sheet"><i class="mc m1"></i><i class="mc m2"></i><i class="mc m3"></i><i class="mc m4"></i>
+<h2 id="plan" class="sec"><span class="su"><span class="hl">My First 90 Days</span><svg class="tul" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 8 C70 3 185 4 296 7"/></svg></span></h2>
+<ol class="cols"><li><span class="chip">Days 1–30</span><div class="ybx" tabindex="0" role="button" aria-expanded="false"><h3 class="mk">Find it</h3><div class="roll"><div class="rin"><p class="ido"><b class="lb">I do</b>Meet the sponsor and the people doing the work. Ask four questions: Time, Number, Risk, Data. Say which steps should not be AI.</p><ul class="more"><li>Run an agent design workshop and rank use cases by business value and data readiness.</li><li>Record today’s number for the one thing we will move.</li></ul></div></div><span class="och mk">The outcome <i aria-hidden="true">+</i></span></div><div class="outc"><p><b class="lb">The outcome</b>A ranked short list, a data readiness read, and a one-page success plan signed by both sponsors.</p></div></li><li><span class="chip">Days 31–60</span><div class="ybx" tabindex="0" role="button" aria-expanded="false"><h3 class="mk">Build it</h3><div class="roll"><div class="rin"><p class="ido"><b class="lb">I do</b>Build the top use case as one proof of concept made to go to production, on your data and tools.</p><ul class="more"><li>Write the test set first, so “good” is defined before launch.</li><li>Put a check around every AI step and set what it must never do.</li><li>Demo every week to the people who will use it.</li></ul></div></div><span class="och mk">The outcome <i aria-hidden="true">+</i></span></div><div class="outc"><p><b class="lb">The outcome</b>A workflow in real hands, a pass rate on the test set, and a cost per run.</p></div></li><li><span class="chip">Days 61–90</span><div class="ybx" tabindex="0" role="button" aria-expanded="false"><h3 class="mk">Check it</h3><div class="roll"><div class="rin"><p class="ido"><b class="lb">I do</b>Measure against the day-one number and fix what the checks catch.</p><ul class="more"><li>Train the team and track adoption.</li><li>Hand over the runbook and take field lessons back to product.</li><li>Rank what comes next.</li></ul></div></div><span class="och mk">The outcome <i aria-hidden="true">+</i></span></div><div class="outc"><p><b class="lb">The outcome</b>The result in your number, adoption figures, a runbook, and next quarter’s roadmap.</p></div></li></ol>
+<p class="wk"><b>Every week:</b> thirty minutes with the sponsor and the account team, in plain language.</p>
+<p class="wk two"><b>Every customer:</b> the three steps stay the same. The use case, the data and the tools change.</p>
+<button class="morebt" type="button" aria-expanded="false">Full plan <span aria-hidden="true">+</span></button>
+</div>
+</section>
+
+<section aria-labelledby="diff" class="diffsec">
+<h2 id="diff" class="sec"><span class="su"><span class="hl">What makes me different</span><svg class="tul" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 8 C70 3 185 4 296 7"/></svg></span></h2>
+<ul class="dfl">
+<li class="d1"><h3 class="mk">I sell and I build</h3><p>I spent 12 years in front of customers, then built a full Salesforce and AI back end myself. I can talk to the buyer and do the build.</p></li>
+<li class="d2"><h3 class="mk">I am creative</h3><p>I look for the angle nobody else is using. At Verizon, every carrier sold the same cell plan, so I led with office phones in the cloud.</p></li>
+<li class="d3"><h3 class="mk">I go deep</h3><p>When something interests me, I learn every detail. That goes for software, AI and tech companies, and for music, movies and clothing. It is where the 10 certifications came from.</p></li>
+<li class="d4"><h3 class="mk">People first</h3><p>People first, then the data, then the agent. That order comes from my faith and my love for people. I sell as a team, the way my Salesforce leaders and Amazon’s Leadership Principles taught me.</p></li>
+</ul>
+</section>
+
+<div class="closer">
+<p class="kick mk">That is what you get.</p>
+<p class="cta"><a class="stkr big" href="https://calendly.com/davidsokolan/30min" target="_blank" rel="noopener">Set up a call</a><a class="stkr" href="David_Sokolan_Resume.pdf" download="David_Sokolan_Resume.pdf">Resume</a><a class="stkr" href="https://www.linkedin.com/in/david-sokolan" target="_blank" rel="noopener">LinkedIn</a></p>
+</div>
+<p class="labd"><a class="labgate up" href="backroom.html" aria-label="Enter the lab: the agent being built"><span class="lg-w" aria-hidden="true"><b>Enter the lab</b></span><span class="lg-l" aria-hidden="true"><b>Enter the lab</b></span><i class="lg-s" aria-hidden="true"></i><em class="lwarn" aria-hidden="true"><b>Warning</b><i class="l1">You are about to leave the whiteboard.</i><i class="l2">Past this door the marker stops and the agent starts.</i></em></a><span>Optional: the lab, where the agent gets built.</span></p>
 <p class="sig">David Sokolan, Seattle area</p>
 </main>
 </div>
@@ -1611,6 +1747,7 @@ h3.ctr.chk,.wft{font-size:32.3px}
   var po=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ps.classList.add('go');po.disconnect()}})},{threshold:.18});po.observe(ps)}
  var tl=document.querySelector('.stops');
  if(tl){[].forEach.call(tl.children,function(li,i){li.style.setProperty('--i',i)});tl.classList.add('anim');
+  var hw=function(){[].forEach.call(tl.children,function(li){var d=li.querySelector('.dot');if(d&&d.offsetWidth)li.style.setProperty('--hw',(d.offsetWidth/2+7)+'px')})};hw();window.addEventListener('resize',hw);window.addEventListener('load',hw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hw);
   var to=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){tl.classList.add('go')},tl.closest('.hero')&&document.documentElement.classList.contains('wri')?2700:0);to.disconnect()}})},{threshold:.3});to.observe(tl)}
 })();
 </script>
@@ -1844,7 +1981,7 @@ h3.ctr.chk,.wft{font-size:32.3px}
   tl.addEventListener('mouseenter',stop);tl.addEventListener('focusin',stop);
   return 1;
  }
- if(tl&&'MutationObserver' in window){var mo=new MutationObserver(function(){if(tl.classList.contains('go')){mo.disconnect();var ts=parseFloat(getComputedStyle(tl).getPropertyValue('--ts'))||.64,ex=ts>=2?tlTour(ts):0;setTimeout(function(){tl.classList.remove('anim');tl.classList.add('tsr');tlArm()},Math.max(6200,(tl.children.length*ts+.5+ex)*1000))}});mo.observe(tl,{attributes:true,attributeFilter:['class']})}
+ if(tl&&'MutationObserver' in window){var mo=new MutationObserver(function(){if(tl.classList.contains('go')){mo.disconnect();var ts=parseFloat(getComputedStyle(tl).getPropertyValue('--ts'))||.64,ex=ts>=2?tlTour(ts):0;setTimeout(function(){tl.classList.remove('anim');tl.classList.add('tsr')},Math.max(6200,(tl.children.length*ts+.5+ex)*1000))}});mo.observe(tl,{attributes:true,attributeFilter:['class']})}
  }catch(err){H.classList.remove('wri')}
 })();
 </script>
