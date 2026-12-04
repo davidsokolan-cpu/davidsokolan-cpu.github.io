@@ -47,9 +47,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .holo .live{position:absolute;inset:0;clip-path:inset(calc(100% - var(--p)) 0 0 0);filter:drop-shadow(0 0 9px rgba(80,155,255,.7)) drop-shadow(0 0 24px rgba(70,140,255,.4))}
 .online .holo .ghost{opacity:0}
 .holo::before{content:"";position:absolute;left:27%;top:4%;width:42%;height:82%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,150,255,.34),rgba(90,165,255,.16) 55%,rgba(110,175,255,0) 100%);filter:blur(10px);pointer-events:none}
+.parts{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;clip-path:inset(calc(100% - var(--p)) -10% -10% -10%);opacity:.8;transition:opacity .6s;filter:drop-shadow(0 0 3px rgba(60,150,255,.85))}
+.online .parts{opacity:1}
+.parts .wires path{fill:none;stroke:#3b8cff;stroke-width:1.2;opacity:.42}
+.parts .pt path,.parts .pt rect,.parts .pt .ring{fill:rgba(110,185,255,.2);stroke:#2f7dff;stroke-width:1.6}
+.parts .pt .fine,.parts .pt .arc{fill:none}
+.parts .pt .core{fill:#eaf6ff;stroke:#2f7dff;stroke-width:1.1}
+.parts .pt-heart .beat{fill:rgba(70,160,255,.55);transform-box:fill-box;transform-origin:center;animation:pbeat 1.5s ease-in-out infinite}
+.parts .pt-heart .ring{fill:none;opacity:.6;transform-box:fill-box;transform-origin:center;animation:pring 1.5s ease-out infinite}
+.parts .bob{animation:pbob 5.2s ease-in-out infinite}
+.parts .sigs path{fill:none;stroke-linecap:round;stroke-dasharray:13 87;stroke-dashoffset:100;animation:psig 2.6s linear infinite}
+.parts .sg{stroke:#2f8bff;stroke-width:6;opacity:.45}.parts .sc{stroke:#eaf7ff;stroke-width:2}
+.parts .s1{animation-duration:2.1s!important;stroke-dasharray:6 44!important}.parts .s2{animation-duration:2.8s!important}.parts .s3{animation-duration:3.4s!important}.parts .s4{animation-duration:1.5s!important;stroke-dasharray:30 70!important}
+.parts .r{animation-direction:reverse!important}.parts .d1{animation-delay:-1.1s!important}.parts .d2{animation-delay:-2s!important}
+.parts.hot-brain .pt-brain path,.parts.hot-ears .pt-ears path,.parts.hot-heart .pt-heart .beat,.parts.hot-spine .pt-spine rect,.parts.hot-hands .pt-hands .ring{stroke:#fff;stroke-width:2.4;fill:rgba(120,200,255,.6)}
+.room.narrow .parts{filter:drop-shadow(0 0 1.5px rgba(60,150,255,.9))}.room.narrow .parts .fine{display:none}
+@keyframes psig{to{stroke-dashoffset:0}}@keyframes pbob{50%{transform:translateY(-1.6px)}}
+@keyframes pbeat{0%,100%{transform:scale(1)}18%{transform:scale(1.22)}36%{transform:scale(1)}}@keyframes pring{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.5);opacity:0}}
 .kload{position:absolute;left:68.5%;top:4.5%;width:14.6cqw;padding:.76cqw .94cqw .9cqw 1.2cqw;border-radius:.7cqw;white-space:nowrap;font-family:var(--display);color:#15181e;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,242,255,.78));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1.5px solid #3b82f6;box-shadow:inset 4px 0 0 #3b82f6,0 0 0 3px rgba(59,130,246,.14),0 0 26px rgba(70,150,255,.5),0 12px 26px -14px rgba(40,60,100,.55);pointer-events:none}
-.kload::before{content:"";position:absolute;right:100%;top:62%;width:7.6cqw;height:2px;margin-top:-1px;background:linear-gradient(90deg,rgba(59,130,246,0),#3b82f6 55%)}
-.kload::after{content:"";position:absolute;right:calc(100% + 7.6cqw - 4px);top:62%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.25),0 0 10px #60a5fa}
+.kload::before{content:"";position:absolute;right:100%;top:62%;width:5.7cqw;height:2px;margin-top:-1px;background:linear-gradient(90deg,rgba(59,130,246,0),#3b82f6 55%)}
+.kload::after{content:"";position:absolute;right:calc(100% + 5.7cqw - 4px);top:62%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.25),0 0 10px #60a5fa}
 .kload b{display:block;font-weight:400;font-size:max(9px,.94cqw);letter-spacing:.07em;line-height:1.2}
 .kload span{display:flex;justify-content:space-between;align-items:baseline;gap:1.2cqw;margin-top:.38cqw;font-size:max(8px,.88cqw);letter-spacing:.1em;color:#1d4ed8}
 .kload i,.kload u{font-style:normal;text-decoration:none}
@@ -169,8 +186,9 @@ svg.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;a
       <div class="lab"></div>
       <video class="typing" src="assets/typing.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
       <div class="holo" id="holo">
-        <img class="ghost" src="assets/her.webp?v=11" alt="" width="860" height="663">
-        <img class="live" src="assets/her.webp?v=11" alt="Agent Trajectory, an AI agent in a glowing blue hologram suit, floating above the centre of the lab as she is built" width="860" height="663">
+        <img class="ghost" src="assets/her.webp?v=12" alt="" width="860" height="663">
+        <img class="live" src="assets/her.webp?v=12" alt="Agent Trajectory, an AI agent shown as a glowing hologram, floating above the centre of the lab as she is built" width="860" height="663">
+        <svg class="parts" id="parts" viewBox="0 0 860 663" aria-hidden="true" focusable="false"><g class="wires"><path d="M413 80C430 82 443 95 447 111"/><path d="M447 111C446 130 429 147 411 163"/><path d="M411 163C410.5 220 409.5 280 409 336"/><path d="M410 197L420 212"/><path d="M410 181L455 180L509 244L603 203"/><path d="M410 181L364 186L338 270L299 357"/><path d="M409 336L386 339L392 440L404 516"/><path d="M409 336L432 339L430 440L416 516"/></g><g class="pt pt-spine"><rect x="406.5" y="167.9" width="8.9" height="6.2" rx="2"/><rect x="406.1" y="181.2" width="9.4" height="6.2" rx="2"/><rect x="405.8" y="194.6" width="9.8" height="6.2" rx="2"/><rect x="405.4" y="207.9" width="10.3" height="6.2" rx="2"/><rect x="405.0" y="221.2" width="10.7" height="6.2" rx="2"/><rect x="404.6" y="234.6" width="11.2" height="6.2" rx="2"/><rect x="404.6" y="247.9" width="10.7" height="6.2" rx="2"/><rect x="404.7" y="261.2" width="10.3" height="6.2" rx="2"/><rect x="404.8" y="274.6" width="9.8" height="6.2" rx="2"/><rect x="404.8" y="287.9" width="9.4" height="6.2" rx="2"/><rect x="404.9" y="301.2" width="8.9" height="6.2" rx="2"/><rect x="404.9" y="314.6" width="8.5" height="6.2" rx="2"/><rect x="405.0" y="327.9" width="8.0" height="6.2" rx="2"/></g><g class="pt pt-brain" transform="translate(413 73)"><g class="bob" style="animation-delay:-0.0s"><path d="M-13 3C-17-2-12-9-6-8C-3-12 5-12 8-8C14-9 17-2 13 3C15 8 9 11 5 8C2 11-4 11-6 8C-10 11-16 8-13 3Z"/><path class="fine" d="M0-10C-2-4 2 2 0 9M-9-2C-6-4-4-1-5 3M8-3C5-4 4 0 6 3"/></g></g><g class="pt pt-ears" transform="translate(447 111)"><g class="bob" style="animation-delay:-1.3s"><path class="arc" d="M1-4A5 5 0 0 1 1 4M5-7.5A9 9 0 0 1 5 7.5M9-11A13 13 0 0 1 9 11"/><circle class="core" r="1.8"/></g></g><g class="pt pt-heart" transform="translate(420 212)"><g class="bob" style="animation-delay:-2.6s"><circle class="ring" r="11"/><path class="beat" d="M0 6.5C-11-1-6-10 0-4C6-10 11-1 0 6.5Z"/></g></g><g class="pt pt-hands" transform="translate(603 203)"><g class="bob" style="animation-delay:-3.9s"><circle class="ring" r="7"/><circle class="core" r="2"/></g></g><g class="pt pt-hands" transform="translate(299 357)"><g class="bob" style="animation-delay:-5.2s"><circle class="ring" r="7"/><circle class="core" r="2"/></g></g><g class="pt pt-joint" transform="translate(455 180)"><g class="bob" style="animation-delay:-0.0s"><circle class="ring" r="4.6"/><circle class="core" r="1.6"/></g></g><g class="pt pt-joint" transform="translate(364 186)"><g class="bob" style="animation-delay:-1.3s"><circle class="ring" r="4.6"/><circle class="core" r="1.6"/></g></g><g class="pt pt-joint" transform="translate(509 244)"><g class="bob" style="animation-delay:-2.6s"><circle class="ring" r="4.6"/><circle class="core" r="1.6"/></g></g><g class="pt pt-joint" transform="translate(338 270)"><g class="bob" style="animation-delay:-3.9s"><circle class="ring" r="4.6"/><circle class="core" r="1.6"/></g></g><g class="pt pt-joint" transform="translate(386 339)"><g class="bob" style="animation-delay:-5.2s"><circle class="ring" r="4.6"/><circle class="core" r="1.6"/></g></g><g class="pt pt-joint" transform="translate(432 339)"><g class="bob" style="animation-delay:-6.5s"><circle class="ring" r="4.6"/><circle class="core" r="1.6"/></g></g><g class="pt pt-joint" transform="translate(392 440)"><g class="bob" style="animation-delay:-7.8s"><circle class="ring" r="4.6"/><circle class="core" r="1.6"/></g></g><g class="pt pt-joint" transform="translate(430 440)"><g class="bob" style="animation-delay:-9.1s"><circle class="ring" r="4.6"/><circle class="core" r="1.6"/></g></g><g class="sigs"><path class="sg s2" pathLength="100" d="M413 80C430 82 443 95 447 111"/><path class="sc s2" pathLength="100" d="M413 80C430 82 443 95 447 111"/><path class="sg s3 r" pathLength="100" d="M447 111C446 130 429 147 411 163"/><path class="sc s3 r" pathLength="100" d="M447 111C446 130 429 147 411 163"/><path class="sg s1" pathLength="100" d="M411 163C410.5 220 409.5 280 409 336"/><path class="sc s1" pathLength="100" d="M411 163C410.5 220 409.5 280 409 336"/><path class="sg s4" pathLength="100" d="M410 197L420 212"/><path class="sc s4" pathLength="100" d="M410 197L420 212"/><path class="sg s2 d1" pathLength="100" d="M410 181L455 180L509 244L603 203"/><path class="sc s2 d1" pathLength="100" d="M410 181L455 180L509 244L603 203"/><path class="sg s3 d2" pathLength="100" d="M410 181L364 186L338 270L299 357"/><path class="sc s3 d2" pathLength="100" d="M410 181L364 186L338 270L299 357"/><path class="sg s2 r d2" pathLength="100" d="M409 336L386 339L392 440L404 516"/><path class="sc s2 r d2" pathLength="100" d="M409 336L386 339L392 440L404 516"/><path class="sg s3 d1" pathLength="100" d="M409 336L432 339L430 440L416 516"/><path class="sc s3 d1" pathLength="100" d="M409 336L432 339L430 440L416 516"/></g></svg>
         <div class="kload" aria-hidden="true"><b>Agent Trajectory</b><span><i id="kstate">Loading</i><u id="kpct">0%</u></span><em></em></div>
       </div>
       <img class="sketch" src="assets/sketch.svg" alt="">
@@ -248,7 +266,7 @@ h3.sub{margin-top:24px;font-family:var(--display);font-weight:400;font-size:13.5
       seen={},hot={},openKey=null,lastBtn=null,AR=1600/893,
       KEYS=['brain','spine','hands','heart','ears'],
       /* where each beam lands on her, as a fraction of her image */
-      AT={brain:[.49,.125],ears:[.516,.155],heart:[.49,.275],spine:[.496,.38],hands:[.612,.292]},
+      AT={brain:[.48,.11],ears:[.52,.167],heart:[.488,.32],spine:[.476,.404],hands:[.701,.306]},
       still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   /* the lab is always shown whole, wide; on a phone it becomes a band that keeps the agent and the builder in view */
   function fit(){
@@ -303,7 +321,8 @@ h3.sub{margin-top:24px;font-family:var(--display);font-weight:400;font-size:13.5
   }
   function loop(now){frame(now);requestAnimationFrame(loop);}
   if(!still)requestAnimationFrame(loop);
-  function light(k,on){hot[k]=on;G[k].g.setAttribute('class',(on||openKey===k)?'hot':'');}
+  var parts=document.getElementById('parts');
+  function light(k,on){hot[k]=on;G[k].g.setAttribute('class',(on||openKey===k)?'hot':'');if(parts)parts.classList.toggle('hot-'+k,!!(on||openKey===k));}
   /* she builds out over about ten seconds on the page, or faster as each point is lit */
   var t0=performance.now(),p=0,kst=document.getElementById('kstate'),kpc=document.getElementById('kpct');
   function mark(k,btn){if(seen[k])return;seen[k]=1;if(btn)btn.classList.add('done');}
