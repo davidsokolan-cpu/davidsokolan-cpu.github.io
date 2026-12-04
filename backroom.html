@@ -47,17 +47,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .holo .live{position:absolute;inset:0;clip-path:inset(calc(100% - var(--p)) 0 0 0);filter:drop-shadow(0 0 9px rgba(80,155,255,.7)) drop-shadow(0 0 24px rgba(70,140,255,.4))}
 .online .holo .ghost{opacity:0}
 .holo::before{content:"";position:absolute;left:27%;top:4%;width:42%;height:82%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,150,255,.34),rgba(90,165,255,.16) 55%,rgba(110,175,255,0) 100%);filter:blur(10px);pointer-events:none}
-.kload{position:absolute;left:67.5%;top:1%;min-width:21cqw;padding:.75cqw 1cqw .85cqw 1.15cqw;border-radius:.7cqw;white-space:nowrap;font-family:var(--display);color:#22252b;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(236,244,255,.5));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.95);box-shadow:inset 3px 0 0 #3b82f6,0 0 18px rgba(70,150,255,.35),0 10px 24px -14px rgba(40,60,100,.5);pointer-events:none}
-.kload b{display:block;font-weight:400;font-size:max(8.5px,.98cqw);letter-spacing:.08em;line-height:1.2}
-.kload span{display:flex;justify-content:space-between;align-items:baseline;gap:1.2cqw;margin-top:.3cqw;font-size:max(7.5px,.8cqw);letter-spacing:.1em;color:#2563eb}
+.kload{position:absolute;left:68.5%;top:3%;width:17.2cqw;padding:.9cqw 1.1cqw 1.05cqw 1.4cqw;border-radius:.8cqw;white-space:nowrap;font-family:var(--display);color:#15181e;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,242,255,.78));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1.5px solid #3b82f6;box-shadow:inset 4px 0 0 #3b82f6,0 0 0 3px rgba(59,130,246,.14),0 0 26px rgba(70,150,255,.5),0 12px 26px -14px rgba(40,60,100,.55);pointer-events:none}
+.kload::before{content:"";position:absolute;right:100%;top:62%;width:7.6cqw;height:2px;margin-top:-1px;background:linear-gradient(90deg,rgba(59,130,246,0),#3b82f6 55%)}
+.kload::after{content:"";position:absolute;right:calc(100% + 7.6cqw - 4px);top:62%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.25),0 0 10px #60a5fa}
+.kload b{display:block;font-weight:400;font-size:max(11px,1.26cqw);letter-spacing:.07em;line-height:1.2}
+.kload span{display:flex;justify-content:space-between;align-items:baseline;gap:1.2cqw;margin-top:.45cqw;font-size:max(9.5px,1.04cqw);letter-spacing:.1em;color:#1d4ed8}
 .kload i,.kload u{font-style:normal;text-decoration:none}
 .kload i::after{content:"...";display:inline-block;width:1.6em;overflow:hidden;vertical-align:bottom;animation:kdots 1.4s steps(4,end) infinite}
-.kload em{display:block;position:relative;height:max(2px,.24cqw);margin-top:.5cqw;border-radius:9px;background:rgba(59,130,246,.2);overflow:hidden}
-.kload em::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:9px;background:#3b82f6;box-shadow:0 0 6px #60a5fa}
+.kload em{display:block;position:relative;height:max(4px,.36cqw);margin-top:.65cqw;border-radius:9px;background:rgba(59,130,246,.22);overflow:hidden}
+.kload em::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);border-radius:9px;background:#3b82f6;box-shadow:0 0 8px #60a5fa}
 @keyframes kdots{from{width:0}to{width:1.6em}}
 .online .kload span{color:#15803d}.online .kload i::after{content:none}.online .kload u{display:none}
-.online .kload em::after{background:#22c55e;box-shadow:0 0 6px #4ade80}
-.room.narrow .kload{min-width:0;padding:4px 7px 5px 8px;border-radius:5px;left:66%}.room.narrow .kload span{gap:8px;margin-top:2px}.room.narrow .kload em{margin-top:3px}
+.online .kload em::after{background:#22c55e;box-shadow:0 0 8px #4ade80}
+.room.narrow .kload{width:auto;min-width:132px;left:69%;top:4%;padding:6px 9px 7px 11px;border-radius:6px}.room.narrow .kload span{gap:8px;margin-top:3px}.room.narrow .kload em{margin-top:4px}
+.room.narrow .kload::before{width:26px}.room.narrow .kload::after{right:calc(100% + 22px);width:6px;height:6px;margin-top:-3px}
 @media (prefers-reduced-motion:reduce){.kload i::after{animation:none;width:1.6em}}
 .typing{left:73.75%;top:42.665%;width:26.25%;height:57.335%;object-fit:fill;animation:real 3s both;-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%);mask-image:linear-gradient(90deg,#0000,#000 7%)}
 .sketch{inset:0;width:100%;height:100%;opacity:0;animation:pencil 3s both}
@@ -166,8 +169,8 @@ svg.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;a
       <div class="lab"></div>
       <video class="typing" src="assets/typing.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
       <div class="holo" id="holo">
-        <img class="ghost" src="assets/her.webp?v=3" alt="" width="860" height="663">
-        <img class="live" src="assets/her.webp?v=3" alt="Agent Krotona, an AI agent in a white robotic suit, floating above the centre of the lab as she is built" width="860" height="663">
+        <img class="ghost" src="assets/her.webp?v=4" alt="" width="860" height="663">
+        <img class="live" src="assets/her.webp?v=4" alt="Agent Krotona, an AI agent in a white robotic suit, floating above the centre of the lab as she is built" width="860" height="663">
         <div class="kload" aria-hidden="true"><b>Agent Krotona</b><span><i id="kstate">Loading</i><u id="kpct">0%</u></span><em></em></div>
       </div>
       <img class="sketch" src="assets/sketch.svg" alt="">
@@ -311,7 +314,7 @@ h3.sub{margin-top:24px;font-family:var(--display);font-weight:400;font-size:13.5
     document.documentElement.style.setProperty('--p',(p*100).toFixed(1)+'%');
     var done=p>=.999;room.classList.toggle('online',done);
     status.textContent=done?'online':'developing '+Math.round(p*100)+'%';
-    if(kst){kst.textContent=done?'Online':'Loading';kpc.textContent=Math.round(p*100)+'%';}
+    if(kst){kst.textContent=done?'Loading complete':'Loading';kpc.textContent=Math.round(p*100)+'%';}
     if(!done)requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
