@@ -91,24 +91,31 @@ svg.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;a
 .beams .core{stroke:#fff;stroke-width:1.1;opacity:.7;stroke-linecap:round;transition:opacity .35s,stroke-width .35s}
 .beams .dot{fill:#fff;opacity:.85}
 .beams .halo{fill:#fff;opacity:.22;transition:opacity .35s}
-.beams g.hot .glow{opacity:.5;stroke-width:9}
-.beams g.hot .core{opacity:1;stroke-width:1.8}
+.beams g.hot .glow{opacity:.42;stroke-width:7;transition-delay:.42s}
+.beams g.hot .core{opacity:1;stroke-width:1.7;transition-delay:.42s}
 .beams g.hot .halo{opacity:.7}
 .marks{animation:note .8s 3s both;transition:opacity .4s}
 .open .marks .lb,.open .marks .orb,.open .marks .wb,.open svg.beams{opacity:.25}
 /* the orb agents: sprites that drift and turn their lens toward the part they are building */
 .orb{position:absolute;left:0;top:0;width:4.7cqw;height:4.7cqw;margin:-2.35cqw 0 0 -2.35cqw;pointer-events:none;will-change:transform;filter:drop-shadow(0 .5cqw .7cqw rgba(70,80,100,.22))}
 .lb{position:absolute;display:grid;gap:.25cqw;text-align:left;white-space:nowrap;text-shadow:0 0 8px #fff,0 0 3px #fff,0 0 16px #fff}
-.lb b{font-family:var(--display);font-weight:400;font-size:clamp(15px,1.72cqw,34px);letter-spacing:.01em;line-height:1.15}
-.lb span{font-size:clamp(12.5px,1.03cqw,20px);color:#34363c;line-height:1.25}
-.lb::after{content:"";height:1.5px;width:2.6cqw;background:#8b929c;transition:width .3s,background .3s}
-.lb:hover::after,.lb:focus-visible::after,.lb.done::after{width:100%}
-.lb.done::after{background:var(--ink)}
+.lb b{font-family:var(--display);font-weight:400;font-size:clamp(13px,1.36cqw,27px);letter-spacing:.012em;line-height:1.15;-webkit-text-stroke:.024em currentColor}
+.lb span{font-size:clamp(11.5px,.9cqw,17.5px);font-weight:560;color:#2d2f35;line-height:1.25}
+/* the part each note stands for floats above its wording */
+.lb .org{position:absolute;left:0;bottom:calc(100% + .55cqw);height:4.3cqw;width:auto;pointer-events:none;filter:drop-shadow(0 .45cqw .6cqw rgba(60,70,92,.26)) drop-shadow(0 0 .55cqw rgba(120,180,255,.4));animation:orgf 6.4s ease-in-out infinite;transition:filter .3s}
+.lb.r .org{left:auto;right:0}
+.lb-hands .org{height:3.5cqw}.lb-ears .org{height:3.9cqw;left:1.4cqw}.lb-spine .org{height:4.8cqw}
+.lb-spine .org{animation-delay:-1.3s}.lb-hands .org{animation-delay:-2.6s}.lb-heart .org{animation-delay:-3.9s}.lb-ears .org{animation-delay:-5.1s}
+.lb:hover .org,.lb:focus-visible .org{filter:drop-shadow(0 .45cqw .6cqw rgba(60,70,92,.26)) drop-shadow(0 0 .8cqw rgba(90,165,255,.95)) brightness(1.06)}
+@keyframes orgf{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-.55cqw) rotate(1.6deg)}}
+.narrow .lb .org{display:none}
+canvas.rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .4s}
+.open canvas.rain{opacity:.25}
 .lb.r{text-align:right;justify-items:end}
-.lb-brain{left:3.6%;top:12.5%}
+.lb-brain{left:3.6%;top:max(19.5%,calc(50% - 50vh + 4.3cqw + 82px))}
 .lb-hands{left:18.6%;top:64.6%}
 .lb-ears{left:32%;top:83.4%}
-.lb-spine{right:3.4%;top:17.5%}
+.lb-spine{right:3.4%;top:max(21%,calc(50% - 50vh + 4.8cqw + 30px))}
 .lb-heart{right:18.8%;top:61.4%}
 .lb-heart span{white-space:normal;max-width:17cqw}
 /* the whiteboard in the lab: the way back to the main page */
@@ -130,8 +137,7 @@ svg.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;a
 /* phone: the lab sits in a band; the five notes and their orbs sit above and below it */
 .narrow .orb{width:38px;height:38px;margin:-19px 0 0 -19px;filter:drop-shadow(0 3px 4px rgba(70,80,100,.22))}
 .narrow .lb{white-space:normal;max-width:44vw;gap:1.5px}
-.narrow .lb b{font-size:16.5px}.narrow .lb span{font-size:12.5px;max-width:none}
-.narrow .lb::after{width:15px}
+.narrow .lb b{font-size:14.5px}.narrow .lb span{font-size:11.5px;max-width:none}
 .narrow .lb-brain{left:calc(var(--sl,0px) + 12px);top:auto;bottom:calc(100% + 44px)}
 .narrow .lb-spine{right:calc(var(--sr,0px) + 12px);top:auto;bottom:calc(100% + 44px)}
 .narrow .lb-hands{left:calc(var(--sl,0px) + 12px);top:calc(100% + 44px)}
@@ -193,9 +199,10 @@ svg.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;a
       </div>
       <img class="sketch" src="assets/sketch.svg" alt="">
     </div>
-    <div class="marks"><a class="wb" href="./" aria-label="Back to the board, the main page"><span class="cap">Back to the board</span><span class="face"><span class="in"><span class="h">Agents only work where the data is ready.</span><span class="u"></span><span class="n">Find it <i>→</i> Build it <i>→</i> <u>Check it</u></span><span class="n">My first 90 days</span></span></span><span class="tray"></span><span class="legs"></span></a><img class="orb orb-brain" src="assets/orb.png" alt=""><button class="lb lb-brain" data-open="brain"><b>What I studied</b><span>Brain: 10 certifications</span></button><img class="orb orb-spine" src="assets/orb.png" alt=""><button class="lb lb-spine r" data-open="spine"><b>How I got here</b><span>Spine: find the angle, stay curious, act</span></button><img class="orb orb-hands" src="assets/orb.png" alt=""><button class="lb lb-hands" data-open="hands"><b>What I built</b><span>Hands: 11 demos, one story</span></button><img class="orb orb-heart" src="assets/orb.png" alt=""><button class="lb lb-heart r" data-open="heart"><b>Team selling</b><span>Heart: instilled by my previous Salesforce leadership and Amazon’s Leadership Principles</span></button><img class="orb orb-ears" src="assets/orb.png" alt=""><button class="lb lb-ears" data-open="ears"><b>Where I listened</b><span>Ears: re:Invent, Dreamforce, Connections, Tokyo</span></button></div>
+    <div class="marks"><a class="wb" href="./" aria-label="Back to the board, the main page"><span class="cap">Back to the board</span><span class="face"><span class="in"><span class="h">Agents only work where the data is ready.</span><span class="u"></span><span class="n">Find it <i>→</i> Build it <i>→</i> <u>Check it</u></span><span class="n">My first 90 days</span></span></span><span class="tray"></span><span class="legs"></span></a><img class="orb orb-brain" src="assets/orb.png" alt=""><button class="lb lb-brain" data-open="brain"><img class="org" src="assets/part-brain.webp" alt="" width="225" height="230"><b>What I studied</b><span>Brain: 10 certifications</span></button><img class="orb orb-spine" src="assets/orb.png" alt=""><button class="lb lb-spine r" data-open="spine"><img class="org" src="assets/part-spine.webp" alt="" width="163" height="230"><b>How I got here</b><span>Spine: find the angle, stay curious, act</span></button><img class="orb orb-hands" src="assets/orb.png" alt=""><button class="lb lb-hands" data-open="hands"><img class="org" src="assets/part-hands.webp" alt="" width="286" height="170"><b>What I built</b><span>Hands: 11 demos, one story</span></button><img class="orb orb-heart" src="assets/orb.png" alt=""><button class="lb lb-heart r" data-open="heart"><img class="org" src="assets/part-heart.webp" alt="" width="241" height="230"><b>Team selling</b><span>Heart: instilled by my previous Salesforce leadership and Amazon’s Leadership Principles</span></button><img class="orb orb-ears" src="assets/orb.png" alt=""><button class="lb lb-ears" data-open="ears"><img class="org" src="assets/part-ears.webp" alt="" width="286" height="230"><b>Where I listened</b><span>Ears: re:Invent, Dreamforce, Connections, Tokyo</span></button></div>
   </div>
   <svg class="beams" id="beams" aria-hidden="true"></svg>
+  <canvas class="rain" id="rain" aria-hidden="true"></canvas>
   <span class="who">David Sokolan</span>
   <p class="status" id="status" aria-live="polite">developing 0%</p>
   <div class="vision" tabindex="0" onclick="this.classList.toggle('on')" onmouseleave="this.classList.remove('on')" onblur="this.classList.remove('on')"><b>People first. Then the data. <br class="vbr">Then the agent.</b><span class="vs">That order comes from my faith and my love for people. I want every person I meet, and every room I walk into, to be better for it. <i class="vq">Where that comes from <u>+</u></i></span><div class="vmore"><p>I grew up in a big family with five brothers and sisters. That is where I learned how different people are, and how much each one brings.</p><p>The biggest thing I have taken from every company is the people. Colleagues, peers and customers built me, and instilled in me what no certification, training or number hit could ever teach.</p><p>So people come first. When a business runs well, its people get time back for their families, for what they love, for creating, and for their community.</p></div></div>
@@ -295,13 +302,14 @@ h3.sub{margin-top:24px;font-family:var(--display);font-weight:400;font-size:13.5
   }
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
   /* where each orb agent hovers, as a fraction of the lab (wide) or of the band (phone) */
-  var POS={wide:{brain:[.23,.275],hands:[.207,.565],ears:[.284,.862],spine:[.765,.331],heart:[.753,.545]},
+  var POS={wide:{brain:[.23,.3],hands:[.305,.585],ears:[.284,.872],spine:[.765,.345],heart:[.7,.555]},
            narrow:{brain:[.365,-.09],spine:[.935,-.09],hands:[.365,1.06],heart:[.935,1.06],ears:[.385,1.585]}},
       orbs={},G={},geo=null,NPOS;
   KEYS.forEach(function(k,i){orbs[k]=document.querySelector('.orb-'+k);
     var g=el('g',{},beams);G[k]={g:g,glow:el('line',{'class':'glow'},g),core:el('line',{'class':'core'},g),halo:el('circle',{'class':'halo',r:9},g),dot:el('circle',{'class':'dot',r:2.4},g),ph:i*1.3};});
   function draw(){
     var sr=scene.getBoundingClientRect(),hr=holo.getBoundingClientRect(),narrow=room.classList.contains('narrow');
+    sizeRain();
     geo={sx:sr.left,sy:sr.top,sw:sr.width,sh:sr.height,hx:hr.left,hy:hr.top,hw:hr.width,hh:hr.height,pos:narrow?(NPOS||POS.narrow):POS.wide,r:narrow?19:sr.width*.0235};
     frame(performance.now());
   }
@@ -312,17 +320,51 @@ h3.sub{margin-top:24px;font-family:var(--display);font-weight:400;font-size:13.5
           cx=geo.sw*b[0]+amp*Math.sin(t*.55+o.ph),cy=geo.sh*b[1]+amp*1.5*Math.sin(t*.8+o.ph*1.7),
           tx=geo.hx+AT[k][0]*geo.hw-geo.sx,ty=geo.hy+AT[k][1]*geo.hh-geo.sy,a=Math.atan2(ty-cy,tx-cx),
           lx=cx+geo.r*.6*Math.cos(a),ly=cy+geo.r*.6*Math.sin(a);
+      o.cx=cx;o.cy=cy;
       orbs[k].style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px) rotate('+(a*180/Math.PI-161).toFixed(1)+'deg)';
       var x1=geo.sx+lx,y1=geo.sy+ly,x2=geo.sx+tx,y2=geo.sy+ty;
       [o.glow,o.core].forEach(function(l){l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);});
       o.halo.setAttribute('cx',x2);o.halo.setAttribute('cy',y2);o.dot.setAttribute('cx',x2);o.dot.setAttribute('cy',y2);
       o.halo.setAttribute('r',(8+(still?0:2.5*Math.sin(t*2.2+o.ph))).toFixed(1));
     });
+    rainFrame(t);
+  }
+  /* hovering a note sends a stream of small white characters from its wording to its orb, like a trigger being passed on */
+  var rain=document.getElementById('rain'),rc=rain&&rain.getContext?rain.getContext('2d'):null,RT={},LBT={},rainOn=false,
+      GL='01<>[]{}=+*/#$%&@?!:;ΣΔλπµ§×÷≠ABCDEFKNRSTXYZabdefknrstxyz23456789'.split('');
+  KEYS.forEach(function(k){LBT[k]=document.querySelector('.lb-'+k);});
+  function sizeRain(){if(!rc)return;var d=Math.min(2,window.devicePixelRatio||1),w=Math.round(window.innerWidth*d),h=Math.round(window.innerHeight*d);if(rain.width===w&&rain.height===h)return;rain.width=w;rain.height=h;rc.setTransform(d,0,0,d,0,0);}
+  function h3(a,b,c){var x=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return x-Math.floor(x);}
+  sizeRain();
+  function rainFrame(t){
+    if(!rc||!geo)return;
+    if(!rainOn){var w=false;for(var q in RT)if(RT[q])w=true;if(!w)return;}
+    rc.clearRect(0,0,window.innerWidth,window.innerHeight);rainOn=false;
+    KEYS.forEach(function(k,ki){
+      var s=RT[k],el=LBT[k];if(!s||!el||G[k].cx==null)return;
+      var vis=s.t1?Math.max(0,1-(t-s.t1)/.4):1;if(vis<=0){RT[k]=null;return;}
+      rainOn=true;
+      var r=el.getBoundingClientRect(),ex=geo.sx+G[k].cx,ey=geo.sy+G[k].cy,age=t-s.t0,L=9,fs=Math.max(7.5,Math.min(11.5,geo.sw*.0066));
+      rc.font='700 '+fs.toFixed(1)+'px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';rc.textAlign='center';rc.textBaseline='middle';
+      rc.fillStyle='#fff';rc.shadowColor='rgba(24,104,255,.95)';rc.shadowBlur=fs*.62;
+      for(var i=0;i<L;i++){
+        var f=(i+.5)/L,sx=ey<r.top||ey>r.bottom?r.left+r.width*f:(ex<r.left?r.left-3:r.right+3),sy=ey<r.top?r.top-2:ey>r.bottom?r.bottom+2:r.top+r.height*f,dx=ex-sx,dy=ey-sy,len=Math.sqrt(dx*dx+dy*dy)||1,
+            n=Math.max(5,Math.round(len/(fs*1.45))),rate=(150+110*h3(ki,i,2))/len,front=Math.min(1,age*560/len),px=-dy/len,py=dx/len;
+        for(var j=0;j<n;j++){
+          var u=(j/n+t*rate+h3(ki,i,3))%1;if(u>front)continue;
+          var wob=Math.sin(u*9+i*1.7+t*2)*fs*.35*(1-u),a=Math.min(1,u*6)*Math.min(1,(1-u)*7)*(.5+.5*h3(ki*7+i,j,Math.floor(t*7+j*.37)))*vis;
+          if(a<.04)continue;
+          rc.globalAlpha=a;rc.fillText(GL[Math.floor(h3(i+ki*13,j,Math.floor(t*9+j*.61))*GL.length)],sx+dx*u+px*wob,sy+dy*u+py*wob);
+        }
+      }
+    });
+    rc.globalAlpha=1;rc.shadowBlur=0;
   }
   function loop(now){frame(now);requestAnimationFrame(loop);}
   if(!still)requestAnimationFrame(loop);
   var parts=document.getElementById('parts');
-  function light(k,on){hot[k]=on;G[k].g.setAttribute('class',(on||openKey===k)?'hot':'');if(parts)parts.classList.toggle('hot-'+k,!!(on||openKey===k));}
+  function light(k,on){hot[k]=on;G[k].g.setAttribute('class',(on||openKey===k)?'hot':'');if(parts)parts.classList.toggle('hot-'+k,!!(on||openKey===k));
+    var tn=performance.now()/1000;if(on&&!still){if(!RT[k]||RT[k].t1)RT[k]={t0:tn,t1:0};}else if(RT[k]&&!RT[k].t1)RT[k].t1=tn;}
   /* she builds out over about ten seconds on the page, or faster as each point is lit */
   var t0=performance.now(),p=0,kst=document.getElementById('kstate'),kpc=document.getElementById('kpct');
   function mark(k,btn){if(seen[k])return;seen[k]=1;if(btn)btn.classList.add('done');}
