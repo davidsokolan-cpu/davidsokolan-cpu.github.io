@@ -91,33 +91,39 @@ svg.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;a
 .beams .core{stroke:#fff;stroke-width:1.1;opacity:.7;stroke-linecap:round;transition:opacity .35s,stroke-width .35s}
 .beams .dot{fill:#fff;opacity:.85}
 .beams .halo{fill:#fff;opacity:.22;transition:opacity .35s}
-.beams g.hot .glow{opacity:.42;stroke-width:7;transition-delay:.42s}
-.beams g.hot .core{opacity:1;stroke-width:1.7;transition-delay:.42s}
+.beams g.hot .glow{opacity:.48;stroke-width:9;transition-delay:.42s}
+.beams g.hot .core{opacity:1;stroke-width:2.5;transition-delay:.42s}
 .beams g.hot .halo{opacity:.7}
 .marks{animation:note .8s 3s both;transition:opacity .4s}
 .open .marks .lb,.open .marks .orb,.open .marks .wb,.open svg.beams{opacity:.25}
 /* the orb agents: sprites that drift and turn their lens toward the part they are building */
 .orb{position:absolute;left:0;top:0;width:4.7cqw;height:4.7cqw;margin:-2.35cqw 0 0 -2.35cqw;pointer-events:none;will-change:transform;filter:drop-shadow(0 .5cqw .7cqw rgba(70,80,100,.22))}
-.lb{position:absolute;display:grid;gap:.25cqw;text-align:left;white-space:nowrap;text-shadow:0 0 8px #fff,0 0 3px #fff,0 0 16px #fff}
-.lb b{font-family:var(--display);font-weight:400;font-size:clamp(13px,1.36cqw,27px);letter-spacing:.012em;line-height:1.15;-webkit-text-stroke:.024em currentColor}
-.lb span{font-size:clamp(11.5px,.9cqw,17.5px);font-weight:560;color:#2d2f35;line-height:1.25}
+.lb{position:absolute;display:grid;gap:.16cqw;text-align:left;white-space:nowrap;padding:.58cqw .95cqw .66cqw 1.1cqw;border-radius:.65cqw;border:1.5px solid #3b82f6;background:linear-gradient(135deg,rgba(208,228,255,.9),rgba(150,190,255,.8));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 3px 0 0 #3b82f6,0 0 0 3px rgba(59,130,246,.13),0 0 22px rgba(70,150,255,.42),0 12px 24px -14px rgba(40,60,100,.5);text-shadow:0 0 3px #fff,0 0 2px #fff,0 0 5px rgba(255,255,255,.9);transition:box-shadow .3s,border-color .3s}
+.lb:hover,.lb:focus-visible{border-color:#2563eb;box-shadow:inset 3px 0 0 #2563eb,0 0 0 3px rgba(59,130,246,.22),0 0 30px rgba(70,150,255,.7),0 12px 24px -14px rgba(40,60,100,.5)}
+.lb b,.lb span{position:relative;z-index:1}
+.lb .mx{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;opacity:.9;transition:opacity .3s}
+.lb:hover .mx,.lb:focus-visible .mx{opacity:1}
+.lb .mx::before,.lb .mx::after{content:"";position:absolute;inset:0;background-repeat:repeat}
+.lb .mx::before{background-image:var(--mx1);background-size:150px 150px;animation:mxa 7s linear infinite}
+.lb .mx::after{background-image:var(--mx2);background-size:110px 110px;opacity:.8;animation:mxb 11s linear infinite}
+@keyframes mxa{to{background-position:0 150px}}@keyframes mxb{to{background-position:0 110px}}
+.lb b{font-family:var(--display);font-weight:400;font-size:clamp(12px,1.14cqw,23px);letter-spacing:.012em;line-height:1.15;color:#15181e;-webkit-text-stroke:.024em currentColor}
+.lb span{font-size:clamp(10.5px,.8cqw,15.5px);font-weight:600;color:#1f2937;line-height:1.25;white-space:normal;max-width:13cqw}
 /* the part each note stands for floats above its wording */
-.lb .org{position:absolute;left:0;bottom:calc(100% + .55cqw);height:4.3cqw;width:auto;pointer-events:none;filter:drop-shadow(0 .45cqw .6cqw rgba(60,70,92,.26)) drop-shadow(0 0 .55cqw rgba(120,180,255,.4));animation:orgf 6.4s ease-in-out infinite;transition:filter .3s}
+.lb .org{position:absolute;left:0;bottom:calc(100% + .5cqw);height:3.4cqw;width:auto;pointer-events:none;filter:drop-shadow(0 .45cqw .6cqw rgba(60,70,92,.26)) drop-shadow(0 0 .55cqw rgba(120,180,255,.4));animation:orgf 6.4s ease-in-out infinite;transition:filter .3s}
 .lb.r .org{left:auto;right:0}
-.lb-hands .org{height:3.5cqw}.lb-ears .org{height:3.9cqw;left:1.4cqw}.lb-spine .org{height:4.8cqw}
+.lb-hands .org{height:2.8cqw}.lb-ears .org{height:3.1cqw}.lb-spine .org{height:3.9cqw}
 .lb-spine .org{animation-delay:-1.3s}.lb-hands .org{animation-delay:-2.6s}.lb-heart .org{animation-delay:-3.9s}.lb-ears .org{animation-delay:-5.1s}
 .lb:hover .org,.lb:focus-visible .org{filter:drop-shadow(0 .45cqw .6cqw rgba(60,70,92,.26)) drop-shadow(0 0 .8cqw rgba(90,165,255,.95)) brightness(1.06)}
 @keyframes orgf{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-.55cqw) rotate(1.6deg)}}
 .narrow .lb .org{display:none}
 canvas.rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .4s}
 .open canvas.rain{opacity:.25}
-.lb.r{text-align:right;justify-items:end}
-.lb-brain{left:3.6%;top:max(19.5%,calc(50% - 50vh + 4.3cqw + 82px))}
-.lb-hands{left:18.6%;top:64.6%}
-.lb-ears{left:32%;top:83.4%}
-.lb-spine{right:3.4%;top:max(21%,calc(50% - 50vh + 4.8cqw + 30px))}
-.lb-heart{right:18.8%;top:61.4%}
-.lb-heart span{white-space:normal;max-width:17cqw}
+.lb-brain{left:15%;top:max(27.5%,calc(50% - 50vh + 3.4cqw + 70px))}
+.lb-hands{left:16.5%;top:57%}
+.lb-ears{left:33.5%;top:min(81.5%,calc(50% + 50vh - 6.4cqw))}
+.lb-spine{left:76%;top:35%}
+.lb-heart{left:66.5%;top:60%}
 /* the whiteboard in the lab: the way back to the main page */
 .wb{position:absolute;left:3.4%;top:45%;width:9.4%;text-decoration:none;color:var(--ink);transform:perspective(46cqw) rotateY(30deg) rotateZ(-.6deg);transform-origin:left center;transition:transform .25s}
 .wb .face,.wb .tray,.wb .legs{opacity:.8;filter:contrast(.88) brightness(1.04)}
@@ -136,8 +142,8 @@ canvas.rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .wb .legs{display:block;height:5.6cqw;margin:0 14%;border-left:.28cqw solid #c3c7cc;border-right:.28cqw solid #c3c7cc}
 /* phone: the lab sits in a band; the five notes and their orbs sit above and below it */
 .narrow .orb{width:38px;height:38px;margin:-19px 0 0 -19px;filter:drop-shadow(0 3px 4px rgba(70,80,100,.22))}
-.narrow .lb{white-space:normal;max-width:44vw;gap:1.5px}
-.narrow .lb b{font-size:14.5px}.narrow .lb span{font-size:11.5px;max-width:none}
+.narrow .lb{white-space:normal;max-width:44vw;gap:1.5px;padding:5px 8px 6px 10px;border-radius:7px}.narrow .lb-spine,.narrow .lb-heart{left:auto}
+.narrow .lb b{font-size:13.5px}.narrow .lb span{font-size:11px;max-width:none}
 .narrow .lb-brain{left:calc(var(--sl,0px) + 12px);top:auto;bottom:calc(100% + 44px)}
 .narrow .lb-spine{right:calc(var(--sr,0px) + 12px);top:auto;bottom:calc(100% + 44px)}
 .narrow .lb-hands{left:calc(var(--sl,0px) + 12px);top:calc(100% + 44px)}
@@ -199,7 +205,7 @@ canvas.rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
       </div>
       <img class="sketch" src="assets/sketch.svg" alt="">
     </div>
-    <div class="marks"><a class="wb" href="./" aria-label="Back to the board, the main page"><span class="cap">Back to the board</span><span class="face"><span class="in"><span class="h">Agents only work where the data is ready.</span><span class="u"></span><span class="n">Find it <i>→</i> Build it <i>→</i> <u>Check it</u></span><span class="n">My first 90 days</span></span></span><span class="tray"></span><span class="legs"></span></a><img class="orb orb-brain" src="assets/orb.png" alt=""><button class="lb lb-brain" data-open="brain"><img class="org" src="assets/part-brain.webp" alt="" width="225" height="230"><b>What I studied</b><span>Brain: 10 certifications</span></button><img class="orb orb-spine" src="assets/orb.png" alt=""><button class="lb lb-spine r" data-open="spine"><img class="org" src="assets/part-spine.webp" alt="" width="163" height="230"><b>How I got here</b><span>Spine: find the angle, stay curious, act</span></button><img class="orb orb-hands" src="assets/orb.png" alt=""><button class="lb lb-hands" data-open="hands"><img class="org" src="assets/part-hands.webp" alt="" width="286" height="170"><b>What I built</b><span>Hands: 11 demos, one story</span></button><img class="orb orb-heart" src="assets/orb.png" alt=""><button class="lb lb-heart r" data-open="heart"><img class="org" src="assets/part-heart.webp" alt="" width="241" height="230"><b>Team selling</b><span>Heart: instilled by my previous Salesforce leadership and Amazon’s Leadership Principles</span></button><img class="orb orb-ears" src="assets/orb.png" alt=""><button class="lb lb-ears" data-open="ears"><img class="org" src="assets/part-ears.webp" alt="" width="286" height="230"><b>Where I listened</b><span>Ears: re:Invent, Dreamforce, Connections, Tokyo</span></button></div>
+    <div class="marks"><a class="wb" href="./" aria-label="Back to the board, the main page"><span class="cap">Back to the board</span><span class="face"><span class="in"><span class="h">Agents only work where the data is ready.</span><span class="u"></span><span class="n">Find it <i>→</i> Build it <i>→</i> <u>Check it</u></span><span class="n">My first 90 days</span></span></span><span class="tray"></span><span class="legs"></span></a><img class="orb orb-brain" src="assets/orb.png" alt=""><button class="lb lb-brain" data-open="brain"><img class="org" src="assets/part-brain.webp" alt="" width="225" height="230"><i class="mx"></i><b>What I studied</b><span>Brain: 10 certifications</span></button><img class="orb orb-spine" src="assets/orb.png" alt=""><button class="lb lb-spine r" data-open="spine"><img class="org" src="assets/part-spine.webp" alt="" width="163" height="230"><i class="mx"></i><b>How I got here</b><span>Spine: find the angle, stay curious, act</span></button><img class="orb orb-hands" src="assets/orb.png" alt=""><button class="lb lb-hands" data-open="hands"><img class="org" src="assets/part-hands.webp" alt="" width="286" height="170"><i class="mx"></i><b>What I built</b><span>Hands: 11 demos, one story</span></button><img class="orb orb-heart" src="assets/orb.png" alt=""><button class="lb lb-heart r" data-open="heart"><img class="org" src="assets/part-heart.webp" alt="" width="241" height="230"><i class="mx"></i><b>Team selling</b><span>Heart: instilled by my previous Salesforce leadership and Amazon’s Leadership Principles</span></button><img class="orb orb-ears" src="assets/orb.png" alt=""><button class="lb lb-ears" data-open="ears"><img class="org" src="assets/part-ears.webp" alt="" width="286" height="230"><i class="mx"></i><b>Where I listened</b><span>Ears: re:Invent, Dreamforce, Connections, Tokyo</span></button></div>
   </div>
   <svg class="beams" id="beams" aria-hidden="true"></svg>
   <canvas class="rain" id="rain" aria-hidden="true"></canvas>
@@ -283,7 +289,7 @@ h3.sub{margin-top:24px;font-family:var(--display);font-weight:400;font-size:13.5
       /* phone: the notes hug the screen edges; the lab is sized to the height left over, zoomed out and centred on the agent */
       var q=function(c){return document.querySelector(c)},oh=function(c){var e=q(c);return e?e.offsetHeight:0},
           vb=q('.vision b'),vs=q('.vision .vs'),T=(vb?vb.offsetHeight:34)+22,B=(vs?vs.offsetHeight:50)+19,gap=44,
-          tb=Math.max(oh('.lb-brain'),oh('.lb-spine')),et=gap+oh('.lb-hands')+16,wt=gap+oh('.lb-heart')+12+24,
+          tb=Math.max(oh('.lb-brain'),oh('.lb-spine')),et=gap+Math.max(oh('.lb-hands'),oh('.lb-heart'))+10,wt=gap+oh('.lb-heart')+12+24,
           below,fixed,spare,minH=vw*1.02/AR;
       room.classList.remove('tiny');
       below=Math.max(et+oh('.lb-ears'),wt+oh('.wb'))+6;fixed=T+tb+gap+below+B;
@@ -302,7 +308,7 @@ h3.sub{margin-top:24px;font-family:var(--display);font-weight:400;font-size:13.5
   }
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
   /* where each orb agent hovers, as a fraction of the lab (wide) or of the band (phone) */
-  var POS={wide:{brain:[.23,.3],hands:[.305,.585],ears:[.284,.872],spine:[.765,.345],heart:[.7,.555]},
+  var POS={wide:{brain:[.365,.27],hands:[.345,.49],ears:[.265,.745],spine:[.69,.475],heart:[.605,.79]},
            narrow:{brain:[.365,-.09],spine:[.935,-.09],hands:[.365,1.06],heart:[.935,1.06],ears:[.385,1.585]}},
       orbs={},G={},geo=null,NPOS;
   KEYS.forEach(function(k,i){orbs[k]=document.querySelector('.orb-'+k);
@@ -336,6 +342,22 @@ h3.sub{margin-top:24px;font-family:var(--display);font-weight:400;font-size:13.5
   function sizeRain(){if(!rc)return;var d=Math.min(2,window.devicePixelRatio||1),w=Math.round(window.innerWidth*d),h=Math.round(window.innerHeight*d);if(rain.width===w&&rain.height===h)return;rain.width=w;rain.height=h;rc.setTransform(d,0,0,d,0,0);}
   function h3(a,b,c){var x=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return x-Math.floor(x);}
   sizeRain();
+  /* two tiles of falling white numbers that fill the five boxes */
+  (function(){
+    function tile(sz,fs,seed){
+      var c=document.createElement('canvas'),d=2;c.width=c.height=sz*d;var x=c.getContext('2d');if(!x)return '';
+      x.scale(d,d);x.font='700 '+fs+'px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';x.textAlign='center';x.textBaseline='middle';
+      x.fillStyle='#fff';x.shadowColor='rgba(20,96,255,.95)';x.shadowBlur=fs*.55;
+      var cols=Math.round(sz/(fs*.95)),rows=Math.round(sz/(fs*1.3)),cw=sz/cols,rh=sz/rows,N='00112233445566778899<>=+#$%&',i,j,k;
+      for(i=0;i<cols;i++){var head=Math.floor(h3(seed,i,5)*rows),run=5+Math.floor(h3(seed,i,6)*(rows-5));
+        for(j=0;j<rows;j++){var back=(head-j+rows)%rows;if(back>run)continue;
+          x.globalAlpha=Math.max(.3,1-back/run)*(.65+.35*h3(seed,i,j));
+          var ch=N.charAt(Math.floor(h3(seed+3,i,j)*N.length)),px=(i+.5)*cw,py=(j+.5)*rh;
+          for(k=-1;k<=1;k++)x.fillText(ch,px,py+k*sz);}}
+      return 'url('+c.toDataURL('image/png')+')';
+    }
+    try{var rs=document.documentElement.style;rs.setProperty('--mx1',tile(150,9,11));rs.setProperty('--mx2',tile(110,7,29));}catch(e){}
+  })();
   function rainFrame(t){
     if(!rc||!geo)return;
     if(!rainOn){var w=false;for(var q in RT)if(RT[q])w=true;if(!w)return;}
@@ -348,7 +370,7 @@ h3.sub{margin-top:24px;font-family:var(--display);font-weight:400;font-size:13.5
       rc.font='700 '+fs.toFixed(1)+'px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';rc.textAlign='center';rc.textBaseline='middle';
       rc.fillStyle='#fff';rc.shadowColor='rgba(24,104,255,.95)';rc.shadowBlur=fs*.62;
       for(var i=0;i<L;i++){
-        var f=(i+.5)/L,sx=ey<r.top||ey>r.bottom?r.left+r.width*f:(ex<r.left?r.left-3:r.right+3),sy=ey<r.top?r.top-2:ey>r.bottom?r.bottom+2:r.top+r.height*f,dx=ex-sx,dy=ey-sy,len=Math.sqrt(dx*dx+dy*dy)||1,
+        var f=(i+.5)/L,ox=ex<r.left?r.left-ex:ex>r.right?ex-r.right:0,oy=ey<r.top?r.top-ey:ey>r.bottom?ey-r.bottom:0,side=ox>=oy,sx=side?(ex<r.left?r.left-2:r.right+2):r.left+r.width*f,sy=side?r.top+r.height*f:(ey<r.top?r.top-2:r.bottom+2),dx=ex-sx,dy=ey-sy,len=Math.sqrt(dx*dx+dy*dy)||1,
             n=Math.max(5,Math.round(len/(fs*1.45))),rate=(150+110*h3(ki,i,2))/len,front=Math.min(1,age*560/len),px=-dy/len,py=dx/len;
         for(var j=0;j<n;j++){
           var u=(j/n+t*rate+h3(ki,i,3))%1;if(u>front)continue;
