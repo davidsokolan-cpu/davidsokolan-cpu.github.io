@@ -1489,6 +1489,9 @@ h3.ctr.chk,.wft{font-size:32.3px}
 @media (prefers-reduced-motion:no-preference){
  .js .stops.anim.go li .dot{animation:mpop .4s ease-out calc(var(--i)*var(--ts) + var(--pd,.52s)) 1}
 }
+/* start state: circles already started, numbers already showing */
+.js .stops.anim li .ndc path{stroke-dashoffset:.72}
+.js .stops.anim li .dot .num{opacity:1}
 @media (min-width:980px){
  .stops{--ts:.4s;--pd:.28s}
  .js .stops.anim.go li .ndc path{transition:stroke-dashoffset .28s ease-out calc(var(--i)*var(--ts))}
