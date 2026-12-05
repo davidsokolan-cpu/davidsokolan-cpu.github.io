@@ -1484,6 +1484,20 @@ h3.ctr.chk,.wft{font-size:32.3px}
 @media (min-width:700px){.closer{margin-top:96px}.closer .kick{font-size:44px}.cta{margin-top:28px}.cta .stkr.big{font-size:36px;padding:16px 34px 12px}.cta .stkr{font-size:19px}
  .closer+.labd{margin:70px 0 50px}.closer+.labd .labgate.up{font-size:22px}}
 @media (hover:hover) and (pointer:fine){.cta .stkr:hover{translate:0 -2px}}
+/* metrics row: fills in fast, and each circle pops the moment it is drawn */
+@keyframes mpop{0%{transform:scale(1)}45%{transform:scale(1.3)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){
+ .js .stops.anim.go li .dot{animation:mpop .4s ease-out calc(var(--i)*var(--ts) + var(--pd,.52s)) 1}
+}
+@media (min-width:980px){
+ .stops{--ts:.4s;--pd:.28s}
+ .js .stops.anim.go li .ndc path{transition:stroke-dashoffset .28s ease-out calc(var(--i)*var(--ts))}
+ .js .stops.anim.go li .dot .num{transition:opacity .12s ease-out calc(var(--i)*var(--ts) + .14s)}
+ .js .stops.anim.go li .who{transition:clip-path .24s linear calc(var(--i)*var(--ts))}
+ .js .stops.anim.go li .stat{transition:clip-path .24s linear calc(var(--i)*var(--ts) + .1s)}
+ .js .stops.anim.go li::before{transition:clip-path .06s linear calc(var(--i)*var(--ts) - .06s)}
+ .js .stops.anim.go li::after{transition:clip-path .06s linear calc(var(--i)*var(--ts) + .28s)}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
